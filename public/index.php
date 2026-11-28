@@ -23,6 +23,13 @@ require_once __DIR__ . '/../src/Jeux/Model/JeuxRepository.php';
 require_once __DIR__ . '/../src/Jeux/View/JeuxView.php';
 require_once __DIR__ . '/../src/Jeux/JeuxRouter.php';
 
+//Module Demande
+require_once __DIR__ . '/../src/Demande/Controller/DemandeController.php';
+require_once __DIR__ . '/../src/Demande/Model/Demande.php';
+require_once __DIR__ . '/../src/Demande/Model/DemandeRepository.php';
+require_once __DIR__ . '/../src/Demande/View/DemandeView.php';
+require_once __DIR__ . '/../src/Demande/DemandeRouter.php';
+
 if (!isset($_SESSION["jeton"])){
     echo "c bon ";
     $_SESSION["jeton"] = Csrf::jeton();//attribue un jeton
@@ -47,6 +54,13 @@ elseif($module == "jeux"){
     $jeuxrepository = new JeuxRepository();
     $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview);
     $router = new JeuxRouteur($controlleurjeux);
+    $router->router();
+}elseif($module == "demande"){
+    $demandeview = new DemandeView();
+    $demanderepository = new DemandeRepository();
+    $jeuxrepository = new JeuxRepository();
+    $controlleurdemande = new DemandeController($demanderepository , $jeuxrepository , $demandeview);
+    $router = new DemandeRouteur($controlleurdemande);
     $router->router();
 }else{
     echo "Router invalide";
