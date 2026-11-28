@@ -60,7 +60,7 @@ elseif($module == "jeux"){
     $router->router();
 }
 elseif ($module == "studio") {
-    $controleur = new StudioController(new StudioRepository() ,new StudioView() );
+    $controleur = new StudioController(new StudioRepository() ,new StudioView() ,new UtilisateurRepository());
     $routeur = new RouteurStudio($controleur);
     $routeur->router();
 }

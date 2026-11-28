@@ -1,6 +1,6 @@
 <nav>
         <?php
-        if (isset($_SESSION["id_utilisateur"])) {
+          if (!empty($contexte['connecte'])) {
             ?>
             <form action="index.php?module=utilisateur&route=deconnecter" method="post">
             <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
@@ -15,6 +15,14 @@
             </a>
             <?php
         }
-        ?>
+          else { // si pas connecter il aura sa
+              // voir pour plus tard
+              ?>
+<!--              <a href="index.php?module=utilisateur&amp;route=inscrire">Inscription</a>-->
+<!--              <a href="index.php?module=utilisateur&amp;route=connexion">Connexion</a>-->
+    <?php
+          }
+    ?>
+
 
 </nav>
