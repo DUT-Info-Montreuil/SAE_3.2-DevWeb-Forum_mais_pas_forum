@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../Commun/Vue.php';
 class StudioView extends Vue
 {
 
-    public function afficherListe(array $studio): void{//temporaire juste pour tester
+    public function afficherListe(array $studio, array $contexte): void{
         $this->debutContenu();
         foreach($studio as $s){
             ?>
@@ -15,10 +15,12 @@ class StudioView extends Vue
             </ul>
             <?php
         }
+        if (!empty($contexte['droits']['ajouterStudio'])) {
         ?>
         <a href="index.php?module=studio&amp;route=creerStudio">CreerStudio</a>
         <?php
-        $this->afficherPage('creation studio');
+        }
+        $this->afficherPage('creation studio', $contexte);
     }
 
     public function afficherFormulaireCreationStudio() : void{

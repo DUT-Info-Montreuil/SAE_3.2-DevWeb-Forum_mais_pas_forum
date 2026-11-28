@@ -2,15 +2,17 @@
 
 require_once __DIR__ . '/../../Studio/Model/StudioRepository.php';
 require_once __DIR__ . '/../Vue/StudioView.php';
-
+require_once __DIR__ . '/../../Utilisateur/Model/Utilisateur.php';
 class StudioController {
     private StudioRepository $studioRepository;
     private StudioView $vue;
+    private UtilisateurRepository $utilisateurRepository;
 
-    public function __construct( StudioRepository $studioRepository,  StudioView $vue)
+    public function __construct( StudioRepository $studioRepository,  StudioView $vue ,UtilisateurRepository $utilisateurRepository)
     {
         $this ->studioRepository = $studioRepository;
         $this ->vue = $vue;
+        $this->utilisateurRepository = $utilisateurRepository;
     }
 
     private function enregistrerLogo(): ?string {
@@ -48,6 +50,10 @@ class StudioController {
             http_response_code(403);
             die('Jeton CSRF invalide');
         }
+        if (!Autorisations::peut(self::getUtilisateurConnecteRole(), 'studio', 'creerStudio')) {
+            http_response_code(403);
+            die( 'pas les droits');
+        }
 
         $nomStudio = trim($_POST['nom_studio'] ?? '');
         $description_studio = trim($_POST['description_studio'] ?? '');
@@ -82,17 +88,32 @@ class StudioController {
     }
     public function formulaireCreationStudio(): void
     {
+        if (!Autorisations::peut(self::getUtilisateurConnecteRole(), 'studio', 'creerStudio')) {
+            http_response_code(403);
+            die( 'pas les droits');
+        }
         $this->vue->afficherFormulaireCreationStudio();
     }
 
     public function afficherListeStudio() : void {// temporaire
         $studio = $this->studioRepository->findAll();
-        $this->vue->afficherListe($studio);
+        $role = $this->getUtilisateurConnecteRole();
+        $contexte = ['droits' => ['ajouterStudio' => $role !== 0 && Autorisations::peut($role, 'studio', 'creerStudio')]];
+        $this->vue->afficherListe($studio,$contexte);
     }
     public function detailStudio(int $idStudio): void{
         $studio = $this->studioRepository->findById($idStudio);
         $jeux = $this->studioRepository->findJeuxByStudio($idStudio);
         $this->vue->afficherDetail($studio,$jeux);
+    }
+
+    private function getUtilisateurConnecteRole(): int{
+        $idUtilisateur = $_SESSION['id_utilisateur'] ?? null;
+        if ($idUtilisateur === null) {
+            return 0;// 0 dans autorisation retourne false
+        }
+        $u = $this->utilisateurRepository->findById((int) $idUtilisateur);
+        return $u->getRole();
     }
 
 

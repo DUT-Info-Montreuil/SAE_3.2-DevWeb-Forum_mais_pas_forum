@@ -7,7 +7,7 @@ class UtilisateurRepository extends BDD
 {
     public function findById(int $id): ?Utilisateur
     {
-        $requete = self::$pdo->prepare('SELECT * FROM Utilisateur WHERE id = :id');
+        $requete = self::$pdo->prepare('SELECT * FROM Utilisateur WHERE id_utilisateur = :id');
         $requete->execute(['id' => $id]);
         $ligne = $requete->fetch(PDO::FETCH_ASSOC);
         return $ligne === false ? null : self::versUtilisateur($ligne);
