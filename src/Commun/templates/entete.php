@@ -8,6 +8,9 @@
             </form>
 
             <a href="index.php?module=jeux&amp;route=liste">liste jeux</a>
+            <a href="index.php?module=demande&amp;route=formulaire_ajout">Demander un jeu</a>
+
+            <a href="index.php?module=demande&amp;route=mes_demandes">Mes demandes</a>
 
             <a href="index.php?module=utilisateur&amp;route=test">
                 test
