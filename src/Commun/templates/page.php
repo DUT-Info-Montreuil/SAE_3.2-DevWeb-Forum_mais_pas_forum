@@ -16,5 +16,7 @@ require_once __DIR__ . '/../Xss.php';
     <?= $contenu ?>
 </main>
 <?php require __DIR__ . '/pied.php'; ?>
+<script src="js/jquery-4.1.0.min.js"></script>
+<script src="js/jeux.js"></script>
 </body>
 </html>
