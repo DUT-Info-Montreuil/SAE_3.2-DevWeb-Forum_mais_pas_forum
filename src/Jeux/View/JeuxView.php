@@ -80,7 +80,7 @@ class JeuxView extends Vue {
     public function afficherFormulaireAjout(array $studios): void{
         $this->debutContenu();
         ?>
-        <form method="post" action="index.php?module=jeux&route=ajouter" enctype="multipart/form-data">
+        <form  id="formulaire-jeux" method="post" action="index.php?module=jeux&route=ajouter" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
             <label for="nom_jeux">Nom</label>
             <input type ="text" required name="nom_jeux"><br>
@@ -95,6 +95,7 @@ class JeuxView extends Vue {
                     </div>
             <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
             ?>
+            <p id="erreur-studio" role="alert"></p>
             <br>
             <label for="logo">logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>

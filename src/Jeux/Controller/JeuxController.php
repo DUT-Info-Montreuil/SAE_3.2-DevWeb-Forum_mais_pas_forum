@@ -54,6 +54,9 @@ public function ajouter(): void{
     }
 
     $id_studios = $_POST['id_studio'] ?? [];
+    if (!is_array($id_studios) || count($id_studios) === 0) {//test
+        echo 'c pas bon';
+    }
     $jeux = new Jeux(0 , $_POST['nom_jeux'] , $_POST['configuration_minimal'] , $_POST['configuration_requise'] , $_POST['description_jeux'] , $cheminLogo);
     $id_jeux = $this->jeuxRepository->ajouter($jeux);
     foreach ($id_studios as $id_studio) {// pour chaque studio choisi on crée une relation developper

@@ -42,8 +42,6 @@ class JeuxRepository extends BDD{
         return self::$pdo->lastInsertId();
     }
 
-
-
     public function modifier(Jeux $jeux): void {
         $requete = BDD::$pdo->prepare("
         UPDATE Jeux
