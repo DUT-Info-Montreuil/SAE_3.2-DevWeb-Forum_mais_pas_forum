@@ -5,76 +5,193 @@ require_once __DIR__ . '/../Model/Jeux.php';
 require_once __DIR__ . '/../../Commun/Xss.php';//méthode e()
 require_once __DIR__ . '/../../Commun/Vue.php';
 
-class JeuxView extends Vue {
-    public function __construct(){
+class JeuxView extends Vue
+{
+    public function __construct()
+    {
 
     }
-    public function afficherListe(array $jeux): void{
-        foreach($jeux as $j){
-            echo "<p>";
-            echo "<a href=\"index.php?module=jeux&route=detail&id_jeux={$j->getId()}\"> {$j->getNom_jeux()} </a><br>";
+
+    public function afficherListe(array $jeux): void
+    {   $this->debutContenu();
+        ?>
+        <?php
+        foreach ($jeux as $j) {
+            ?>
+            <p>
+            <a href="index.php?module=jeux&route=detail&id_jeux=<?= $j->getId() ?>"><?= e($j->getNom_jeux()) ?></a><br>
 
 
-            echo "<a href=\"index.php?module=jeux&route=formulaire_modification&id_jeux={$j->getId()}\"> Modifier </a>";
+            <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= $j->getId() ?>"> Modifier </a>
 
-            echo "</p>";
-        }
+            </p>
 
-        echo "<a href=\"index.php?module=jeux&route=formulaire_ajout\">Ajouter</a>";
+
+        <?php
     }
 
-    public function afficherDetail(?Jeux $jeux ,array $studios, array$extension): void{
-        if($jeux == null){
-            echo"Erreur en affichant le detail du jeux";
-        }else{
+    ?>
+        <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
+    <?php
+        $this->afficherPage('Listes des jeux');
+    }
+    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis): void
+    {
+
+        $this->debutContenu();
+        ?>
+        <?php if ($jeux == null) { ?>
+            <p>Erreur en affichant le detail du jeux</p>
+        <?php } else {
 
             $logo = $jeux->getLogo();
             //$logosAutorises = ['logos/iut-montreuil.svg','logos/iut-villetaneuse.svg','logos/iut-paris.svg'];
             //$fourni = in_array($logo , $logosAutorises , true);
-            $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
+            $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~', $logo) === 1;
 
             $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
 
+            ?>
+           <h1>Intitulé du jeux: <?= e($jeux->getNom_jeux()) ?></h1>
 
-
-            echo "<h1>Intitulé du jeux:{$jeux->getNom_jeux()}</h1>";
-
-            if($existe){
+           <?php if ($existe) {
                 $src = '../data/' . $logo;
-                echo '<img src="' . e($src) . '" alt="logo de ' . e($jeux->getNom_jeux()) . '" width="180">';
-            }else{
-                echo '<p>Logo indisponible</p>';
-            }
+                ?>
+                <img src="<?=  e($src)  ?>" alt="logo de <?=  e($jeux->getNom_jeux())  ?>" width="180">
+            <?php } else { ?>
+               <p>Logo indisponible</p>
+            <?php } ?>
 
-            echo "<h1>Configuration Minimal : {$jeux->getConfig_minimal()}</h1>";
-            echo "<h1>Configuration Requise :{$jeux->getConfig_requise()}</h1>";
-            echo "<h1>Description du jeux :{$jeux->getDescription()}</h1>";
+            <h1>Configuration Minimal : <?= e($jeux->getConfig_minimal()) ?></h1>
+            <h1>Configuration Requise :<?= e($jeux->getConfig_requise()) ?></h1>
+            <h1>Description du jeux : <?= e($jeux->getDescription()) ?></h1>
+
+<!--            //echo "<img src=\"../data/{$jeux->getLogo()}\" width=\"300\">";-->
+<!--            /*-->
+<!--            foreach ($dept as $departement) {-->
+<!--                echo "<h1> Specialite : {$departement->getspecialite()}</h1>";-->
+<!--                echo "<a href=\"index.php?module=departement&route=detail&id={$departement->getid()}\"> {$departement->getspecialite()} </a><br>";-->
+<!--            }-->
+<!--            echo "<a href=\"index.php?module=departement&route=formulaire_ajout&id_iut={$iut->getId()}\"> Ajouter </a>";-->
+<!--            */-->
+            <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= e($jeux->getId()) ?>"> Modifier </a><br>
+
+
+            <form method="post" action="index.php?module=jeux&route=supprimer"><br>
+            <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
+            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+            <button type="submit">Supprimer le jeux</button>
+            </form>
+
+        <?php
+        $idUtilisateurConnecte = $_SESSION['id_utilisateur'] ?? null;
+        $dejaposter = false;
+
+        foreach ($avis as $a) {
+            if ($idUtilisateurConnecte !== null && (int)$a['id_utilisateur'] === (int)$idUtilisateurConnecte) {
+                $dejaposter = true;
+                break;
+            }
+        }
+        ?>
+
+        <?php if (!$dejaposter) { ?>
+
+            <details>
+                <summary>Donné Un avis</summary>
+
+                <form method='post' action='index.php?module=jeux&route=donner_avis'>
+                    <input type='hidden' name='id_jeux' value='<?= e($jeux->getId()) ?>'>
+                    <input type='hidden' name="jeton" value='<?= e(Csrf::jeton()) ?>'>
+
+                    <label>Noter le jeu* </label><br>
 
 
             self::afficherRelationStudioJeux($studios);
 
 
-            //echo "<img src=\"../data/{$jeux->getLogo()}\" width=\"300\">";
-            /*
-            foreach ($dept as $departement) {
-                echo "<h1> Specialite : {$departement->getspecialite()}</h1>";
-                echo "<a href=\"index.php?module=departement&route=detail&id={$departement->getid()}\"> {$departement->getspecialite()} </a><br>";
-            }
-            echo "<a href=\"index.php?module=departement&route=formulaire_ajout&id_iut={$iut->getId()}\"> Ajouter </a>";
-            */
-            echo "<a href=\"index.php?module=jeux&route=formulaire_modification&id_jeux={$jeux->getId()}\"> Modifier </a><br>";
+                    <div>
+                        <?php for ($i = 1; $i <= 5; $i++) { ?>
+                            <label>
+                                <input type="radio" name="note" value="<?= $i ?>" required>
+                                <?= $i ?>
+                            </label>
+                        <?php } ?>
+                    </div>
 
+                    <label>Mettre un Commentaire : </label><br><br>
+                    <textarea rows='10' cols='40' name='description_avis' placeholder='Vous pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi'></textarea><br>
+
+                    <button type='submit'>Envoyer</button>
+                </form>
+            </details>
+
+        <?php } else { ?>
+
+            <?php foreach ($avis as $a) { ?>
+
+                <?php if ($a['id_utilisateur'] === $idUtilisateurConnecte) { ?>
+                    <h3> Votre comentaire </h3>
+                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+
+                    <details>
+                        <summary>Modifier l'avis</summary>
+                        <form method="post" action="index.php?module=jeux&route=modifier_avis">
+                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+                            <label>Modifier la note* :</label><br>
+                            <div>
+                                <?php for ($i = 1; $i <= 5; $i++) { ?>
+                                    <label>
+                                        <input type="radio" name="note" value="<?= $i ?>" <?= $a['note'] == $i ? 'checked' : '' ?>  required>
+                                        <?= $i ?>
+                                    </label>
+                                <?php } ?>
+                            </div>
+
+                            <label>Modifier mon commentaire :</label><br>
+
+                            <textarea rows='10' cols='40' name="description_avis" required placeholder="Cliquer sur Modifier mon avis pour confirmer sa modification"><?= e($a['description_avis']) ?></textarea><br>
+                            <button type="submit">Modifier mon avis</button>
+                        </form>
+                        <form method="post" action="index.php?module=jeux&route=supprimer_avis">
+                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+                            <button type="submit">Supprimer mon commentaire</button>
+                        </form>
+                    </details>
+                <?php } ?>
+            <?php } ?>
+        <?php } ?>
+
+        <p>Nombre d'avis : <?= count($avis) ?></p>
+
+        <details>
+            <summary>Le restes des commentaires/avis</summary>
+
+            <?php foreach ($avis as $a) { ?>
+                <dl>
+                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+                </dl>
+            <?php } ?>
 
             echo '<form method="post" action="index.php?module=jeux&route=supprimer"><br>
             <input type="hidden" name="id_jeux" value="' . $jeux->getId() . '">
-            <input type="hidden" name="jeton" value="'. e($_SESSION["jeton"]) .'">
+            <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
             <button type="submit">Supprimer</button>
             </form>';
 
+        </details>
 
-            echo '<a href="index.php?module=jeux">Retour</a>';
+        <a href="index.php?module=jeux">Retour</a>
 
-        }
+    <?php } ?>
+        <?php
+    $this->afficherPage("Afficher Details");
     }
 
     public function afficherFormulaireAjout(array $studios): void{
@@ -105,27 +222,32 @@ class JeuxView extends Vue {
             <input type ="number" required name="configuration_requise"><br>
             <textarea name="description_jeux" rows="5" cols="40" required placeholder="Description du jeu"></textarea><br>
             <button type="Submit"> Ajouter </button>
+            <a href="index.php?module=jeux">Retour</a>
         </form>
         <?php
-        $this->afficherPage('creation jeux');
+        $this->afficherPage("Formulaire d'ajout");
 
     }
 
 
-    public function afficherFormulaireModification(Jeux $j): void{
-        echo '<form method="post" action="index.php?module=jeux&route=modifier" enctype="multipart/form-data">
-         <input type="hidden" name="jeton" value="'. e($_SESSION["jeton"]) .'">
-         
-          
-    <input type="hidden" name="id_jeux" value="' . $j->getId() . '">
+    public function afficherFormulaireModification(Jeux $j): void
+    {
+        $this->debutContenu();
+        ?>
+        <form method="post" action="index.php?module=jeux&route=modifier" enctype="multipart/form-data">
+         <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
 
-        <input type="text" name="nom_jeux" required value="' .
-            htmlspecialchars($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') . '">
-
-        <input type="number" name="configuration_minimal" required value="' . e($j->getConfig_minimal() , ENT_QUOTES, 'UTF-8') . '">
-        <input type="number" name="configuration_requise" required value="' . e($j->getConfig_requise() , ENT_QUOTES, 'UTF-8') . '">
-        <textarea name="description_jeux" rows="5" cols="40" required>' . e($j->getDescription()) . '</textarea>
-        <img src="../data/' . e($j->getLogo(), ENT_QUOTES, 'UTF-8') . '" width="150">
+    <input type="hidden" name="id_jeux" value="<?=  $j->getId()  ?>">
+        <label>Nom : </label>
+        <input type="text" name="nom_jeux" required placeholder="Modifier Le Nom du jeu" value="<?=
+            e($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') ?>">
+         <label>Configuration minimal : </label>
+        <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>">
+         <label>Configuration requise : </label>
+        <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>">
+         <label>Description : </label>
+        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" >' <?= e($j->getDescription()) ?></textarea>
+        <img src="../data/ <?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150">
 
         <input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml">
 
@@ -135,8 +257,13 @@ class JeuxView extends Vue {
             <a href="index.php?module=jeux&route=detail&id_jeux=' . $j->getId() . '">Retour</a>
         </form>';
 
+            <a href="index.php?module=jeux&route=detail&id_jeux=<?=  $j->getId()  ?>">Retour</a>
+        </form>
+        <?php
+        $this->afficherPage('Formulaire de Modification');
+        }
 
-    }
+
     public function afficherRelationStudioJeux(array $studios){//comme c'est appeler dans la methode details bah pas de debutContenue
         //mettre que le nom du studio affichés sois un lien vers le detail du studio
 
@@ -156,9 +283,6 @@ class JeuxView extends Vue {
         </ul>
         <?php
     }
-
-
-
 
 
 
