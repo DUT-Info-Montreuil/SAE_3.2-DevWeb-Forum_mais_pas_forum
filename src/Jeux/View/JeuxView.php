@@ -136,7 +136,7 @@ class JeuxView extends Vue
                             <div>
                                 <?php for ($i = 1; $i <= 5; $i++) { ?>
                                     <label>
-                                        <input type="radio" name="note" value="<?= $i ?>" required>
+                                        <input type="radio" name="note" value="<?= $i ?>" <?= $a['note'] == $i ? 'checked' : '' ?>  required>
                                         <?= $i ?>
                                     </label>
                                 <?php } ?>
