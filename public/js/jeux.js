@@ -32,7 +32,7 @@ $(function () {
         jeux.forEach(function (jeu) {
             const $carte = $('<article class="jeu">');
             $carte.append($('<img width="64" height="64">')
-                .attr('src', 'images/' + jeu.logo)
+                .attr('src', '/SAE_3.2-DevWeb-Forum_mais_pas_forum/data/' + jeu.logo)
                 .attr('alt', 'Logo de ' + jeu.nom));
             $carte.append($('<h2>').text(jeu.nom));
             $carte.append($('<p class="genres">').text(jeu.genres));

@@ -27,7 +27,13 @@ class CatalogueJeuxView extends Vue{
         foreach ($jeux as $jeu) {
             ?>
             <article class="jeu">
-                <img src="images/<?= e($jeu->getLogo()) ?>" alt="Logo de <?= e($jeu->getNom()) ?>" width="64" height="64">
+                <a href="index.php?module=jeux&route=detail&id_jeux=<?= e($jeu->getId()) ?>">
+                    <img src="/SAE_3.2-DevWeb-Forum_mais_pas_forum/data/<?= e($jeu->getLogo()) ?>"
+                         alt="Voir le jeu <?= e($jeu->getNom()) ?>"
+                         width="64"
+                         height="64">
+                </a>
+
                 <h2><?= e($jeu->getNom()) ?></h2>
                 <p class="genres"><?= e($jeu->getGenres()) ?></p>
                 <p class="description"><?= e($jeu->getDescription()) ?></p>

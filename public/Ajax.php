@@ -10,8 +10,8 @@ try {
     }
 
     if ($module === 'jeux') {
-        require_once __DIR__ . '/../src/Jeux/Controller/CatalogueJeuxAjaxController.php';
-        require_once __DIR__ . '/../src/Jeux/CatalogueJeuxAjaxRouteur.php';
+        require_once __DIR__ . '/../src/CatalogueJeux/Controller/CatalogueJeuxAjaxController.php';
+        require_once __DIR__ . '/../src/CatalogueJeux/CatalogueJeuxAjaxRouteur.php';
         $routeur = new CatalogueJeuxAjaxRouteur(new CatalogueJeuxAjaxController());
         $routeur->router();
     } else {
