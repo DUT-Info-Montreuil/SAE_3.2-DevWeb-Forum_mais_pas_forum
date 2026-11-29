@@ -10,6 +10,7 @@ class UtilisateurView extends Vue
     public function afficherFormulaireInscription(): void {
         $this->debutContenu();
         ?>
+            //test
         <h1>Inscription</h1>
         <form action="index.php?module=utilisateur&route=inscrire" method="post" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
