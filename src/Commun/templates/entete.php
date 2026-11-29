@@ -7,7 +7,7 @@
             <button type="submit">Deconnexion</button>
             </form>
 
-            <a href="index.php?module=jeux&amp;route=liste">liste jeux</a>
+            <a href="index.php?module=catalogueJeu&amp;route=liste">liste jeux</a>
             <a href="index.php?module=studio&amp;route=liste">liste studio</a>
 
             <a href="index.php?module=utilisateur&amp;route=test">
