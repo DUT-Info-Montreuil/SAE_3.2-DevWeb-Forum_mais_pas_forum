@@ -90,8 +90,16 @@ class JeuxRouteur{
                 http_response_code(404);
                 exit;
             }
+            $this->jeuxController->supprimer_avis();
+        }elseif($route === 'modifier_avis'){
+            if($_SERVER["REQUEST_METHOD"] !== "POST"){
+                http_response_code(404);
+                exit;
+            }
+        $this->jeuxController->modifier_avis();
         }
-        $this->jeuxController->supprimer_avis();
+
+
     }
 
 }

@@ -90,8 +90,15 @@ class JeuxRepository extends BDD{
         ]);
     }
 
-    public function modifier_avis(int $id_utilisateur ,int $id_jeux ,  string $description_avis , int $note): void{
-        $requete = self::$pdo->prepare("UPDATE Donne_avis SET (id_utilisateur , id_jeux  , description_avis , note ) where $id_jeux = :id_jeux and $id_utilisateur = :id_utilisateur");
+    public function modifier_avis(int $id_utilisateur, int $id_jeux, string $description_avis, int $note): void
+    {
+        $requete = self::$pdo->prepare("
+        UPDATE Donne_avis
+        SET description_avis = :description_avis,
+            note = :note
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
 
         $requete->execute([
             "id_utilisateur" => $id_utilisateur,
@@ -104,8 +111,7 @@ class JeuxRepository extends BDD{
 
     public function supprimer_avis(int $id_utilisateur, int $id_jeux): void {
 
-        $requete = self::$pdo->prepare("
-        DELETE FROM Donne_avis
+        $requete = self::$pdo->prepare("DELETE FROM Donne_avis
         WHERE id_utilisateur = :id_utilisateur
         AND id_jeux = :id_jeux
     ");
@@ -117,7 +123,21 @@ class JeuxRepository extends BDD{
     }
 
 
+    public function adejaposterunavis(int $id_utilisateur , int $id_jeux): bool{
+        $requete = self::$pdo->prepare("
+        SELECT COUNT(*)
+        FROM Donne_avis
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
 
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+
+        return $requete->fetchColumn() > 0;
+    }
 
 
 

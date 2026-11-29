@@ -215,7 +215,7 @@ public function ajouter(): void{
         $description_avis = trim($_POST['description_avis'] ?? '');
 
 
-        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 0 || $note > 20) {
+        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 1 || $note > 5) {
             http_response_code(400);
             exit('Informations invalides');
         }
@@ -233,14 +233,21 @@ public function ajouter(): void{
             http_response_code(401);
             exit('Creer un compte avant de donner un avis');
         }
-
-        $this->jeuxRepository->donner_avis(
-            $id_utilisateur,
-            $id_jeux,
-            $description_avis,
-            $note
-        );
-
+        if(!$this->jeuxRepository->adejaposterunavis($id_utilisateur ,$id_jeux)) {
+            $this->jeuxRepository->donner_avis(
+                $id_utilisateur,
+                $id_jeux,
+                $description_avis,
+                $note
+            );
+        }else{
+            $this->jeuxRepository->modifier_avis(
+                $id_utilisateur,
+                $id_jeux,
+                $description_avis,
+                $note
+            );
+        }
         header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
         exit;
 
@@ -248,6 +255,9 @@ public function ajouter(): void{
 
 
     }
+
+
+
 
     public function modifier_avis(): void{
         if (!Csrf::verifier($_POST['jeton'] ?? null)) {
@@ -265,7 +275,7 @@ public function ajouter(): void{
         $description_avis = trim($_POST['description_avis'] ?? '');
 
 
-        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 0 || $note > 20 || $description_avis === '') {
+        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 1 || $note > 5 || $description_avis === '') {
             http_response_code(400);
             exit('Informations invalides');
         }
