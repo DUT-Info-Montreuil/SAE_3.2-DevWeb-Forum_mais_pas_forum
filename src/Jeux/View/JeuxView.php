@@ -66,7 +66,11 @@ class JeuxView extends Vue
             <h1>Configuration Requise :<?= e($jeux->getConfig_requise()) ?></h1>
             <h1>Description du jeux : <?= e($jeux->getDescription()) ?></h1>
 
-<!--            //echo "<img src=\"../data/{$jeux->getLogo()}\" width=\"300\">";-->
+        <?php
+        self::afficherRelationStudioJeux($studios);
+        ?>
+
+        <!--            //echo "<img src=\"../data/{$jeux->getLogo()}\" width=\"300\">";-->
 <!--            /*-->
 <!--            foreach ($dept as $departement) {-->
 <!--                echo "<h1> Specialite : {$departement->getspecialite()}</h1>";-->
@@ -107,7 +111,6 @@ class JeuxView extends Vue
                     <label>Noter le jeu* </label><br>
 
 
-            self::afficherRelationStudioJeux($studios);
 
 
                     <div>
@@ -179,11 +182,11 @@ class JeuxView extends Vue
                 </dl>
             <?php } ?>
 
-            echo '<form method="post" action="index.php?module=jeux&route=supprimer"><br>
+            <form method="post" action="index.php?module=jeux&route=supprimer"><br>
             <input type="hidden" name="id_jeux" value="' . $jeux->getId() . '">
             <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
             <button type="submit">Supprimer</button>
-            </form>';
+            </form>
 
         </details>
 
@@ -217,9 +220,9 @@ class JeuxView extends Vue
             <label for="logo">logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>
             <label for="configuration_minimal">configuration minimal</label>
-            <input type ="number" required  name="configuration_minimal"><br>
+            <input type ="text" required  name="configuration_minimal"><br>
             <label for="configuration_requise">configuration requise</label>
-            <input type ="number" required name="configuration_requise"><br>
+            <input type ="text" required name="configuration_requise"><br>
             <textarea name="description_jeux" rows="5" cols="40" required placeholder="Description du jeu"></textarea><br>
             <button type="Submit"> Ajouter </button>
             <a href="index.php?module=jeux">Retour</a>
@@ -246,16 +249,14 @@ class JeuxView extends Vue
          <label>Configuration requise : </label>
         <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>">
          <label>Description : </label>
-        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" >' <?= e($j->getDescription()) ?></textarea>
+        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" > <?= e($j->getDescription()) ?></textarea>
         <img src="../data/ <?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150">
 
         <input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml">
 
         <p>Ne choisissez aucun fichier pour conserver le logo actuel</p>
             <button type="Submit"> Modifier </button>
-            
-            <a href="index.php?module=jeux&route=detail&id_jeux=' . $j->getId() . '">Retour</a>
-        </form>';
+
 
             <a href="index.php?module=jeux&route=detail&id_jeux=<?=  $j->getId()  ?>">Retour</a>
         </form>
