@@ -89,14 +89,18 @@ class JeuxView extends Vue
             }
         }
         ?>
-            <?php if(!$dejaposter) { ?>
 
-            <details >
-                <summary > Donné Un avis </summary >
-                <form method = 'post' action = 'index.php?module=jeux&route=donner_avis' >
-                <input type = 'hidden' name = 'id_jeux' value = '<?= e($jeux->getId())  ?>' >
-                <input type = 'hidden' name = "jeton" value = '<?= e(Csrf::jeton()) ?>' >
-                <label > Noté le jeux* </label ><br >
+        <?php if (!$dejaposter) { ?>
+
+            <details>
+                <summary>Donné Un avis</summary>
+
+                <form method='post' action='index.php?module=jeux&route=donner_avis'>
+                    <input type='hidden' name='id_jeux' value='<?= e($jeux->getId()) ?>'>
+                    <input type='hidden' name="jeton" value='<?= e(Csrf::jeton()) ?>'>
+
+                    <label>Noter le jeu* </label><br>
+
                     <div>
                         <?php for ($i = 1; $i <= 5; $i++) { ?>
                             <label>
@@ -105,63 +109,73 @@ class JeuxView extends Vue
                             </label>
                         <?php } ?>
                     </div>
-<!--                <input  type = 'number' name = 'note' min = '1' max = '5' required ><br ><br >-->
-                
-                <label > Donner un Commentaire : </label ><br ><br >
-                <textarea rows = '10' cols = '40' name = 'description_avis'  placeholder = 'Vous pouvez ajouter qun seul avis ! modifier et supprimer est possible aussi' ></textarea ><br >
-                
-                <button type = 'submit' > Envoyer</button >
-                
-                </form >
-            </details >
-            <?php } ?>
-            <p>Nombre d'avis  :<?=  count($avis)  ?></p>
-        <details>
-            <summary>(Affichez / cachez) Les Autres commentaires </summary>
-            <?php foreach ($avis as $a) { ?>
-                <dl>
-                <dt>Utilisateur : <?= e($a['nom_utilisateur'])  ?></dt>
-                <dd>Note attribuer: <?= e($a['note'])  ?> /5</dd>
-                <dd>Commentaire : <?= e($a['description_avis']) ?> </dd>
-                </dl>
-            </details>
-                <?php if ( (int)$a['id_utilisateur'] === $idUtilisateurConnecte) {
 
+                    <label>Mettre un Commentaire : </label><br><br>
+                    <textarea rows='10' cols='40' name='description_avis' placeholder='Vous pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi'></textarea><br>
 
-                    ?>
-
-                 <form method="post" action="index.php?module=jeux&route=modifier_avis">
-                    <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
-                    <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
-
-                     <label>Modifier la note* :</label><br>
-                     <div>
-                         <?php for ($i = 1; $i <= 5; $i++) { ?>
-                             <label>
-                                 <input type="radio" name="note" value="<?= $i ?>" required>
-                                 <?= $i ?>
-                             </label>
-                         <?php } ?>
-                     </div>
-
-                     <label>Modifier mon commentaire :</label><br>
-                     <textarea rows='10' cols='40' name="description_avis" required placeholder="Cliquer sur Modifier mon avis pour confirmer sa modification "><?= e($a['description_avis']) ?></textarea><br>
-
-                     <button type="submit">Modifier mon avis</button>
-                 </form>
-
-
-                <form method="post" action="index.php?module=jeux&route=supprimer_avis">
-                <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
-            <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton()) ?>">
-             <button type="submit">Supprimer mon commentaire</button>
+                    <button type='submit'>Envoyer</button>
                 </form>
+            </details>
+
+        <?php } else { ?>
+
+            <?php foreach ($avis as $a) { ?>
+
+                <?php if ($a['id_utilisateur'] === $idUtilisateurConnecte) { ?>
+                    <h3> Votre comentaire </h3>
+                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+
+                    <details>
+                        <summary>Modifier l'avis</summary>
+                        <form method="post" action="index.php?module=jeux&route=modifier_avis">
+                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+                            <label>Modifier la note* :</label><br>
+                            <div>
+                                <?php for ($i = 1; $i <= 5; $i++) { ?>
+                                    <label>
+                                        <input type="radio" name="note" value="<?= $i ?>" required>
+                                        <?= $i ?>
+                                    </label>
+                                <?php } ?>
+                            </div>
+
+                            <label>Modifier mon commentaire :</label><br>
+
+                            <textarea rows='10' cols='40' name="description_avis" required placeholder="Cliquer sur Modifier mon avis pour confirmer sa modification"><?= e($a['description_avis']) ?></textarea><br>
+                            <button type="submit">Modifier mon avis</button>
+                        </form>
+                        <form method="post" action="index.php?module=jeux&route=supprimer_avis">
+                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+                            <button type="submit">Supprimer mon commentaire</button>
+                        </form>
+                    </details>
                 <?php } ?>
             <?php } ?>
+        <?php } ?>
 
+        <p>Nombre d'avis : <?= count($avis) ?></p>
 
-            <a href="index.php?module=jeux">Retour</a>
+        <details>
+            <summary>Le restes des commentaires/avis</summary>
+
+            <?php foreach ($avis as $a) { ?>
+                <dl>
+                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+                </dl>
             <?php } ?>
+
+
+        </details>
+
+        <a href="index.php?module=jeux">Retour</a>
+
+    <?php } ?>
         <?php
     $this->afficherPage("Afficher Details");
     }
