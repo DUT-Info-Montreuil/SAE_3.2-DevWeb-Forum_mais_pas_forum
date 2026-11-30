@@ -45,7 +45,7 @@ class JeuxRepository extends BDD{
 
 
     public function modifier(Jeux $jeux): void {
-        $requete = BDD::$pdo->prepare("
+        $requete = self::$pdo->prepare("
         UPDATE Jeux
         SET nom_jeux = :nom_jeux,
             configuration_minimal = :configuration_minimal,
@@ -66,15 +66,133 @@ class JeuxRepository extends BDD{
     }
 
     public function supprimer(int $id_jeux): void{
-        $requete = BDD::$pdo->prepare("DELETE FROM Jeux WHERE id_jeux = :id_jeux");
+        $requete = self::$pdo->prepare("
+        DELETE FROM Donne_avis
+        WHERE id_jeux = :id_jeux");
+
+        $requete->execute([
+            "id_jeux" => $id_jeux
+        ]);
+
+        $requete = self::$pdo->prepare("DELETE FROM Developper WHERE id_jeux = :id_jeux");
+        $requete->execute(['id_jeux' => $id_jeux ]);
+
+
+
+        $requete = self::$pdo->prepare("DELETE FROM Jeux WHERE id_jeux = :id_jeux");
 
         $requete->execute(["id_jeux" => $id_jeux]);
+
+    }
+
+    public function relationDevelopper(int $id_jeux, int $id_studio): void//le studio qui à créer le jeu
+    {
+        $requete = self::$pdo->prepare('INSERT INTO Developper (id_jeux, id_studio)VALUES (:id_jeux, :id_studio)');
+        $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
+    }
+
+    public function findStudioByJeux(int $id_jeux): array // pour recup le studio de la relation faire la meme dans Studio mais pour une liste de jeu
+    {
+        $requete = self::$pdo->prepare('SELECT id_studio FROM Developper WHERE id_jeux = :id_jeux');
+        $requete->execute(['id_jeux' => $id_jeux]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        $studios = [];
+
+        foreach ($lignes as $ligne) {
+            $requete = self::$pdo->prepare('SELECT * FROM Studio WHERE id_studio = :id_studio');
+            $requete->execute(['id_studio' => $ligne['id_studio']]);// ligne est le tableau qui a un id qui est stockés dans la liste d'id de lignes
+            $studio = $requete->fetch(PDO::FETCH_ASSOC);//on recupère 1 studio en array , il contient id ,nom et nbAbonne
+            if ($studio !== false) {//si sa a marché
+                $studios[] = StudioRepository::versStudio($studio);
+            }
+        }
+
+        return $studios;// retourne les studios correspondant
+    }
+    public static function versJeux(array $ligne): Jeux
+    {
+        return new Jeux((int)$ligne['id_jeux'], $ligne['nom_jeux'],$ligne['configuration_minimal'],$ligne['configuration_requise'],$ligne['description_jeux'] ,$ligne['logo']);
+    }
+
+
+    public function donner_avis(int $id_utilisateur ,int $id_jeux ,  string $description_avis , int $note): void{
+        $requete = self::$pdo->prepare("INSERT INTO Donne_avis (id_utilisateur , id_jeux  , description_avis , note )VALUES (:id_utilisateur , :id_jeux , :description_avis , :note)");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux,
+            "description_avis" => $description_avis,
+            "note" => $note
+        ]);
+    }
+
+    public function modifier_avis(int $id_utilisateur, int $id_jeux, string $description_avis, int $note): void
+    {
+        $requete = self::$pdo->prepare("
+        UPDATE Donne_avis
+        SET description_avis = :description_avis,
+            note = :note
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux,
+            "description_avis" => $description_avis,
+            "note" => $note
+        ]);
+    }
+
+
+    public function supprimer_avis(int $id_utilisateur, int $id_jeux): void {
+
+        $requete = self::$pdo->prepare("DELETE FROM Donne_avis
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+    }
+
+
+    public function adejaposterunavis(int $id_utilisateur , int $id_jeux): bool{
+        $requete = self::$pdo->prepare("
+        SELECT COUNT(*)
+        FROM Donne_avis
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+
+        return $requete->fetchColumn() > 0;
     }
 
 
 
+    public function resultat_avis(int $id_jeux): array {
+        $requetes = "SELECT 
+                Donne_avis.id_utilisateur,
+                    nom_utilisateur,
+                    note,
+                   description_avis
+            FROM Donne_avis
+            INNER JOIN Utilisateur
+            ON Donne_avis.id_utilisateur = Utilisateur.id_utilisateur
+            WHERE Donne_avis.id_jeux = :id_jeux";
 
+        $resultats = self::$pdo->prepare($requetes);
+        $resultats->execute(['id_jeux' => $id_jeux]);
 
+        return $resultats->fetchAll(PDO::FETCH_ASSOC);
+    }
 
 
 

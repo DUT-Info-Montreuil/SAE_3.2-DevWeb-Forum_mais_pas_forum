@@ -7,16 +7,15 @@ session_set_cookie_params([
     "samesite" => "Lax",
 ]);
 session_start();
+
 require_once __DIR__ . '/../src/Commun/Csrf.php';
+
+//Require Utilisateur
 require_once __DIR__ . '/../src/Utilisateur/RouteurUtilisateur.php';
 require_once __DIR__ . '/../src/Utilisateur/Controller/UtilisateurController.php';
 require_once __DIR__ . '/../src/Utilisateur/Model/UtilisateurRepository.php';
 
-
-//lien test
-//http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
-
-//Module Jeux
+//Require Jeux
 require_once __DIR__ . '/../src/Jeux/Controller/JeuxController.php';
 require_once __DIR__ . '/../src/Jeux/Model/Jeux.php';
 require_once __DIR__ . '/../src/Jeux/Model/JeuxRepository.php';
@@ -29,6 +28,23 @@ require_once __DIR__ . '/../src/Demande/Model/Demande.php';
 require_once __DIR__ . '/../src/Demande/Model/DemandeRepository.php';
 require_once __DIR__ . '/../src/Demande/View/DemandeView.php';
 require_once __DIR__ . '/../src/Demande/DemandeRouter.php';
+
+//Require Studio
+require_once __DIR__ . '/../src/Studio/RouteurStudio.php';
+require_once __DIR__ . '/../src/Studio/Controller/StudioController.php';
+require_once __DIR__ . '/../src/Studio/Model/StudioRepository.php';
+require_once __DIR__ . '/../src/Studio/Vue/StudioView.php';
+
+//Require CatalogueJeux
+require_once __DIR__ . '/../src/CatalogueJeux/CatalogueJeuxRouteur.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Controller/CatalogueJeuxController.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Model/CatalogueJeuxRepository.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Vue/CatalogueJeuxView.php';
+
+//lien test
+//http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
+
+
 
 if (!isset($_SESSION["jeton"])){
     echo "c bon ";
@@ -44,15 +60,14 @@ else {
 $module = $_GET['module'] ?? 'utilisateur';
 
 if ($module ==='utilisateur'){
-$controleur = new UtilisateurController(new UtilisateurRepository ,new UtilisateurView );
-$routeur = new UtilisateurRouteur($controleur);
-$routeur->router();
+    $controleur = new UtilisateurController(new UtilisateurRepository ,new UtilisateurView );
+    $routeur = new UtilisateurRouteur($controleur);
+    $routeur->router();
 }
 elseif($module == "jeux"){
-
     $jeuxview = new JeuxView();
     $jeuxrepository = new JeuxRepository();
-    $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview);
+    $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview , new StudioRepository());
     $router = new JeuxRouteur($controlleurjeux);
     $router->router();
 }elseif($module == "demande"){
@@ -62,6 +77,17 @@ elseif($module == "jeux"){
     $controlleurdemande = new DemandeController($demanderepository , $jeuxrepository , $demandeview);
     $router = new DemandeRouteur($controlleurdemande);
     $router->router();
-}else{
+}
+elseif ($module == "studio") {
+    $controleur = new StudioController(new StudioRepository() ,new StudioView() ,new UtilisateurRepository());
+    $routeur = new RouteurStudio($controleur);
+    $routeur->router();
+}
+elseif ($module == "catalogueJeu") {
+    $controleur = new CatalogueJeuxController(new CatalogueJeuxRepository(), new CatalogueJeuxView());
+    $routeur = new CatalogueJeuxRouteur($controleur);
+    $routeur->router();
+}
+else{
     echo "Router invalide";
 }

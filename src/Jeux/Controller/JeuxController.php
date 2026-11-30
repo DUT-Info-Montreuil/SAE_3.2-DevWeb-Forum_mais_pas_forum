@@ -2,9 +2,11 @@
 class JeuxController{
     private JeuxRepository  $jeuxRepository;
     private JeuxView $jeuxView;
-public function __construct($jeuxRepository , $jeuxView){
+    private StudioRepository $studioRepository;// pour recup la liste des studios
+public function __construct($jeuxRepository , $jeuxView ,$studioRepository){
     $this->jeuxRepository = $jeuxRepository;
     $this->jeuxView = $jeuxView;
+    $this->studioRepository = $studioRepository;
 }
 
 public function liste(): void{
@@ -14,11 +16,17 @@ public function liste(): void{
 
 public function detail(int $id_jeux): void{
     $jeux = $this->jeuxRepository->findById($id_jeux);
-    $this->jeuxView->afficherDetail($jeux, []);
+    $studio = $this->jeuxRepository->findStudioByJeux($id_jeux);//recup le studio
+
+    $avis = $this->jeuxRepository->resultat_avis($id_jeux);
+
+    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
+
 }
 
 public function formulaireAjout(): void{
-    $this->jeuxView->afficherFormulaireAjout();
+    $studios = $this->studioRepository->findAll();
+    $this->jeuxView->afficherFormulaireAjout($studios);
 }
 
 public function formulaireModification($id): void{
@@ -34,7 +42,7 @@ public function formulaireModification($id): void{
 
 
 public function ajouter(): void{
-    if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+    if (!Csrf::verifier($_POST['jeton'] ?? null)) {
         http_response_code(403);
         die('Jeton CSRF invalide');
     }
@@ -49,9 +57,16 @@ public function ajouter(): void{
         exit;
     }
 
-
+    $id_studios = $_POST['id_studio'] ?? [];
+    if (!is_array($id_studios) || count($id_studios) === 0) {//test
+        echo 'c pas bon';
+    }
     $jeux = new Jeux(0 , $_POST['nom_jeux'] , $_POST['configuration_minimal'] , $_POST['configuration_requise'] , $_POST['description_jeux'] , $cheminLogo);
     $id_jeux = $this->jeuxRepository->ajouter($jeux);
+    foreach ($id_studios as $id_studio) {// pour chaque studio choisi on crée une relation developper
+        $this ->jeuxRepository->relationDevelopper($id_jeux,$id_studio);
+    }
+
     header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
     exit;
 }
@@ -62,7 +77,7 @@ public function ajouter(): void{
             exit;
         }
 
-        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
             http_response_code(403);
             die('Jeton CSRF invalide');
         }
@@ -112,7 +127,7 @@ public function ajouter(): void{
        throw $e;
         }
 
-        header('Location: index.php?route=detail&id_jeux=' . $id_jeux );
+        header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux );
         exit;
     }
 
@@ -122,7 +137,7 @@ public function ajouter(): void{
             exit;
         }
 
-        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
             http_response_code(403);
             die('Jeton CSRF invalide');
         }
@@ -195,5 +210,138 @@ public function ajouter(): void{
         return $chemin;
     }
 
+    public function donner_avis(): void{
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+        if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+            http_response_code(404);
+            exit;
+        }
+
+
+        $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
+        $note = filter_var($_POST['note'] ?? null , FILTER_VALIDATE_INT);
+        $description_avis = trim($_POST['description_avis'] ?? '');
+
+
+        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 1 || $note > 5) {
+            http_response_code(400);
+            exit('Informations invalides');
+        }
+
+        $jeu = $this->jeuxRepository->findById($id_jeux);
+
+        if ($jeu === null) {
+            http_response_code(404);
+            exit('Jeu non trouvée');
+        }
+
+        $id_utilisateur = $_SESSION['id_utilisateur'] ?? null;
+
+        if ($id_utilisateur === null) {
+            http_response_code(401);
+            exit('Creer un compte avant de donner un avis');
+        }
+        if(!$this->jeuxRepository->adejaposterunavis($id_utilisateur ,$id_jeux)) {
+            $this->jeuxRepository->donner_avis(
+                $id_utilisateur,
+                $id_jeux,
+                $description_avis,
+                $note
+            );
+        }else{
+            $this->jeuxRepository->modifier_avis(
+                $id_utilisateur,
+                $id_jeux,
+                $description_avis,
+                $note
+            );
+        }
+        header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
+        exit;
+
+
+
+
+    }
+
+
+
+
+    public function modifier_avis(): void{
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+        if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+            http_response_code(404);
+            exit;
+        }
+
+
+        $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
+        $note = filter_var($_POST['note'] ?? null , FILTER_VALIDATE_INT);
+        $description_avis = trim($_POST['description_avis'] ?? '');
+
+
+        if ($id_jeux === false || $id_jeux === null || $note === false || $note === null || $note < 1 || $note > 5 || $description_avis === '') {
+            http_response_code(400);
+            exit('Informations invalides');
+        }
+
+        $jeu = $this->jeuxRepository->findById($id_jeux);
+
+        if ($jeu === null) {
+            http_response_code(404);
+            exit('Jeu non trouvée');
+        }
+
+        $id_utilisateur = $_SESSION['id_utilisateur'] ?? null;
+
+        if($id_utilisateur == null){
+            http_response_code(404);
+            exit('Utilisateur introuvable');
+        }
+
+    $this->jeuxRepository->modifier_avis(
+            $id_utilisateur,
+            $id_jeux,
+            $description_avis,
+            $note
+        );
+
+        header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
+        exit;
+    }
+
+
+    public function supprimer_avis(): void{
+        if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+            http_response_code(404);
+            exit;
+        }
+
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+        $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
+
+        $id_utilisateur = $_SESSION['id_utilisateur'] ?? null;
+
+        if ($id_jeux === false || $id_jeux === null  || $id_utilisateur === null) {
+            http_response_code(400);
+            exit;
+        }
+
+        $this->jeuxRepository->supprimer_avis($id_utilisateur, $id_jeux);
+
+        header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
+
+        exit;
+
+    }
 
 }

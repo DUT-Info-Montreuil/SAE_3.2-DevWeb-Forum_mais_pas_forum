@@ -1,4 +1,11 @@
-Id : 4
+Id : 1
 nom : a
 email : b
 mdp : c
+id_role : 2 (visiteur)
+
+id : 2
+nom : a
+email : c
+mdp : b
+id_role : 1 (admin)

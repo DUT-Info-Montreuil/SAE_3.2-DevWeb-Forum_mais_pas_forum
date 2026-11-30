@@ -4,7 +4,8 @@ CREATE TABLE Jeux(
                      description_jeux VARCHAR(256),
                      configuration_minimal VARCHAR(256),
                      configuration_requise VARCHAR(256),
-                     logo VARCHAR(256) NOT NULL
+                     logo VARCHAR(256) NOT NULL,
+                     nb_vues INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Role(
@@ -33,6 +34,8 @@ CREATE TABLE Studio(
    id_studio INT,
    nom_studio VARCHAR(256),
    nb_abonne INT,
+   logo_studio VARCHAR(256),
+   description_studio TEXT,--pour text plus long mais c pas vraiment important
    PRIMARY KEY(id_studio)
 );
 
