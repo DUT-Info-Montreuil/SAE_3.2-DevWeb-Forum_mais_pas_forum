@@ -51,7 +51,6 @@ CREATE TABLE Extension(
    FOREIGN KEY(id_studio) REFERENCES Studio(id_studio),
    FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux)
 );
-
 CREATE TABLE Demande(
                         id_demande INTEGER PRIMARY KEY AUTOINCREMENT,
                         type_demande VARCHAR(256) NOT NULL,
@@ -67,7 +66,6 @@ CREATE TABLE Demande(
                         FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
                         FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux) ON DELETE CASCADE
 );
-
 CREATE TABLE Utilisateur(
                             id_utilisateur INTEGER PRIMARY KEY AUTOINCREMENT,
                             nom_utilisateur VARCHAR(256) NOT NULL,
@@ -139,16 +137,15 @@ CREATE TABLE Developper(
    FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux),
    FOREIGN KEY(id_studio) REFERENCES Studio(id_studio)
 );
-
 CREATE TABLE Notification_demande(
-    id_utilisateur INTEGER,
-    id_demande INTEGER,
-    date_notif_demande DATE,
-    description_notif_demande VARCHAR(256),
-    lue INTEGER NOT NULL DEFAULT 0,
-    PRIMARY KEY(id_utilisateur, id_demande),
-    FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
-    FOREIGN KEY(id_demande) REFERENCES Demande(id_demande) ON DELETE CASCADE
+                                     id_utilisateur INTEGER,
+                                     id_demande INTEGER,
+                                     date_notif_demande DATE,
+                                     description_notif_demande VARCHAR(256),
+                                     lue INTEGER NOT NULL DEFAULT 0,
+                                     PRIMARY KEY(id_utilisateur, id_demande),
+                                     FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
+                                     FOREIGN KEY(id_demande) REFERENCES Demande(id_demande) ON DELETE CASCADE
 );
 
 CREATE TABLE Avoir(
