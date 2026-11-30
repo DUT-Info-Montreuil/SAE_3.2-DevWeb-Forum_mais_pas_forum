@@ -3,10 +3,14 @@ class JeuxController{
     private JeuxRepository  $jeuxRepository;
     private JeuxView $jeuxView;
     private StudioRepository $studioRepository;// pour recup la liste des studios
-public function __construct($jeuxRepository , $jeuxView ,$studioRepository){
+    private UtilisateurRepository $utilisateurRepository;
+
+
+public function __construct($jeuxRepository , $jeuxView ,$studioRepository , UtilisateurRepository $utilisateurRepository){
     $this->jeuxRepository = $jeuxRepository;
     $this->jeuxView = $jeuxView;
     $this->studioRepository = $studioRepository;
+    $this->utilisateurRepository = $utilisateurRepository;
 }
 
 public function liste(): void{
@@ -25,11 +29,27 @@ public function detail(int $id_jeux): void{
 }
 
 public function formulaireAjout(): void{
+    $role = $this->getUtilisateurConnecteRole();
+    $contexte = ['droits' => ['ajouter' => $role !== 0 && Autorisations::peut($role, 'jeux', 'ajouter')]];
+
+    if(!$contexte['droits']['ajouter']){
+        http_response_code(403);
+        die("Action inderdit");
+    }
+
     $studios = $this->studioRepository->findAll();
     $this->jeuxView->afficherFormulaireAjout($studios);
 }
 
 public function formulaireModification($id): void{
+    $role = $this->getUtilisateurConnecteRole();
+    $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier')]];
+
+    if(!$contexte['droits']['modifier']){
+        http_response_code(403);
+        die("Action inderdit");
+    }
+
     $monid = $this->jeuxRepository->findById($id);
     if($monid !== null){
         $this->jeuxView->afficherFormulaireModification($monid);
@@ -51,6 +71,17 @@ public function ajouter(): void{
         exit;
     }
 
+
+    $role = $this->getUtilisateurConnecteRole();
+    $contexte = ['droits' => ['ajouter' => $role !== 0 && Autorisations::peut($role, 'jeux', 'ajouter')]];
+
+    if(!$contexte['droits']['ajouter']){
+        http_response_code(403);
+        die("Action inderdit");
+    }
+
+
+
     $cheminLogo = $this->enregistrerLogo();
     if($cheminLogo === null){
         http_response_code(404);
@@ -61,6 +92,10 @@ public function ajouter(): void{
     if (!is_array($id_studios) || count($id_studios) === 0) {//test
         echo 'c pas bon';
     }
+
+
+
+
     $jeux = new Jeux(0 , $_POST['nom_jeux'] , $_POST['configuration_minimal'] , $_POST['configuration_requise'] , $_POST['description_jeux'] , $cheminLogo);
     $id_jeux = $this->jeuxRepository->ajouter($jeux);
     foreach ($id_studios as $id_studio) {// pour chaque studio choisi on crée une relation developper
@@ -81,6 +116,15 @@ public function ajouter(): void{
             http_response_code(403);
             die('Jeton CSRF invalide');
         }
+
+        $role = $this->getUtilisateurConnecteRole();
+        $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier')]];
+
+        if(!$contexte['droits']['modifier']){
+            http_response_code(403);
+            die("Action inderdit");
+        }
+
 
         $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
 
@@ -160,6 +204,13 @@ public function ajouter(): void{
         $autori->exiger($user->getrole(), 'iut' , 'ecrire');
 
         */
+        $role = $this->getUtilisateurConnecteRole();
+        $contexte = ['droits' => ['supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer')]];
+
+        if(!$contexte['droits']['supprimer']){
+            http_response_code(403);
+            die("Action inderdit");
+        }
 
         $jeux = $this->jeuxRepository->findById($id_jeux);
 
@@ -342,6 +393,20 @@ public function ajouter(): void{
 
         exit;
 
+    }
+
+    private function getUtilisateurConnecteRole(): int{
+        $idUtilisateur = $_SESSION['id_utilisateur'] ?? null;
+        if ($idUtilisateur === null) {
+            return 0;// 0 dans autorisation retourne false
+        }
+        $u = $this->utilisateurRepository->findById((int) $idUtilisateur);
+        if($u === null){
+            http_response_code(404);
+            exit;
+        }
+
+        return $u->getRole();
     }
 
 }

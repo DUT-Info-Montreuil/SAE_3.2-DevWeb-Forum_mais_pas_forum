@@ -47,16 +47,12 @@ class JeuxRepository extends BDD{
     public function modifier(Jeux $jeux): void {
         $requete = self::$pdo->prepare("
         UPDATE Jeux
-        SET nom_jeux = :nom_jeux,
-            configuration_minimal = :configuration_minimal,
-            configuration_requise = :configuration_requise,
-            description_jeux = :description_jeux,
-            logo = :logo
+        SET nom_jeux = :nom_jeux,configuration_minimal = :configuration_minimal,configuration_requise = :configuration_requise,
+        description_jeux = :description_jeux,logo = :logo
         WHERE id_jeux = :id_jeux
     ");
 
-        $requete->execute([
-            "nom_jeux" => $jeux->getNom_jeux(),
+        $requete->execute(["nom_jeux" => $jeux->getNom_jeux(),
             "configuration_minimal" => $jeux->getConfig_minimal(),
             "configuration_requise" => $jeux->getConfig_requise(),
             "description_jeux" => $jeux->getDescription(),

@@ -52,10 +52,10 @@ $routeur = new UtilisateurRouteur($controleur);
 $routeur->router();
 }
 elseif($module == "jeux"){
-
+    $utilisateurrepository = new UtilisateurRepository();
     $jeuxview = new JeuxView();
     $jeuxrepository = new JeuxRepository();
-    $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview , new StudioRepository());
+    $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview , new StudioRepository() , $utilisateurrepository);
     $router = new JeuxRouteur($controlleurjeux);
     $router->router();
 }
