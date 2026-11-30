@@ -18,13 +18,18 @@ class CatalogueJeuxAjaxController{
             Json::repondre(['erreur' => 'Méthode non autorisée'], 405);
         }
 
-        $q = $_GET['q'] ?? null;
-        if (!is_string($q)) {
+        $q = $_GET['q'] ?? '';
+        $tri = $_GET['tri'] ?? 'nom';
+        if (!is_string($q) || !is_string($tri)) {
             Json::repondre(['erreur' => 'Paramètre invalide'], 400);
         }
 
         $q = trim($q);
-        $jeux = ($q === '') ? $this->repository->lister() : $this->repository->rechercher($q);
+        $tri = CatalogueJeuxRepository::triValide($tri);
+
+        $jeux = ($q === '')
+            ? $this->repository->lister($tri)
+            : $this->repository->rechercher($q, $tri);
 
         Json::repondre(['jeux' => array_map(fn($j) => $j->toArray(), $jeux)]);
     }

@@ -10,6 +10,14 @@ class CatalogueJeuxView extends Vue{
 
         <label for="recherche-jeux">Rechercher un jeu ou un genre</label>
         <input type="search" id="recherche-jeux" autocomplete="off" aria-describedby="etat-recherche">
+
+        <label for="tri-jeux">Trier par</label>
+        <select id="tri-jeux">
+            <option value="nom">Nom (A-Z)</option>
+            <option value="popularite">Popularité</option>
+            <option value="vues">Plus visité</option>
+        </select>
+
         <p id="etat-recherche" role="status"></p>
 
         <div id="catalogue-jeux">
@@ -27,8 +35,8 @@ class CatalogueJeuxView extends Vue{
         foreach ($jeux as $jeu) {
             ?>
             <article class="jeu">
-                <a href="index.php?module=jeux&route=detail&id_jeux=<?= e($jeu->getId()) ?>">
-                    <img src="/SAE_3.2-DevWeb-Forum_mais_pas_forum/data/<?= e($jeu->getLogo()) ?>"
+                <a href="index.php?module=jeux&amp;route=detail&amp;id_jeux=<?= e((string) $jeu->getId()) ?>">
+                    <img src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"
                          width="64"
                          height="64">
@@ -37,6 +45,10 @@ class CatalogueJeuxView extends Vue{
                 <h2><?= e($jeu->getNom()) ?></h2>
                 <p class="genres"><?= e($jeu->getGenres()) ?></p>
                 <p class="description"><?= e($jeu->getDescription()) ?></p>
+                <p class="stats">
+                    Popularité : <?= $jeu->getPopularite() ?> |
+                    Vues : <?= $jeu->getVues() ?> |
+                </p>
             </article>
             <?php
         }
