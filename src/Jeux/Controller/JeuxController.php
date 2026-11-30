@@ -14,38 +14,49 @@ public function __construct($jeuxRepository , $jeuxView ,$studioRepository , Uti
 }
 
 public function liste(): void{
+    $role = $this->getUtilisateurConnecteRole();
+
+    $contexte = ['droits' => ['ajouter' => $role !== 0 && Autorisations::peut($role, 'jeux', 'ajouter'), 'modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier'), 'supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer')
+    ]];
+
+
     $jeux = $this->jeuxRepository->findAll();
-    $this->jeuxView->afficherListe($jeux);
+    $this->jeuxView->afficherListe($jeux , $contexte);
 }
 
 public function detail(int $id_jeux): void{
     $jeux = $this->jeuxRepository->findById($id_jeux);
     $studio = $this->jeuxRepository->findStudioByJeux($id_jeux);//recup le studio
 
+    $role = $this->getUtilisateurConnecteRole();
+    $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier'), 'supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer')
+    ]];
+
+
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
 
-    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
+    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte);
 
 }
 
 public function formulaireAjout(): void{
     $role = $this->getUtilisateurConnecteRole();
-    $contexte = ['droits' => ['ajouter' => $role !== 0 && Autorisations::peut($role, 'jeux', 'ajouter')]];
+    $contexte = ['droits' => ['formulaire_ajout' => $role !== 0 && Autorisations::peut($role, 'jeux', 'formulaire_ajout')]];
 
-    if(!$contexte['droits']['ajouter']){
+    if(!$contexte['droits']['formulaire_ajout']){
         http_response_code(403);
         die("Action inderdit");
     }
 
     $studios = $this->studioRepository->findAll();
-    $this->jeuxView->afficherFormulaireAjout($studios);
+    $this->jeuxView->afficherFormulaireAjout($studios , $contexte);
 }
 
 public function formulaireModification($id): void{
     $role = $this->getUtilisateurConnecteRole();
-    $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier')]];
+    $contexte = ['droits' => ['formulaire_modification' => $role !== 0 && Autorisations::peut($role, 'jeux', 'formulaire_modification')]];
 
-    if(!$contexte['droits']['modifier']){
+    if(!$contexte['droits']['formulaire_modification']){
         http_response_code(403);
         die("Action inderdit");
     }
@@ -193,17 +204,7 @@ public function ajouter(): void{
             http_response_code(400);
             exit;
         }
-        /*
-        $autori = new Autorisations();
-        $user = $this->utilisateurrepository->findById($_SESSION['utilisateur_id']);
-        if($user === null){
-            http_response_code(400);
-            exit;
-        }
 
-        $autori->exiger($user->getrole(), 'iut' , 'ecrire');
-
-        */
         $role = $this->getUtilisateurConnecteRole();
         $contexte = ['droits' => ['supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer')]];
 
@@ -317,9 +318,6 @@ public function ajouter(): void{
 
 
     }
-
-
-
 
     public function modifier_avis(): void{
         if (!Csrf::verifier($_POST['jeton'] ?? null)) {

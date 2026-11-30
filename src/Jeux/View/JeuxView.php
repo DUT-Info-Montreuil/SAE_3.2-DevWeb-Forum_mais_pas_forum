@@ -12,7 +12,7 @@ class JeuxView extends Vue
 
     }
 
-    public function afficherListe(array $jeux): void
+    public function afficherListe(array $jeux , array $contexte): void
     {   $this->debutContenu();
         ?>
         <?php
@@ -21,8 +21,15 @@ class JeuxView extends Vue
             <p>
             <a href="index.php?module=jeux&route=detail&id_jeux=<?= $j->getId() ?>"><?= e($j->getNom_jeux()) ?></a><br>
 
+                    <?php
+        if (!empty($contexte['droits']['modifier'])){
+        ?>
 
-            <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= $j->getId() ?>"> Modifier </a>
+                   <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= $j->getId() ?>"> Modifier </a>
+
+            <?php
+        }
+        ?>
 
             </p>
 
@@ -31,11 +38,22 @@ class JeuxView extends Vue
     }
 
     ?>
-        <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
     <?php
+
+        ?>
+
+        <?php
+        if (!empty($contexte['droits']['ajouter'])){
+        ?>
+
+        <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
+            <?php
+        }
+
+
         $this->afficherPage('Listes des jeux');
     }
-    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis): void
+    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte): void
     {
 
         $this->debutContenu();
@@ -78,14 +96,27 @@ class JeuxView extends Vue
 <!--            }-->
 <!--            echo "<a href=\"index.php?module=departement&route=formulaire_ajout&id_iut={$iut->getId()}\"> Ajouter </a>";-->
 <!--            */-->
+
+        <?php
+        if (!empty($contexte['droits']['modifier'])){
+            ?>
+
             <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= e($jeux->getId()) ?>"> Modifier </a><br>
 
+            <?php
+        }
+        ?>
 
+        <?php
+        if (!empty($contexte['droits']['supprimer'])){
+            ?>
             <form method="post" action="index.php?module=jeux&route=supprimer"><br>
-            <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
-            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
-            <button type="submit">Supprimer le jeux</button>
-            </form>
+                <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
+                <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
+                <button type="submit">Supprimer</button></form>
+            <?php
+        }
+        ?>
 
         <?php
         $idUtilisateurConnecte = $_SESSION['id_utilisateur'] ?? null;
@@ -182,22 +213,21 @@ class JeuxView extends Vue
                 </dl>
             <?php } ?>
 
-            <form method="post" action="index.php?module=jeux&route=supprimer"><br>
-            <input type="hidden" name="id_jeux" value="' . $jeux->getId() . '">
-            <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
-            <button type="submit">Supprimer</button>
+
             </form>
 
         </details>
 
         <a href="index.php?module=jeux">Retour</a>
 
+
+
     <?php } ?>
         <?php
     $this->afficherPage("Afficher Details");
     }
 
-    public function afficherFormulaireAjout(array $studios): void{
+    public function afficherFormulaireAjout(array $studios , array $contexte): void{
         $this->debutContenu();
         ?>
         <form  id="formulaire-jeux" method="post" action="index.php?module=jeux&route=ajouter" enctype="multipart/form-data">
@@ -227,7 +257,14 @@ class JeuxView extends Vue
             <button type="Submit"> Ajouter </button>
             <a href="index.php?module=jeux">Retour</a>
         </form>
+
         <?php
+        if (!empty($contexte['droits']['ajouter'])){
+            ?>
+
+            <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
+            <?php
+        }
         $this->afficherPage("Formulaire d'ajout");
 
     }
