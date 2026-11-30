@@ -74,7 +74,7 @@ elseif($module == "jeux"){
     $demandeview = new DemandeView();
     $demanderepository = new DemandeRepository();
     $jeuxrepository = new JeuxRepository();
-    $controlleurdemande = new DemandeController($demanderepository , $jeuxrepository , $demandeview);
+    $controlleurdemande = new DemandeController($demanderepository , $jeuxrepository , $demandeview , new StudioRepository());
     $router = new DemandeRouteur($controlleurdemande);
     $router->router();
 }

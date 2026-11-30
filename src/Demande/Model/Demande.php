@@ -16,8 +16,9 @@ private int $id_utilisateur;
 private ?int $id_jeux;
 private string $nom_utilisateur;
 private string $nom_jeux;
+private string $logo_propose;
 
-public function __construct(int $id_demande , string $type_demande , string $statut , string $date_demande , string $description_demande , string $nom_jeux_propose , string $description_jeux_propose , string $configuration_minimal_propose , string $configuration_requise_propose , int $id_utilisateur , ?int $id_jeux , string $nom_utilisateur = '' , string $nom_jeux = ''){
+public function __construct(int $id_demande , string $type_demande , string $statut , string $date_demande , string $description_demande , string $nom_jeux_propose , string $description_jeux_propose , string $configuration_minimal_propose , string $configuration_requise_propose , int $id_utilisateur , ?int $id_jeux , string $nom_utilisateur = '' , string $nom_jeux = '' , string $logo_propose = ''){
     $this->id_demande = $id_demande;
     $this->type_demande = $type_demande;
     $this->statut = $statut;
@@ -31,6 +32,7 @@ public function __construct(int $id_demande , string $type_demande , string $sta
     $this->id_jeux = $id_jeux;
     $this->nom_utilisateur = $nom_utilisateur;
     $this->nom_jeux = $nom_jeux;
+    $this->logo_propose = $logo_propose;
 }
 
 public function getId(): int{
@@ -67,6 +69,10 @@ public function getConfig_minimal_propose(): string{
 
 public function getConfig_requise_propose(): string{
     return $this->configuration_requise_propose;
+}
+
+public function getLogo_propose(): string{
+    return $this->logo_propose;
 }
 
 public function getId_utilisateur(): int{
@@ -107,7 +113,8 @@ public static function fromArray(array $data): self{
         (int) $data["id_utilisateur"] ,
         $data["id_jeux"] === null ? null : (int) $data["id_jeux"] ,
         $data["nom_utilisateur"] ?? '' ,
-        $data["nom_jeux"] ?? ''
+        $data["nom_jeux"] ?? '' ,
+        $data["logo_propose"] ?? ''
     );
 }
 

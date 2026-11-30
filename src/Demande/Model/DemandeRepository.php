@@ -54,8 +54,8 @@ class DemandeRepository extends BDD{
     }
 
     public function creer(Demande $d): int{
-        $requete = self::$pdo->prepare("INSERT INTO Demande (type_demande , statut , date_demande , description_demande , nom_jeux_propose , description_jeux_propose , configuration_minimal_propose , configuration_requise_propose , id_utilisateur , id_jeux)
-                                        VALUES (:type_demande , :statut , :date_demande , :description_demande , :nom_jeux_propose , :description_jeux_propose , :configuration_minimal_propose , :configuration_requise_propose , :id_utilisateur , :id_jeux)");
+        $requete = self::$pdo->prepare("INSERT INTO Demande (type_demande , statut , date_demande , description_demande , nom_jeux_propose , description_jeux_propose , configuration_minimal_propose , configuration_requise_propose , logo_propose , id_utilisateur , id_jeux)
+                                        VALUES (:type_demande , :statut , :date_demande , :description_demande , :nom_jeux_propose , :description_jeux_propose , :configuration_minimal_propose , :configuration_requise_propose , :logo_propose , :id_utilisateur , :id_jeux)");
         $requete->execute([
             "type_demande" => $d->getType() ,
             "statut" => $d->getStatut() ,
@@ -65,6 +65,7 @@ class DemandeRepository extends BDD{
             "description_jeux_propose" => $d->getDescription_propose() ,
             "configuration_minimal_propose" => $d->getConfig_minimal_propose() ,
             "configuration_requise_propose" => $d->getConfig_requise_propose() ,
+            "logo_propose" => $d->getLogo_propose() ,
             "id_utilisateur" => $d->getId_utilisateur() ,
             "id_jeux" => $d->getId_jeux()
         ]);

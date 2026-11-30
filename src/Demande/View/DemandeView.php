@@ -22,31 +22,45 @@ class DemandeView extends Vue
         $this->afficherPage('Mes demandes');
     }
 
-    public function afficherFormulaireAjout(array $menu): void{
+    public function afficherFormulaireAjout(array $menu , array $studios): void{
         $this->debutContenu();
         $this->afficherMenu($menu);
         ?>
         <h1>Demander l'ajout d'un jeu</h1>
-        <form action="index.php?module=demande&amp;route=creer" method="post">
+        <form id="formulaire-jeux" method="post" action="index.php?module=demande&amp;route=creer" enctype="multipart/form-data">
             <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
             <input type="hidden" name="type_demande" value="ajout">
 
-            <label for="nom_jeux_propose">Nom du jeu</label>
-            <input type="text" id="nom_jeux_propose" name="nom_jeux_propose" maxlength="256" required>
+            <label for="nom_jeux_propose">Nom</label>
+            <input type="text" id="nom_jeux_propose" name="nom_jeux_propose" maxlength="256" required><br>
 
-            <label for="description_jeux_propose">Description (facultatif)</label>
-            <textarea id="description_jeux_propose" name="description_jeux_propose" rows="5" cols="40" maxlength="256"></textarea>
+            <label> Studio développeur du jeu</label>
+            <?php foreach ($studios as $studio){ ?>
+                <div>
+                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
+                    <label for="studio<?= $studio->getIdStudio() ?>">
+                        <?= e($studio->getNomStudio()) ?>
+                    </label>
+                </div>
+            <?php } ?>
+            <p id="erreur-studio" role="alert"></p>
+            <br>
 
-            <label for="configuration_minimal_propose">Configuration minimale (facultatif)</label>
-            <input type="text" id="configuration_minimal_propose" name="configuration_minimal_propose" maxlength="256">
+            <label for="logo">logo</label>
+            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>
 
-            <label for="configuration_requise_propose">Configuration recommandée (facultatif)</label>
-            <input type="text" id="configuration_requise_propose" name="configuration_requise_propose" maxlength="256">
+            <label for="configuration_minimal_propose">configuration minimal</label>
+            <input type="text" id="configuration_minimal_propose" name="configuration_minimal_propose" maxlength="256" required><br>
 
-            <label for="description_demande">Un mot pour l'administrateur (facultatif)</label>
-            <textarea id="description_demande" name="description_demande" rows="3" cols="40" maxlength="256"></textarea>
+            <label for="configuration_requise_propose">configuration requise</label>
+            <input type="text" id="configuration_requise_propose" name="configuration_requise_propose" maxlength="256" required><br>
+
+            <textarea name="description_jeux_propose" rows="5" cols="40" maxlength="256" required placeholder="Description du jeu"></textarea><br>
+
+            <textarea name="description_demande" rows="3" cols="40" maxlength="256" placeholder="Un mot pour l'administrateur (facultatif)"></textarea><br>
 
             <button type="submit">Envoyer la demande</button>
+            <a href="index.php?module=demande&amp;route=mes_demandes">Retour</a>
         </form>
         <?php
         $this->afficherPage('Demander l\'ajout d\'un jeu');
@@ -85,7 +99,7 @@ class DemandeView extends Vue
         $this->afficherPage('Signaler une erreur');
     }
 
-    public function afficherDetail(Demande $demande , bool $peutTraiter , array $menu): void{
+    public function afficherDetail(Demande $demande , bool $peutTraiter , array $menu , array $studios = []): void{
         $this->debutContenu();
         $this->afficherMenu($menu);
         ?>
@@ -108,6 +122,22 @@ class DemandeView extends Vue
             <p>Description : <?= e($demande->getDescription_propose()) ?></p>
             <p>Configuration minimale : <?= e($demande->getConfig_minimal_propose()) ?></p>
             <p>Configuration recommandée : <?= e($demande->getConfig_requise_propose()) ?></p>
+            <?php if($demande->getType() === 'ajout'){ ?>
+                <?php
+                $logo = $demande->getLogo_propose();
+                $valide = preg_match('~\Aimages/[a-f0-9]{32}.(png|jpg|svg)\z~',$logo) === 1;
+                if($valide && is_file(__DIR__ . '/../../../data/' . $logo)){ ?>
+                    <p>Logo :<br><img src="<?= e('../data/' . $logo) ?>" alt="logo proposé" width="180"></p>
+                <?php }else{ ?>
+                    <p>Logo indisponible</p>
+                <?php } ?>
+                <p>Studio(s) développeur :</p>
+                <ul>
+                    <?php foreach($studios as $studio){ ?>
+                        <li><?= e($studio->getNomStudio()) ?></li>
+                    <?php } ?>
+                </ul>
+            <?php } ?>
         </section>
         <?php
         if($peutTraiter){
