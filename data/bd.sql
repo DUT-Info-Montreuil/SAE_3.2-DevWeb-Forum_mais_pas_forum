@@ -4,7 +4,8 @@ CREATE TABLE Jeux(
                      description_jeux VARCHAR(256),
                      configuration_minimal VARCHAR(256),
                      configuration_requise VARCHAR(256),
-                     logo VARCHAR(256) NOT NULL
+                     logo VARCHAR(256) NOT NULL,
+                     nb_vues INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Role(
