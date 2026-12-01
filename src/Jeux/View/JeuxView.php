@@ -65,7 +65,7 @@ class JeuxView extends Vue
             $logo = $jeux->getLogo();
             //$logosAutorises = ['logos/iut-montreuil.svg','logos/iut-villetaneuse.svg','logos/iut-paris.svg'];
             //$fourni = in_array($logo , $logosAutorises , true);
-            $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~', $logo) === 1;
+            $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
 
             $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
 

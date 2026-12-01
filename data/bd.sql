@@ -4,7 +4,8 @@ CREATE TABLE Jeux(
                      description_jeux VARCHAR(256),
                      configuration_minimal VARCHAR(256),
                      configuration_requise VARCHAR(256),
-                     logo VARCHAR(256) NOT NULL
+                     logo VARCHAR(256) NOT NULL,
+                     nb_vues INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE Role(
@@ -50,15 +51,22 @@ CREATE TABLE Extension(
    FOREIGN KEY(id_studio) REFERENCES Studio(id_studio),
    FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux)
 );
-
 CREATE TABLE Demande(
-                        id_demande INT,
+                        id_demande INTEGER PRIMARY KEY AUTOINCREMENT,
+                        type_demande VARCHAR(256) NOT NULL,
+                        statut VARCHAR(256) NOT NULL,
+                        date_demande DATE NOT NULL,
                         description_demande VARCHAR(256),
-                        date_demande DATE,
-                        type_demande VARCHAR(256),
-                        PRIMARY KEY(id_demande)
+                        nom_jeux_propose VARCHAR(256),
+                        description_jeux_propose VARCHAR(256),
+                        configuration_minimal_propose VARCHAR(256),
+                        configuration_requise_propose VARCHAR(256),
+                        id_utilisateur INTEGER NOT NULL,
+                        id_jeux INTEGER,
+                        logo VARCHAR(256) NOT NULL,
+                        FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
+                        FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux) ON DELETE CASCADE
 );
-
 CREATE TABLE Utilisateur(
                             id_utilisateur INTEGER PRIMARY KEY AUTOINCREMENT,
                             nom_utilisateur VARCHAR(256) NOT NULL,
@@ -130,15 +138,15 @@ CREATE TABLE Developper(
    FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux),
    FOREIGN KEY(id_studio) REFERENCES Studio(id_studio)
 );
-
 CREATE TABLE Notification_demande(
-   id_utilisateur INT,
-   id_demande INT,
-   date_notif_demande DATE,
-   description_notif_demande VARCHAR(256),
-   PRIMARY KEY(id_utilisateur, id_demande),
-   FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur),
-   FOREIGN KEY(id_demande) REFERENCES Demande(id_demande)
+                                     id_utilisateur INTEGER,
+                                     id_demande INTEGER,
+                                     date_notif_demande DATE,
+                                     description_notif_demande VARCHAR(256),
+                                     lue INTEGER NOT NULL DEFAULT 0,
+                                     PRIMARY KEY(id_utilisateur, id_demande),
+                                     FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
+                                     FOREIGN KEY(id_demande) REFERENCES Demande(id_demande) ON DELETE CASCADE
 );
 
 CREATE TABLE Avoir(

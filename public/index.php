@@ -22,11 +22,24 @@ require_once __DIR__ . '/../src/Jeux/Model/JeuxRepository.php';
 require_once __DIR__ . '/../src/Jeux/View/JeuxView.php';
 require_once __DIR__ . '/../src/Jeux/JeuxRouter.php';
 
+//Module Demande
+require_once __DIR__ . '/../src/Demande/Controller/DemandeController.php';
+require_once __DIR__ . '/../src/Demande/Model/Demande.php';
+require_once __DIR__ . '/../src/Demande/Model/DemandeRepository.php';
+require_once __DIR__ . '/../src/Demande/View/DemandeView.php';
+require_once __DIR__ . '/../src/Demande/DemandeRouter.php';
+
 //Require Studio
 require_once __DIR__ . '/../src/Studio/RouteurStudio.php';
 require_once __DIR__ . '/../src/Studio/Controller/StudioController.php';
 require_once __DIR__ . '/../src/Studio/Model/StudioRepository.php';
 require_once __DIR__ . '/../src/Studio/Vue/StudioView.php';
+
+//Require CatalogueJeux
+require_once __DIR__ . '/../src/CatalogueJeux/CatalogueJeuxRouteur.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Controller/CatalogueJeuxController.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Model/CatalogueJeuxRepository.php';
+require_once __DIR__ . '/../src/CatalogueJeux/Vue/CatalogueJeuxView.php';
 
 //lien test
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
@@ -47,9 +60,9 @@ else {
 $module = $_GET['module'] ?? 'utilisateur';
 
 if ($module ==='utilisateur'){
-$controleur = new UtilisateurController(new UtilisateurRepository ,new UtilisateurView );
-$routeur = new UtilisateurRouteur($controleur);
-$routeur->router();
+    $controleur = new UtilisateurController(new UtilisateurRepository ,new UtilisateurView );
+    $routeur = new UtilisateurRouteur($controleur);
+    $routeur->router();
 }
 elseif($module == "jeux"){
     $utilisateurrepository = new UtilisateurRepository();
@@ -58,10 +71,22 @@ elseif($module == "jeux"){
     $controlleurjeux = new JeuxController($jeuxrepository , $jeuxview , new StudioRepository() , $utilisateurrepository);
     $router = new JeuxRouteur($controlleurjeux);
     $router->router();
+}elseif($module == "demande"){
+    $demandeview = new DemandeView();
+    $demanderepository = new DemandeRepository();
+    $jeuxrepository = new JeuxRepository();
+    $controlleurdemande = new DemandeController($demanderepository , $jeuxrepository , $demandeview , new StudioRepository());
+    $router = new DemandeRouteur($controlleurdemande);
+    $router->router();
 }
 elseif ($module == "studio") {
     $controleur = new StudioController(new StudioRepository() ,new StudioView() ,new UtilisateurRepository());
     $routeur = new RouteurStudio($controleur);
+    $routeur->router();
+}
+elseif ($module == "catalogueJeu") {
+    $controleur = new CatalogueJeuxController(new CatalogueJeuxRepository(), new CatalogueJeuxView());
+    $routeur = new CatalogueJeuxRouteur($controleur);
     $routeur->router();
 }
 else{

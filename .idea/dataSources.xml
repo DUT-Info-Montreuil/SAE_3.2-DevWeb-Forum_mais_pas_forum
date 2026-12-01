@@ -20,5 +20,12 @@
       <jdbc-url>jdbc:sqlite:C:\laragon\www\SAE_3.2-DevWeb-Forum_mais_pas_forum\data\bd.sqlite</jdbc-url>
       <working-dir>$ProjectFileDir$</working-dir>
     </data-source>
+    <data-source source="LOCAL" name="bd" uuid="8e9cd6a5-69a4-435d-b113-f1219481901f">
+      <driver-ref>sqlite.xerial</driver-ref>
+      <synchronize>true</synchronize>
+      <jdbc-driver>org.sqlite.JDBC</jdbc-driver>
+      <jdbc-url>jdbc:sqlite:$PROJECT_DIR$/data/bd.sqlite</jdbc-url>
+      <working-dir>$ProjectFileDir$</working-dir>
+    </data-source>
   </component>
 </project>
