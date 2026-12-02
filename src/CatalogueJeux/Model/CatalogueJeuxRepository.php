@@ -6,8 +6,8 @@ class CatalogueJeuxRepository extends BDD{
 
     private const TRIS = [
         'nom'        => 'j.nom_jeux COLLATE NOCASE ASC',
-        'popularite' => 'popularite DESC, note_moyenne DESC, j.nom_jeux ASC',
-        'vues'       => 'j.nb_vues DESC, j.nom_jeux ASC',
+        'popularite' => 'note_moyenne DESC, nb_avis DESC, j.nom_jeux COLLATE NOCASE ASC',
+        'vues'       => 'visiteurs DESC, j.nom_jeux COLLATE NOCASE ASC',
     ];
 
     public function __construct(){
@@ -39,20 +39,17 @@ class CatalogueJeuxRepository extends BDD{
         return $this->hydrater($stmt->fetchAll(PDO::FETCH_ASSOC));
     }
 
-    public function incrementerVues(int $idJeux): void{
-        $stmt = self::$pdo->prepare('UPDATE Jeux SET nb_vues = nb_vues + 1 WHERE id_jeux = :id');
-        $stmt->execute([':id' => $idJeux]);
-    }
-
     private function sqlBase(string $where, string $tri): string{
         $ordre = self::TRIS[self::triValide($tri)];
 
-        return 'SELECT j.id_jeux, j.nom_jeux, j.description_jeux, j.logo, j.nb_vues,
+        return 'SELECT j.id_jeux, j.nom_jeux, j.description_jeux, j.logo,
                        GROUP_CONCAT(g.Genre, \', \') AS genres,
-                       (SELECT COUNT(*) FROM "Enregistrer_Bibliothèque_" b
-                         WHERE b.id_jeux = j.id_jeux) AS popularite,
-                       (SELECT COALESCE(AVG(a.note), 0) FROM Donne_avis a
-                         WHERE a.id_jeux = j.id_jeux) AS note_moyenne
+                       (SELECT AVG(a.note) FROM Donne_avis a
+                         WHERE a.id_jeux = j.id_jeux) AS note_moyenne,
+                       (SELECT COUNT(*) FROM Donne_avis a2
+                         WHERE a2.id_jeux = j.id_jeux) AS nb_avis,
+                       (SELECT COUNT(*) FROM Visite v
+                         WHERE v.id_jeux = j.id_jeux) AS visiteurs
                 FROM Jeux j
                 LEFT JOIN Detient d ON d.id_jeux = j.id_jeux
                 LEFT JOIN Genre g ON g.id_genre = d.id_genre
@@ -70,8 +67,9 @@ class CatalogueJeuxRepository extends BDD{
                 $l['description_jeux'],
                 (string) $l['logo'],
                 $l['genres'],
-                (int) $l['popularite'],
-                (int) $l['nb_vues'],
+                $l['note_moyenne'] === null ? null : round((float) $l['note_moyenne'], 1),
+                (int) $l['nb_avis'],
+                (int) $l['visiteurs']
             );
         }
         return $jeux;
