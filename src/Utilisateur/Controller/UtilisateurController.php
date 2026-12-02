@@ -59,6 +59,14 @@ class UtilisateurController
     {
         $this->vue->afficherFormulaireConnexion();
     }
+    public function formulaireconnexionAdminAuto()
+    {
+        $this->vue->connexionAutoAdmin();
+    }
+    public function formulaireconnexionUtilisateurAuto()
+    {
+        $this->vue->connexionAutoUtilisateurABC();
+    }
 
     public function connexion(): void{
         //juste verifier les 3 valeurs
