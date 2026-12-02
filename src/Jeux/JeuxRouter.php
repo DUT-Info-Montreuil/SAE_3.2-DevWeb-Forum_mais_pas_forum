@@ -1,5 +1,5 @@
 <?php
-class JeuxRouteur{
+class  JeuxRouteur{
     private JeuxController  $jeuxController;
 
     public function __construct(JeuxController  $jeuxController){

@@ -39,8 +39,6 @@ public function detail(int $id_jeux): void{
 
 
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
-    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
-
     $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte);
 
 }
@@ -68,8 +66,9 @@ public function formulaireModification($id): void{
     }
 
     $monid = $this->jeuxRepository->findById($id);
+    $studioid = $this->studioRepository->findAll();
     if($monid !== null){
-        $this->jeuxView->afficherFormulaireModification($monid);
+        $this->jeuxView->afficherFormulaireModification($monid , $studioid);
 
     }else{
         http_response_code(404);

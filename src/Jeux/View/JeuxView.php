@@ -88,15 +88,6 @@ class JeuxView extends Vue
         self::afficherRelationStudioJeux($studios);
         ?>
 
-        <!--            //echo "<img src=\"../data/{$jeux->getLogo()}\" width=\"300\">";-->
-<!--            /*-->
-<!--            foreach ($dept as $departement) {-->
-<!--                echo "<h1> Specialite : {$departement->getspecialite()}</h1>";-->
-<!--                echo "<a href=\"index.php?module=departement&route=detail&id={$departement->getid()}\"> {$departement->getspecialite()} </a><br>";-->
-<!--            }-->
-<!--            echo "<a href=\"index.php?module=departement&route=formulaire_ajout&id_iut={$iut->getId()}\"> Ajouter </a>";-->
-<!--            */-->
-
         <?php
         if (!empty($contexte['droits']['modifier'])){
             ?>
@@ -232,6 +223,7 @@ class JeuxView extends Vue
         ?>
         <form  id="formulaire-jeux" method="post" action="index.php?module=jeux&route=ajouter" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
+
             <label for="nom_jeux">Nom</label>
             <input type ="text" required name="nom_jeux"><br>
             <label for="id_studio"> Studio développeur du jeu</label>
@@ -270,7 +262,7 @@ class JeuxView extends Vue
     }
 
 
-    public function afficherFormulaireModification(Jeux $j): void
+    public function afficherFormulaireModification(Jeux $j , array $studios): void
     {
         $this->debutContenu();
         ?>
@@ -279,19 +271,35 @@ class JeuxView extends Vue
 
     <input type="hidden" name="id_jeux" value="<?=  $j->getId()  ?>">
         <label>Nom : </label>
-        <input type="text" name="nom_jeux" required placeholder="Modifier Le Nom du jeu" value="<?=
-            e($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') ?>">
-         <label>Configuration minimal : </label>
-        <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>">
+
+            <input type="text" name="nom_jeux" required placeholder="Modifier Le Nom du jeu" value="<?=
+            e($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') ?>"><br>
+            <label for="id_studio"> Studio développeur du jeu</label>
+d
+            <?php
+            foreach ($studios as $studio){ ?>
+                <div>
+                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
+                    <label for="studio<?= $studio->getIdStudio() ?>">
+                        <?= e($studio->getNomStudio()) ?>
+                    </label>
+                </div>
+            <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
+            ?>
+            <br>
+            <label for="logo">Logo</label>
+            <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml"><br>
+
+            <label for="logoactuelle">Logo actuelle</label><br>
+            <img src="../data/ <?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150"><br>
+
+
+        <label>Configuration minimal : </label>
+        <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
          <label>Configuration requise : </label>
-        <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>">
-         <label>Description : </label>
+        <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
         <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" > <?= e($j->getDescription()) ?></textarea>
-        <img src="../data/ <?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150">
 
-        <input type="file" name="logo" accept="image/png,image/jpeg,image/svg+xml">
-
-        <p>Ne choisissez aucun fichier pour conserver le logo actuel</p>
             <button type="Submit"> Modifier </button>
 
 
