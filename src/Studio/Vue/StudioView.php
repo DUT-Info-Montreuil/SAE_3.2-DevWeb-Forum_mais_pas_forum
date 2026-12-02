@@ -67,7 +67,7 @@ class StudioView extends Vue
                             <img src="<?=  e($src)  ?>" alt="logo de <?=  e($studio->getNomStudio())  ?>" width="180">
                         </a>
                     </div>
-                    ...
+
                 </div>
                 <?php
             } else { ?>

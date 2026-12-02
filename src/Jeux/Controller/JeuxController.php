@@ -39,7 +39,6 @@ public function detail(int $id_jeux): void{
 
 
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
-    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
 
     $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte);
 
