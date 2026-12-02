@@ -190,7 +190,13 @@ class JeuxRepository extends BDD{
         return $resultats->fetchAll(PDO::FETCH_ASSOC);
     }
 
-
-
-
+    public function enregistrerVisite(int $id_utilisateur, int $id_jeux): void{
+        $requete = self::$pdo->prepare(
+            "INSERT OR IGNORE INTO Visite (id_utilisateur, id_jeux) VALUES (:id_utilisateur, :id_jeux)"
+        );
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+    }
 }

@@ -14,8 +14,8 @@ class CatalogueJeuxView extends Vue{
         <label for="tri-jeux">Trier par</label>
         <select id="tri-jeux">
             <option value="nom">Nom (A-Z)</option>
-            <option value="popularite">Popularité</option>
-            <option value="vues">Plus visité</option>
+            <option value="popularite">Mieux notés</option>
+            <option value="vues">Plus visités</option>
         </select>
 
         <p id="etat-recherche" role="status"></p>
@@ -33,9 +33,11 @@ class CatalogueJeuxView extends Vue{
             return;
         }
         foreach ($jeux as $jeu) {
+            $lien = 'index.php?module=jeux&amp;route=detail&amp;id_jeux=' . e((string) $jeu->getId());
+            $note = $jeu->getNoteMoyenne();
             ?>
             <article class="jeu">
-                <a href="index.php?module=jeux&amp;route=detail&amp;id_jeux=<?= e((string) $jeu->getId()) ?>">
+                <a href="<?= $lien ?>">
                     <img src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"
                          width="64"
@@ -46,8 +48,12 @@ class CatalogueJeuxView extends Vue{
                 <p class="genres"><?= e($jeu->getGenres()) ?></p>
                 <p class="description"><?= e($jeu->getDescription()) ?></p>
                 <p class="stats">
-                    Popularité : <?= $jeu->getPopularite() ?> |
-                    Vues : <?= $jeu->getVues() ?> |
+                    <?php if ($note === null) { ?>
+                        Pas encore noté
+                    <?php } else { ?>
+                        Note : <?= e((string) $note) ?>/5 (<?= $jeu->getNbAvis() ?> avis)
+                    <?php } ?>
+                    | Visiteurs : <?= $jeu->getVisiteurs() ?>
                 </p>
             </article>
             <?php

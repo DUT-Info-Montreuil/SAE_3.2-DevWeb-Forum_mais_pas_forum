@@ -26,6 +26,11 @@ public function liste(): void{
 
 public function detail(int $id_jeux): void{
     $jeux = $this->jeuxRepository->findById($id_jeux);
+
+    if ($jeux !== null && isset($_SESSION['id_utilisateur'])) {
+        $this->jeuxRepository->enregistrerVisite((int) $_SESSION['id_utilisateur'], $id_jeux);
+    }
+
     $studio = $this->jeuxRepository->findStudioByJeux($id_jeux);//recup le studio
 
     $role = $this->getUtilisateurConnecteRole();
@@ -34,6 +39,7 @@ public function detail(int $id_jeux): void{
 
 
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
+    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
 
     $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte);
 
@@ -159,8 +165,6 @@ public function ajouter(): void{
             $cheminLogo = $nouveauLogo;
         }
 
-
-//
         $nouveauJeux = new Jeux(
             $id_jeux ,
             $_POST['nom_jeux'],
@@ -313,10 +317,6 @@ public function ajouter(): void{
         }
         header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
         exit;
-
-
-
-
     }
 
     public function modifier_avis(): void{

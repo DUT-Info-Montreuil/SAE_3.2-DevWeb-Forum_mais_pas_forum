@@ -31,25 +31,30 @@ $(function () {
             return;
         }
         jeux.forEach(function (jeu) {
+            const href = 'index.php?module=jeux&route=detail&id_jeux=' + encodeURIComponent(jeu.id);
             const $carte = $('<article class="jeu">');
-            const $lien = $('<a>').attr('href',
-                'index.php?module=jeux&route=detail&id_jeux=' + encodeURIComponent(jeu.id));
-            // même chemin que dans la vue PHP (../data/) pour que les images s'affichent pareil
-            $lien.append($('<img width="64" height="64">')
-                .attr('src', '../data/' + jeu.logo)
-                .attr('alt', 'Voir le jeu ' + jeu.nom));
-            $carte.append($lien);
-            $carte.append($('<h2>').text(jeu.nom));
+
+            $carte.append($('<a>').attr('href', href).append(
+                $('<img width="64" height="64">')
+                    .attr('src', '../data/' + jeu.logo)
+                    .attr('alt', 'Voir le jeu ' + jeu.nom)
+            ));
+            $carte.append($('<h2>').append($('<a>').text(jeu.nom)));
             $carte.append($('<p class="genres">').text(jeu.genres));
             $carte.append($('<p class="description">').text(jeu.description));
-            $carte.append($('<p class="stats">').text(
-                'Popularité : ' + jeu.popularite + ' | Vues : ' + jeu.vues + ' | Ventes : ' + jeu.ventes));
+
+            const note = (jeu.note_moyenne === null)
+                ? 'Pas encore noté'
+                : 'Note : ' + jeu.note_moyenne + '/5 (' + jeu.nb_avis + ' avis)';
+            $carte.append($('<p class="stats">').text(note + ' | Visiteurs : ' + jeu.visiteurs));
+
             $liste.append($carte);
         });
     }
 
     function rechercher() {
-        $etat.text('Recherche en cours...');
+        const q = $champ.val().trim();
+        $etat.text(q === '' ? '' : 'Recherche en cours...');
 
         if (derniereRequete) derniereRequete.abort();
 
@@ -60,18 +65,18 @@ $(function () {
             data: {
                 module: 'jeux',
                 route: 'rechercher',
-                q: $champ.val().trim(),
+                q: q,
                 tri: $tri.val()
             }
         }).done(function (data) {
             afficher(data.jeux);
-            $etat.text(data.jeux.length + ' jeu(x) trouvé(s)');
+            $etat.text(q === '' ? '' : data.jeux.length + ' jeu(x) trouvé(s)');
         }).fail(function (xhr, statut) {
             if (statut === 'abort') return;
             let msg = 'Erreur lors de la recherche (' + xhr.status + ')';
             if (xhr.responseJSON && xhr.responseJSON.erreur) msg = xhr.responseJSON.erreur;
             $etat.text(msg);
-            console.error(xhr.status, xhr.responseText); // le détail de l'erreur est dans la console F12
+            console.error(xhr.status, xhr.responseText);
         });
     }
 
