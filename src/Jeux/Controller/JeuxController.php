@@ -16,12 +16,14 @@ public function liste(): void{
 
 public function detail(int $id_jeux): void{
     $jeux = $this->jeuxRepository->findById($id_jeux);
+
+    if ($jeux !== null && isset($_SESSION['id_utilisateur'])) {
+        $this->jeuxRepository->enregistrerVisite((int) $_SESSION['id_utilisateur'], $id_jeux);
+    }
+
     $studio = $this->jeuxRepository->findStudioByJeux($id_jeux);//recup le studio
-
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
-
     $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis);
-
 }
 
 public function formulaireAjout(): void{
