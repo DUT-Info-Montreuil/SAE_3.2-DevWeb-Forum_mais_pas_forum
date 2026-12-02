@@ -24,6 +24,8 @@
               ?>
 <!--              <a href="index.php?module=utilisateur&amp;route=inscrire">Inscription</a>-->
 <!--              <a href="index.php?module=utilisateur&amp;route=connexion">Connexion</a>-->
+              <a href="index.php?module=utilisateur&amp;route=connexionAdmin">ConnexionAdmin</a><!--a retirer dans la branche main -->
+              <a href="index.php?module=utilisateur&amp;route=connexionUtilisateur">ConnexionUtilisateur</a>
     <?php
           }
     ?>

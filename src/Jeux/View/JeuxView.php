@@ -235,8 +235,16 @@ class JeuxView extends Vue
             <label for="nom_jeux">Nom</label>
             <input type ="text" required name="nom_jeux"><br>
             <label for="id_studio"> Studio développeur du jeu</label>
+            <div class="btn-group">
+                <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    Extra small button <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu">
+
             <?php
             foreach ($studios as $studio){ ?>
+
+
                     <div>
                 <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
                 <label for="studio<?= $studio->getIdStudio() ?>">
@@ -245,6 +253,8 @@ class JeuxView extends Vue
                     </div>
             <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
             ?>
+                </ul>
+            </div>
             <p id="erreur-studio" role="alert"></p>
             <br>
             <label for="logo">logo</label>

@@ -26,8 +26,10 @@ class StudioView extends Vue
     public function afficherFormulaireCreationStudio() : void{
         $this->debutContenu();
         ?>
+        <div class="jumbotron">
+            <h1>Création Studio</h1>
 
-        <h1>Création Studio</h1>
+
         <form action="index.php?module=studio&route=creerStudio" method="post" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
             <label for="nom_studio">Nom</label>
@@ -39,7 +41,8 @@ class StudioView extends Vue
             <textarea name="description_studio" id="description_studio" rows="5" cols="40" required placeholder="Decrire le studio"></textarea><br>
             <button type="submit">Envoyer</button>
         </form>
-
+        <p><a class="btn btn-primary btn-lg" href="index.php?module=studio&route=liste" role="button">Learn more</a></p>
+        </div>
         <?php
         $this->afficherPage('creation studio');
     }
@@ -57,13 +60,25 @@ class StudioView extends Vue
 
             if ($existe) {
                 $src = '../data/' . $logo;
-                echo '<img src="' . e($src) . '" alt="logo de ' . e($studio->getNomStudio()) . '" width="180">';
-            } else {
-                echo '<p>Logo indisponible</p>';
-            }
+                ?>
+                <div class="row">
+                    <div class="col-xs-6 col-md-3">
+                        <a href="#" class="thumbnail">
+                            <img src="<?=  e($src)  ?>" alt="logo de <?=  e($studio->getNomStudio())  ?>" width="180">
+                        </a>
+                    </div>
+                    ...
+                </div>
+                <?php
+            } else { ?>
+                <p>Logo indisponible</p>
+            <?php
+                }
             ?>
+            <div class="page-header">
+                <h1>Nom Studio  : <small><?=e($studio->getNomStudio())?></small></h1>
+            </div>
             <h2>id Studio  : <?=$studio->getIdStudio()?></h2>
-            <h1>nom Studio  : <?=e($studio->getNomStudio())?></h1>
             <h2>nb Abonnée  : <?=$studio->getNbAbonne()?></h2>
             <h2>Description du studio :<?=$studio->getDescriptionStudio()?></h2>
 
