@@ -185,12 +185,9 @@ public function ajouter(): void{
             }
        throw $e;
         }
-        $id_studios = $_POST['id_studio'] ?? [];
 
-        $this->jeuxRepository->supprimerrelationDevelopper();
-        foreach($id_studios as $id_studio){
-            $this->jeuxRepository->relationDevelopper($id_jeux , $id_studio);
-        }
+        $id_studios = $_POST['id_studio'] ?? [];
+        $this->jeuxRepository->supprimerrelationDevelopper($id_jeux,$id_studios);
 
         header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux );
         exit;

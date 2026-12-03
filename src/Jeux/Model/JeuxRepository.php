@@ -80,24 +80,19 @@ class JeuxRepository extends BDD{
         $requete->execute(["id_jeux" => $id_jeux]);
 
     }
-
     public function relationDevelopper(int $id_jeux, int $id_studio): void//le studio qui à créer le jeu
     {
         $requete = self::$pdo->prepare('INSERT INTO Developper (id_jeux, id_studio)VALUES (:id_jeux, :id_studio)');
         $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
     }
-
-    public function supprimerrelationDevelopper(int $id_jeux , int $id_studio): void{
-        $requete = self::$pdo->prepare('DELETE FROM Developper WHERE id_jeux = :id_jeux and id_studio = :id_studio');
-        $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
-
-}
-    public function relationDevelopperDujeux(int $id_jeux ): array{
-        $requete = self::$pdo->prepare('SELECT FROM  Developper WHERE id_jeux = :id_jeux');
+    public function supprimerrelationDevelopper(int $id_jeux ,array $id_studios): void{
+        $requete = self::$pdo->prepare('DELETE FROM Developper WHERE id_jeux = :id_jeux');// supprime tt les relations
         $requete->execute(['id_jeux' => $id_jeux]);
-        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        $requete = self::$pdo->prepare('INSERT INTO Developper (id_jeux, id_studio)VALUES (:id_jeux, :id_studio)');// crée des nouvelles relations
+        foreach ($id_studios as $id_studio) {
+            $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
+        }
 
-        return $lignes;
     }
 
 
