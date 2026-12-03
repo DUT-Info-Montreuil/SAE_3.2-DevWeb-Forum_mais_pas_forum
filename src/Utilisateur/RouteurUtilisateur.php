@@ -62,7 +62,7 @@ class UtilisateurRouteur
         }
     }
     elseif ($route === 'deconnecter') {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $this->utilisateurController->deconnecter();
         } else {
             http_response_code(405);
