@@ -86,7 +86,7 @@ class UtilisateurController
         echo ' connexion réussi';
         session_regenerate_id(true);
         $_SESSION["id_utilisateur"]= $utilisateur->getId();
-        header('Location: index.php?module=utilisateur&route=test');
+        header('Location: index.php?module=catalogueJeu&route=liste');
         exit;
 
     }

@@ -242,11 +242,11 @@ class JeuxView extends Vue
                 <ul class="dropdown-menu">
 
             <?php
-            foreach ($studios as $studio){ ?>
+            foreach ($studios as $studio){ $studios?>
 
 
                     <div>
-                <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
+                <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  value="<?= $studio->getIdStudio() ?>">
                 <label for="studio<?= $studio->getIdStudio() ?>">
                     <?= e($studio->getNomStudio()) ?>
                 </label>

@@ -52,9 +52,9 @@ if (!isset($_SESSION["jeton"])){
     echo $_SESSION["jeton"];// afficher le jeton , pas obliger c juste pour test
 }
 else {
-    echo $_SESSION["jeton"];// a un jeton
+
 //	unset($_SESSION["jeton"]);//  pour vider une session du token
-    echo "a un jeton";
+
 }
 
 $module = $_GET['module'] ?? 'utilisateur';
