@@ -66,9 +66,10 @@ public function formulaireModification($id): void{
     }
 
     $monid = $this->jeuxRepository->findById($id);
+    $studioavantmodif = $this->jeuxRepository->findStudioByJeux($id);
     $studioid = $this->studioRepository->findAll();
     if($monid !== null){
-        $this->jeuxView->afficherFormulaireModification($monid , $studioid);
+        $this->jeuxView->afficherFormulaireModification($monid , $studioid , $studioavantmodif);
 
     }else{
         http_response_code(404);
@@ -183,6 +184,12 @@ public function ajouter(): void{
             }
             }
        throw $e;
+        }
+        $id_studios = $_POST['id_studio'] ?? [];
+
+        $this->jeuxRepository->supprimerrelationDevelopper();
+        foreach($id_studios as $id_studio){
+            $this->jeuxRepository->relationDevelopper($id_jeux , $id_studio);
         }
 
         header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux );
@@ -352,7 +359,6 @@ public function ajouter(): void{
             http_response_code(404);
             exit('Utilisateur introuvable');
         }
-
     $this->jeuxRepository->modifier_avis(
             $id_utilisateur,
             $id_jeux,
@@ -405,5 +411,53 @@ public function ajouter(): void{
 
         return $u->getRole();
     }
+
+    public function modifier_studio(): void{
+        if (!Csrf::verifier($_POST['jeton'] ?? null)) {
+            http_response_code(403);
+            die('Jeton CSRF invalide');
+        }
+        if($_SERVER['REQUEST_METHOD'] !== 'POST'){
+            http_response_code(404);
+            exit;
+        }
+
+
+        $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
+        $id_studio = $_POST['id_studio'] ?? [];
+
+        if ($id_jeux === false || $id_jeux === null || $id_studio === false || $id_studio === null) {
+            http_response_code(400);
+            exit('Informations invalides');
+        }
+
+        $jeu = $this->jeuxRepository->findById($id_jeux);
+        $studio = $this->studioRepository->findById($id_studio);
+        if ($jeu === null ) {
+            http_response_code(404);
+            exit('Jeu non trouvée');
+        }
+
+        if ($studio === null) {
+            http_response_code(404);
+            exit('Studio non trouvée');
+        }
+
+        $id_utilisateur = $_SESSION['id_utilisateur'] ?? null;
+
+        if($id_utilisateur == null){
+            http_response_code(404);
+            exit('Utilisateur introuvable');
+        }
+        $this->jeuxRepository->modifier_studio(
+            $id_jeux,
+            $id_studio,
+        );
+
+        header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
+        exit;
+    }
+
+
 
 }

@@ -8,11 +8,13 @@ class StudioController {
     private StudioView $vue;
     private UtilisateurRepository $utilisateurRepository;
 
+
     public function __construct( StudioRepository $studioRepository,  StudioView $vue ,UtilisateurRepository $utilisateurRepository)
     {
         $this ->studioRepository = $studioRepository;
         $this ->vue = $vue;
         $this->utilisateurRepository = $utilisateurRepository;
+
     }
 
     private function enregistrerLogo(): ?string {

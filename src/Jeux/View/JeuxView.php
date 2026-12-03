@@ -262,7 +262,7 @@ class JeuxView extends Vue
     }
 
 
-    public function afficherFormulaireModification(Jeux $j , array $studios): void
+    public function afficherFormulaireModification(Jeux $j , array $studios , array $studioavantmodification): void
     {
         $this->debutContenu();
         ?>
@@ -275,17 +275,36 @@ class JeuxView extends Vue
             <input type="text" name="nom_jeux" required placeholder="Modifier Le Nom du jeu" value="<?=
             e($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') ?>"><br>
             <label for="id_studio"> Studio développeur du jeu</label>
-d
+
             <?php
             foreach ($studios as $studio){ ?>
                 <div>
-                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
+                    <?php
+                     $aa = false;
+                    foreach($studioavantmodification as $s) {
+                        if ($aa === false && $studio->getIdStudio() === $s->getIdStudio()) {
+                            $aa = true;
+                        }
+                    }?>
+                         <?php if($aa === true){?>
+                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  checked value="<?= $studio->getIdStudio() ?> ">
+                    <label for="studio<?= $studio->getIdStudio() ?>">
+                        <?= e($studio->getNomStudio()) ?>
+
+                    </label>
+                   <?php }else{?>
+                            <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"   value="<?= $studio->getIdStudio() ?> ">
                     <label for="studio<?= $studio->getIdStudio() ?>">
                         <?= e($studio->getNomStudio()) ?>
                     </label>
+                    <?php
+
+                   } ?>
+
                 </div>
             <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
             ?>
+
             <br>
             <label for="logo">Logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml"><br>
@@ -298,7 +317,7 @@ d
         <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
          <label>Configuration requise : </label>
         <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
-        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" > <?= e($j->getDescription()) ?></textarea>
+        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" ><?= e($j->getDescription()) ?></textarea>
 
             <button type="Submit"> Modifier </button>
 

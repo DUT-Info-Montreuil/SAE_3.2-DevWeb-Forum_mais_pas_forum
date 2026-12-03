@@ -87,6 +87,20 @@ class JeuxRepository extends BDD{
         $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
     }
 
+    public function supprimerrelationDevelopper(int $id_jeux , int $id_studio): void{
+        $requete = self::$pdo->prepare('DELETE FROM Developper WHERE id_jeux = :id_jeux and id_studio = :id_studio');
+        $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
+
+}
+    public function relationDevelopperDujeux(int $id_jeux ): array{
+        $requete = self::$pdo->prepare('SELECT FROM  Developper WHERE id_jeux = :id_jeux');
+        $requete->execute(['id_jeux' => $id_jeux]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return $lignes;
+    }
+
+
     public function findStudioByJeux(int $id_jeux): array // pour recup le studio de la relation faire la meme dans Studio mais pour une liste de jeu
     {
         $requete = self::$pdo->prepare('SELECT id_studio FROM Developper WHERE id_jeux = :id_jeux');
@@ -199,4 +213,25 @@ class JeuxRepository extends BDD{
             "id_jeux" => $id_jeux
         ]);
     }
+
+    public function modifier_studio(int $idJeux, array $idStudios): void
+    {
+
+        //DELETE FROM Studio INNER JOIN Developper on id_studio = Developper.id_studio INNER JOIN Jeux on Developper.id_jeux = Jeux.id_jeux where id_jeux = :id_jeux and id_studio = :id_studio;
+
+        $studios= self::findStudioByJeux($idJeux);
+
+
+
+        $requeteII = "INSERT INTO Studio INNER JOIN Developper on id_studio = Developper.id_studio INNER JOIN Jeux on Developper.id_jeux = Jeux.id_jeux where id_jeux = :id_jeux and id_studio = :id_studio VALUES(:id_studio)";
+
+        $resultat = self::$pdo->prepare($requeteII);
+
+        foreach ($idStudios as $idStudio) {
+
+            $resultat->execute(['id_studio' => $idStudio]);
+        }
+    }
+
+
 }

@@ -97,6 +97,17 @@ class  JeuxRouteur{
                 exit;
             }
         $this->jeuxController->modifier_avis();
+        }elseif($route === "modifier_studio"){
+            $idStudio = filter_input(INPUT_GET, "studio", FILTER_VALIDATE_INT);
+            if ($_SERVER["REQUEST_METHOD"] !== "GET") {
+                http_response_code(404);
+                exit;
+            } elseif ($idStudio === false || $idStudio === null) {
+                http_response_code(404);
+                echo "Identifiant incorrect";
+                exit;
+            }
+            $this->jeuxController->modifier_studio();
         }
 
 
