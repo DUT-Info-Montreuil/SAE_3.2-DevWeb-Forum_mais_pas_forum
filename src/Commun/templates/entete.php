@@ -3,7 +3,7 @@
         <?php
           if (!empty($contexte['connecte'])) {
             ?>
-              <li><a id="deconnection" href="index.php?module=utilisateur&amp;route=deconnecter">deconnection</a></li>
+              <li><a href="index.php?module=utilisateur&amp;route=deconnecter">deconnection</a></li>
 
             <li><a href="index.php?module=demande&amp;route=formulaire_ajout">Demander un jeu</a></li>
 

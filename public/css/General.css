@@ -1,6 +1,6 @@
 
 html {
-    background-color: blue;
+    background-color: #161631;
 }
 
 
@@ -23,18 +23,19 @@ footer {
 }
 
 .taille {
-    min-height: 100%;
+    min-height: auto;
     display: grid;
 
     grid-template-rows: auto 1fr auto;
 }
 
 ul.lienEntete {
-    display: flex;
-    list-style-type: none;
+    display: inline-flex;
+    list-style-type: none;/* retire le point du listage*/
     margin: 0;
     padding: 0;
     background-color: #333333;
+
 }
 ul.lienEntete li a {/* li a -> pour chaque element li a*/
     display: block;
@@ -43,9 +44,23 @@ ul.lienEntete li a {/* li a -> pour chaque element li a*/
     text-decoration: none;
 }
 ul.lienEntete li a:hover{ /*hover c'est pour quand on passe la souris par dessus */
+    position: relative;
     background-color: #dddddd;
     color: black;
+    /*animation: animation 3s infinite;/* test animation*/
 }
-.deconnection {
+/*
+@keyframes animation {
+    from {zoom: normal ;}
+    to {zoom: 150%;}
+}
+@keyframes animation2 {
+    from {zoom: 150% ;}
+    to {zoom: normal;}
+}
 
+ */
+ul.lienEntete li  a:active {/* quand on clique sur qqc*/
+    background-color: #aaaaaa;
+    color: red;
 }
