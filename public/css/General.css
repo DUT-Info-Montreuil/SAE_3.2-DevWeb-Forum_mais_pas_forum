@@ -1,66 +1,98 @@
 
-html {
-    background-color: #161631;
+:root {/* je met les couleurs la*/
+    --fond: #111827;
+    --fond-secondaire: #1F2937;
+    --carte: #273449;
+    --bleu: #3B82F6;
+    --violet: #8B5CF6;
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --bordure: #374151;
 }
 
 
-main {
-    background-color: lightblue;
-}
-div {
-    background-color:red ;
-}
-footer {
-    background: #232323 linear-gradient(to bottom, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0)) top left / 100px 15px repeat-x;
-    padding-bottom: 10px;
-    padding-top: 40px;
-    color: #aaa;
-}
-#entete {
-    padding: 5px;
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--fond);
+    color: var(--texte);
 
-    background-color:yellow ;
+}
+
+body {
+    min-height: 100px;
 }
 
 .taille {
-    min-height: auto;
+    min-height: 100vh;
     display: grid;
-
     grid-template-rows: auto 1fr auto;
 }
 
+#entete {
+    padding: 15px 30px;
+    background-color: var(--fond-secondaire);
+    border-bottom: 1px solid var(--bordure);
+}
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 30px auto;
+    padding: 25px;
+}
+
 ul.lienEntete {
-    display: inline-flex;
-    list-style-type: none;/* retire le point du listage*/
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
     margin: 0;
     padding: 0;
-    background-color: #333333;
-
+    background-color: transparent;
 }
-ul.lienEntete li a {/* li a -> pour chaque element li a*/
+
+ul.lienEntete li a {
     display: block;
-    color: #aaaaaa;
-    padding: 14px 16px;
+    padding: 12px 16px;
+    color: var(--texte-secondaire);
     text-decoration: none;
-}
-ul.lienEntete li a:hover{ /*hover c'est pour quand on passe la souris par dessus */
-    position: relative;
-    background-color: #dddddd;
-    color: black;
-    /*animation: animation 3s infinite;/* test animation*/
-}
-/*
-@keyframes animation {
-    from {zoom: normal ;}
-    to {zoom: 150%;}
-}
-@keyframes animation2 {
-    from {zoom: 150% ;}
-    to {zoom: normal;}
+    border-radius: 8px;
+    transition: 0.2s ease;/* court délai avant la transition de a:hover*/
 }
 
- */
-ul.lienEntete li  a:active {/* quand on clique sur qqc*/
-    background-color: #aaaaaa;
-    color: red;
+ul.lienEntete li a:hover {
+    background-color: var(--carte);
+    color: var(--texte);
+}
+
+ul.lienEntete li a:active {
+    background-color: var(--bleu);
+    color: white;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background-color: var(--fond-secondaire);
+    color: var(--texte-secondaire);
+    border-top: 1px solid var(--bordure);
+}
+
+.card {/* meme card que bootstrab mais je change les couleurs */
+    background-color: #1F2937;
+    color: #F9FAFB;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-text {
+    color: #9CA3AF;
+}
+
+.jeu-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
 }

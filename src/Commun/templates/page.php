@@ -30,7 +30,7 @@ https://www.youtube.com/watch?v=AhrqLEP3YGY
 <body class="taille">
 
 <?php require __DIR__ . '/entete.php'; ?>
-<main>
+<main >
     <?= $contenu ?>
 </main>
 <?php require __DIR__ . '/pied.php'; ?>

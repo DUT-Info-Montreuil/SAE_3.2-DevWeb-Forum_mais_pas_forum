@@ -6,7 +6,7 @@ class CatalogueJeuxView extends Vue{
     public function liste(array $jeux): void{
         $this->debutContenu();
         ?>
-        <h1>Catalogue de jeux</h1>
+        <h1 >Catalogue de jeux</h1>
 
         <label for="recherche-jeux">Rechercher un jeu ou un genre</label>
         <input type="search" id="recherche-jeux" autocomplete="off" aria-describedby="etat-recherche">
@@ -36,18 +36,20 @@ class CatalogueJeuxView extends Vue{
             $lien = 'index.php?module=jeux&amp;route=detail&amp;id_jeux=' . e((string) $jeu->getId());
             $note = $jeu->getNoteMoyenne();
             ?>
-            <article class="jeu">
-                <a href="<?= $lien ?>">
-                    <img src="../data/<?= e($jeu->getLogo()) ?>"
+            <div class="row row-cols-4">
+            <div class="col  mb-4">
+            <article class="card h-100">
+                <a  href="<?= $lien ?>">
+                    <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"
                          width="64"
                          height="64">
                 </a>
-
-                <h2><?= e($jeu->getNom()) ?></h2>
-                <p class="genres"><?= e($jeu->getGenres()) ?></p>
-                <p class="description"><?= e($jeu->getDescription()) ?></p>
-                <p class="stats">
+                <div class="card-body">
+                <h2 class="card-title"><?= e($jeu->getNom()) ?></h2>
+                <p class="card-text"><?= e($jeu->getGenres()) ?></p>
+                <p class="card-text"><?= e($jeu->getDescription()) ?></p>
+                <p class="card-text">
                     <?php if ($note === null) { ?>
                         Pas encore noté
                     <?php } else { ?>
@@ -55,7 +57,10 @@ class CatalogueJeuxView extends Vue{
                     <?php } ?>
                     | Visiteurs : <?= $jeu->getVisiteurs() ?>
                 </p>
+                </div>
             </article>
+            </div>
+            </div>
             <?php
         }
     }
