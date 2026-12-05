@@ -12,8 +12,8 @@ class DiscussionRouteur {
         $route = $_GET["route"] ?? null;
 
         if($route === "supprimerDiscussion"){
-            if($_SERVER["REQUEST_METHOD"] === "GET"){
-                $id_disc = filter_input(INPUT_GET , "id_disc" , FILTER_VALIDATE_INT);
+            if($_SERVER["REQUEST_METHOD"] === "POST"){
+                $id_disc = filter_input(INPUT_POST , "id_disc" , FILTER_VALIDATE_INT);
                 if($id_disc === false || $id_disc === null){
                     http_response_code(404);
                     echo "Identifiant incorrect";
@@ -38,12 +38,12 @@ class DiscussionRouteur {
         elseif ($route === "detailDiscussion"){
             if($_SERVER["REQUEST_METHOD"] === "GET"){
                 $id_disc = filter_input(INPUT_GET , "id_disc" , FILTER_VALIDATE_INT);
-                if($id_disc === false || $id_disc === null) {
+                if($id_disc === false || $id_disc === null){
                     http_response_code(404);
                     echo "Identifiant incorrect";
                     exit;
-                }
-                $this->discussionController->afficherDetailDiscussion($id_disc);
+                    }
+                $this->discussionController->afficherDetailDiscussion();
             }
             else {
                 http_response_code(404);
