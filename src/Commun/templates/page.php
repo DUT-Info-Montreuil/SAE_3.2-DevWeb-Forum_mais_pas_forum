@@ -12,7 +12,7 @@ require_once __DIR__ . '/../Xss.php';
     <title><?= e($titre) ?></title><?php // comme sa va etre appeler dans Template titre et contenue seront connus , donner via le constructeur de template ?>
 
     <!-- Required meta tags
-https://getbootstrap.com/docs/3.4/components/#jumbotron
+https://getbootstrap.com/docs/6.0/layout/grid/
 https://www.youtube.com/watch?v=AhrqLEP3YGY
     -->
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">

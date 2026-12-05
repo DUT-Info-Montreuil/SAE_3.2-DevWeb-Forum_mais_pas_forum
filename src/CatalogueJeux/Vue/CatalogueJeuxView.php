@@ -32,22 +32,25 @@ class CatalogueJeuxView extends Vue{
             echo '<p>Aucun jeu trouvé.</p>';
             return;
         }
+        ?>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+        <?php
         foreach ($jeux as $jeu) {
             $lien = 'index.php?module=jeux&amp;route=detail&amp;id_jeux=' . e((string) $jeu->getId());
             $note = $jeu->getNoteMoyenne();
             ?>
-            <div class="row row-cols-4">
-            <div class="col  mb-4">
-            <article class="card h-100">
-                <a  href="<?= $lien ?>">
-                    <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"
+
+                <div class="col">
+                    <article class="card h-100 ">
+                        <a  href="<?= $lien ?>">
+                        <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"
                          width="64"
                          height="64">
-                </a>
+                        </a>
                 <div class="card-body">
                 <h2 class="card-title"><?= e($jeu->getNom()) ?></h2>
-                <p class="card-text"><?= e($jeu->getGenres()) ?></p>
+                <p class="card-text "><?= e($jeu->getGenres()) ?></p>
                 <p class="card-text"><?= e($jeu->getDescription()) ?></p>
                 <p class="card-text">
                     <?php if ($note === null) { ?>
@@ -60,8 +63,10 @@ class CatalogueJeuxView extends Vue{
                 </div>
             </article>
             </div>
-            </div>
+
             <?php
-        }
+        }?>
+        </div>
+    <?php
     }
 }

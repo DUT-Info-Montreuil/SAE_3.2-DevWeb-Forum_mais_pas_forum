@@ -20,6 +20,7 @@ $(function () {
 
     const $tri = $('#tri-jeux');
     const $liste = $('#catalogue-jeux');
+    const catalogueInitial = $liste.html();
     const $etat = $('#etat-recherche');
     let minuteur = null;
     let derniereRequete = null;
@@ -30,30 +31,47 @@ $(function () {
             $liste.append($('<p>').text('Aucun jeu trouvé.'));
             return;
         }
+        const $row = $('<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">');
         jeux.forEach(function (jeu) {
             const href = 'index.php?module=jeux&route=detail&id_jeux=' + encodeURIComponent(jeu.id);
-            const $carte = $('<article class="jeu">');
 
+            const $col = $('<div class="col">');
+
+            const $carte = $('<article class="card h-100">');
             $carte.append($('<a>').attr('href', href).append(
-                $('<img width="64" height="64">')
+                $('<img class="card-img-top jeu-image" width="64" height="64">')
                     .attr('src', '../data/' + jeu.logo)
                     .attr('alt', 'Voir le jeu ' + jeu.nom)
             ));
-            $carte.append($('<h2>').append($('<a>').text(jeu.nom)));
-            $carte.append($('<p class="genres">').text(jeu.genres));
-            $carte.append($('<p class="description">').text(jeu.description));
+            const $corps = $('<div class="card-body">');
+            $corps.append($('<h2 class="card-title">').append($('<a>').text(jeu.nom)));
+            $corps.append($('<p class="card-text">').text(jeu.genres));
+            $corps.append($('<p class="card-text">').text(jeu.description));
 
             const note = (jeu.note_moyenne === null)
                 ? 'Pas encore noté'
                 : 'Note : ' + jeu.note_moyenne + '/5 (' + jeu.nb_avis + ' avis)';
-            $carte.append($('<p class="stats">').text(note + ' | Visiteurs : ' + jeu.visiteurs));
+            $corps.append($('<p class="card-text">').text(note + ' | Visiteurs : ' + jeu.visiteurs));
 
-            $liste.append($carte);
+            $carte.append($corps);
+            $col.append($carte);
+            $row.append($col);
         });
+        $liste.append($row);
     }
 
     function rechercher() {
         const q = $champ.val().trim();
+        if (q === '') {
+            if (derniereRequete) {
+                derniereRequete.abort();
+                derniereRequete = null;
+            }
+            $liste.html(catalogueInitial);
+            $etat.text('');
+            return;
+        }
+
         $etat.text(q === '' ? '' : 'Recherche en cours...');
 
         if (derniereRequete) derniereRequete.abort();
