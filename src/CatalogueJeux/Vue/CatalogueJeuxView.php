@@ -41,7 +41,7 @@ class CatalogueJeuxView extends Vue{
             ?>
 
                 <div class="col">
-                    <article class="card h-100 ">
+                    <article id="miniDeplacementJeux" class="card h-100 ">
                         <a  href="<?= $lien ?>">
                         <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"

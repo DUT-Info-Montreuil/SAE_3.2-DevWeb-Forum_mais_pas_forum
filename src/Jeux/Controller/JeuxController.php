@@ -4,13 +4,15 @@ class JeuxController{
     private JeuxView $jeuxView;
     private StudioRepository $studioRepository;// pour recup la liste des studios
     private UtilisateurRepository $utilisateurRepository;
+    private DiscussionRepository $discussionRepository;
 
 
-public function __construct($jeuxRepository , $jeuxView ,$studioRepository , UtilisateurRepository $utilisateurRepository){
+public function __construct($jeuxRepository , $jeuxView ,$studioRepository , UtilisateurRepository $utilisateurRepository ,DiscussionRepository  $discussionRepository){
     $this->jeuxRepository = $jeuxRepository;
     $this->jeuxView = $jeuxView;
     $this->studioRepository = $studioRepository;
     $this->utilisateurRepository = $utilisateurRepository;
+    $this->discussionRepository = $discussionRepository;
 }
 
 public function liste(): void{
@@ -39,7 +41,9 @@ public function detail(int $id_jeux): void{
 
 
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
-    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte);
+
+    $discussions = $this->discussionRepository->findAllDiscussionEnFonctionDuJeu($id_jeux);
+    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte,$discussions);
 
 }
 
@@ -419,8 +423,6 @@ public function ajouter(): void{
             http_response_code(404);
             exit;
         }
-
-
         $id_jeux = filter_var($_POST['id_jeux'] ?? null, FILTER_VALIDATE_INT);
         $id_studio = $_POST['id_studio'] ?? [];
 

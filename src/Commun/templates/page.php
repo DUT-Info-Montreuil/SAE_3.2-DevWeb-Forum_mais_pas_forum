@@ -36,5 +36,6 @@ https://www.youtube.com/watch?v=AhrqLEP3YGY
 <?php require __DIR__ . '/pied.php'; ?>
 <script src="js/jquery-4.1.0.min.js"></script>
 <script src="js/jeux.js"></script>
+<script src="js/discussion.js"></script>
 </body>
 </html>

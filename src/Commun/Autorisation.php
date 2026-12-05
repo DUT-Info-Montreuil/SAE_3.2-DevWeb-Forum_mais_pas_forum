@@ -17,7 +17,7 @@ class Autorisations
         if (!in_array($role, $roles, true)) {// 1(admin) ou 2(Utilisateur)
             return false;
         }
-        $modules = ['jeux', 'studio', 'utilisateur'];//module qui existe
+        $modules = ['jeux', 'studio', 'utilisateur','discussion'];//module qui existe
 
         if (!in_array($module, $modules, true)) {//s'il est pas dans la liste
             return false;
@@ -25,7 +25,7 @@ class Autorisations
 //        if ($module === 'utilisateur' && $action === 'roles') { voir si on fait une gestion des roles
 //            return $role === 1;
 //        }
-        $lectures = ['liste', 'detail'];
+        $lectures = ['liste', 'detail','creerDiscussion'];
         if (in_array($action, $lectures, true)) {// tout le monde peut faire sa
             return true;
         }

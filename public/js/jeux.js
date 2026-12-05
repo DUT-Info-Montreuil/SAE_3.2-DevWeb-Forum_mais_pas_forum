@@ -37,7 +37,7 @@ $(function () {
 
             const $col = $('<div class="col">');
 
-            const $carte = $('<article class="card h-100">');
+            const $carte = $('<article id="miniDeplacementJeux" class="card h-100">');
             $carte.append($('<a>').attr('href', href).append(
                 $('<img class="card-img-top jeu-image" width="64" height="64">')
                     .attr('src', '../data/' + jeu.logo)

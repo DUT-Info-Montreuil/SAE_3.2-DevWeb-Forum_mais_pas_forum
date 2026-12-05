@@ -16,11 +16,12 @@ CREATE TABLE Role(
 );
 
 CREATE TABLE Discussion(
-   id_discussion INT,
+   id_discussion INTEGER PRIMARY KEY AUTOINCREMENT,
+    id_createur INTEGER not null ,
    titre VARCHAR(256),
-   id_jeux INT NOT NULL,
-   PRIMARY KEY(id_discussion),
-   FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux)
+   id_jeux INTEGER NOT NULL,
+   FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux),
+    FOREIGN KEY(id_createur) REFERENCES Utilisateur(id_utilisateur)
 );
 
 CREATE TABLE Genre(

@@ -1,5 +1,5 @@
 <?php
-
+require_once __DIR__ . '/../../Discussion/View/DiscussionVue.php';
 require_once __DIR__ . '/../../Studio/Model/Studio.php';
 require_once __DIR__ . '/../Model/Jeux.php';
 require_once __DIR__ . '/../../Commun/Xss.php';//méthode e()
@@ -7,9 +7,10 @@ require_once __DIR__ . '/../../Commun/Vue.php';
 
 class JeuxView extends Vue
 {
+    private DiscussionVue $discussionVue;
     public function __construct()
     {
-
+        $this->discussionVue = new DiscussionVue();
     }
 
     public function afficherListe(array $jeux , array $contexte): void
@@ -53,7 +54,7 @@ class JeuxView extends Vue
 
         $this->afficherPage('Listes des jeux');
     }
-    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte): void
+    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte ,array $discussions): void
     {
 
         $this->debutContenu();
@@ -209,6 +210,11 @@ class JeuxView extends Vue
 
         </details>
 
+        <?php
+        //partie des discussions
+        $this->discussionVue->afficherInfoDiscussion($jeux->getId(), $discussions);
+        ?>
+
         <a href="index.php?module=jeux">Retour</a>
 
 
@@ -243,7 +249,7 @@ class JeuxView extends Vue
                     <?= e($studio->getNomStudio()) ?>
                 </label>
                     </div>
-            <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
+            <?php }
             ?>
                 </ul>
             </div>
@@ -312,7 +318,7 @@ class JeuxView extends Vue
                    } ?>
 
                 </div>
-            <?php }//voir en javascript pour trouver un moyen de verifier qu'au moins une case est coché car le require force de cochez tt les cases
+            <?php }
             ?>
 
             <br>

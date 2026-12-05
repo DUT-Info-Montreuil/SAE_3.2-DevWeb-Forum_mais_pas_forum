@@ -97,6 +97,6 @@ footer {
     object-fit: cover;
 }
 
-.card:hover {
+#miniDeplacementJeux:hover {
     transform: translateY(-5px);
 }
