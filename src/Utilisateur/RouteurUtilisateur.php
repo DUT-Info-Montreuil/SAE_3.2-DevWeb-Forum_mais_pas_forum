@@ -24,6 +24,24 @@ class UtilisateurRouteur
             echo 'Méthode non autorisée';
         }
     }
+    elseif ($route === 'connexionAdmin'){
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+        $this->utilisateurController->formulaireconnexionAdminAuto();
+        }
+    else {
+            http_response_code(405);
+            echo 'Méthode non autorisée';
+        }
+    }
+    elseif ($route === 'connexionUtilisateur'){
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $this->utilisateurController->formulaireconnexionUtilisateurAuto();
+        }
+        else {
+            http_response_code(405);
+            echo 'Méthode non autorisée';
+        }
+    }
     elseif ($route === 'test') {
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $this->utilisateurController->afficherLesInscrit();
@@ -44,7 +62,7 @@ class UtilisateurRouteur
         }
     }
     elseif ($route === 'deconnecter') {
-        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             $this->utilisateurController->deconnecter();
         } else {
             http_response_code(405);

@@ -59,6 +59,14 @@ class UtilisateurController
     {
         $this->vue->afficherFormulaireConnexion();
     }
+    public function formulaireconnexionAdminAuto()
+    {
+        $this->vue->connexionAutoAdmin();
+    }
+    public function formulaireconnexionUtilisateurAuto()
+    {
+        $this->vue->connexionAutoUtilisateurABC();
+    }
 
     public function connexion(): void{
         //juste verifier les 3 valeurs
@@ -78,11 +86,10 @@ class UtilisateurController
         echo ' connexion réussi';
         session_regenerate_id(true);
         $_SESSION["id_utilisateur"]= $utilisateur->getId();
-        header('Location: index.php?module=utilisateur&route=test');
+        header('Location: index.php?module=catalogueJeu&route=liste');
         exit;
 
     }
-
     public function deconnecter() {
         $_SESSION = [];
         setcookie(session_name(), "", ["expires" => time() - 3600,"path" => "/","secure" => true,"httponly" => true,"samesite" => "Lax",]);

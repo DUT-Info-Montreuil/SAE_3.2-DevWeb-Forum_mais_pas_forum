@@ -1,22 +1,15 @@
-<nav>
+<nav id="entete" >
+    <ul class="lienEntete">
         <?php
           if (!empty($contexte['connecte'])) {
             ?>
-            <form action="index.php?module=utilisateur&route=deconnecter" method="post">
-            <input type="hidden" name="jeton" value="<?= e($_SESSION['jeton']) ?>">
-            <button type="submit">Deconnexion</button>
-            </form>
+              <li><a href="index.php?module=utilisateur&amp;route=deconnecter">deconnection</a></li>
 
-            <a href="index.php?module=demande&amp;route=formulaire_ajout">Demander un jeu</a>
-
-            <a href="index.php?module=demande&amp;route=mes_demandes">Mes demandes</a>
-            <a href="index.php?module=catalogueJeu&amp;route=liste">liste jeux</a>
-            <a href="index.php?module=jeux&amp;route=liste">jeux</a>
-            <a href="index.php?module=studio&amp;route=liste">liste studio</a>
-
-            <a href="index.php?module=utilisateur&amp;route=test">
-                test
-            </a>
+            <li><a href="index.php?module=demande&amp;route=formulaire_ajout">Demander un jeu</a></li>
+        <li><a href="index.php?module=demande&amp;route=mes_demandes">Mes demandes</a></li>
+        <li><a href="index.php?module=catalogueJeu&amp;route=liste">liste jeux</a></li>
+        <li><a href="index.php?module=jeux&amp;route=liste">jeux</a></li>
+        <li><a href="index.php?module=studio&amp;route=liste">liste studio</a></li>
             <?php
         }
           else { // si pas connecter il aura sa
@@ -24,9 +17,11 @@
               ?>
 <!--              <a href="index.php?module=utilisateur&amp;route=inscrire">Inscription</a>-->
 <!--              <a href="index.php?module=utilisateur&amp;route=connexion">Connexion</a>-->
+        <li><a href="index.php?module=utilisateur&amp;route=connexionAdmin">ConnexionAdmin</a></li><!--a retirer dans la branche main -->
+        <li><a href="index.php?module=utilisateur&amp;route=connexionUtilisateur">ConnexionUtilisateur</a></li>
     <?php
           }
     ?>
-
+    </ul>
 
 </nav>

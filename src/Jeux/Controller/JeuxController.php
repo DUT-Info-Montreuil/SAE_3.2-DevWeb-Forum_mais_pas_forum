@@ -356,6 +356,7 @@ public function ajouter(): void{
             http_response_code(404);
             exit('Utilisateur introuvable');
         }
+
     $this->jeuxRepository->modifier_avis(
             $id_utilisateur,
             $id_jeux,

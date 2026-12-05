@@ -6,7 +6,7 @@ class CatalogueJeuxView extends Vue{
     public function liste(array $jeux): void{
         $this->debutContenu();
         ?>
-        <h1>Catalogue de jeux</h1>
+        <h1 >Catalogue de jeux</h1>
 
         <label for="recherche-jeux">Rechercher un jeu ou un genre</label>
         <input type="search" id="recherche-jeux" autocomplete="off" aria-describedby="etat-recherche">
@@ -32,22 +32,27 @@ class CatalogueJeuxView extends Vue{
             echo '<p>Aucun jeu trouvé.</p>';
             return;
         }
+        ?>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4">
+        <?php
         foreach ($jeux as $jeu) {
             $lien = 'index.php?module=jeux&amp;route=detail&amp;id_jeux=' . e((string) $jeu->getId());
             $note = $jeu->getNoteMoyenne();
             ?>
-            <article class="jeu">
-                <a href="<?= $lien ?>">
-                    <img src="../data/<?= e($jeu->getLogo()) ?>"
+
+                <div class="col">
+                    <article class="card h-100 ">
+                        <a  href="<?= $lien ?>">
+                        <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"
                          alt="Voir le jeu <?= e($jeu->getNom()) ?>"
                          width="64"
                          height="64">
-                </a>
-
-                <h2><?= e($jeu->getNom()) ?></h2>
-                <p class="genres"><?= e($jeu->getGenres()) ?></p>
-                <p class="description"><?= e($jeu->getDescription()) ?></p>
-                <p class="stats">
+                        </a>
+                <div class="card-body">
+                <h2 class="card-title"><?= e($jeu->getNom()) ?></h2>
+                <p class="card-text "><?= e($jeu->getGenres()) ?></p>
+                <p class="card-text"><?= e($jeu->getDescription()) ?></p>
+                <p class="card-text">
                     <?php if ($note === null) { ?>
                         Pas encore noté
                     <?php } else { ?>
@@ -55,8 +60,13 @@ class CatalogueJeuxView extends Vue{
                     <?php } ?>
                     | Visiteurs : <?= $jeu->getVisiteurs() ?>
                 </p>
+                </div>
             </article>
+            </div>
+
             <?php
-        }
+        }?>
+        </div>
+    <?php
     }
 }
