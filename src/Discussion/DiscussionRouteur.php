@@ -43,7 +43,7 @@ class DiscussionRouteur {
                     echo "Identifiant incorrect";
                     exit;
                     }
-                $this->discussionController->afficherDetailDiscussion();
+                $this->discussionController->afficherDetailDiscussion($id_disc);
             }
             else {
                 http_response_code(404);

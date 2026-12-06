@@ -13,6 +13,7 @@ require_once __DIR__ . '/../Xss.php';
 
     <!-- Required meta tags
 https://getbootstrap.com/docs/6.0/layout/grid/
+https://getbootstrap.com/docs/4.6/components/badge/
 https://www.youtube.com/watch?v=AhrqLEP3YGY
     -->
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">

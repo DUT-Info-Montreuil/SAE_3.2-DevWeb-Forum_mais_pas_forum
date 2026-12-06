@@ -17,15 +17,17 @@ class DiscussionVue extends Vue
     public function afficherInfoDiscussion(int $id_jeux,array $listeDiscussionDuJeu) {
         //pas de debut car c appeler dans jeux
         ?>
+
         <div class="boite-pourDiscussion">
+            <h1 id="titre">Discussion</h1>
             <div id="partieCreationDiscussion">
-                <button type="button" id="creer-discussion" class="badge badge-subtle theme-primary" >Creer une discussion</button>
+                <button id="creer-discussion" type="button" class="btn badge-pill btn-primary" >Creer une discussion</span></button>
                 <div id="formulaire-discussion" style="display: none;">
                     <?php $this->afficherFormulaireAjout($id_jeux); ?>
                 </div>
 
             </div>
-
+            <h1 id="titre">Les fils de discussion</h1>
             <div class="row row-cols-1 row-cols-md-2">
 
             <?php
@@ -40,21 +42,24 @@ class DiscussionVue extends Vue
                  }
                 ?>
                 <div class="col">
-                    <article class="card h-100 ">
-                        <h2 class="card-title "><?= e($d->getTitre()) ?></h2><br>
-                        <p class="card-text "><?= $nomUtilisateur ?></p>
-                        <a href="index.php?module=discussion&route=detailDiscussion&id_disc=<?= $d->getIdDiscussion() ?>" class="badge badge-subtle theme-primary" >Entrer dans la discussion</a>
-
+                    <article class="cardDiscussion h-100 ">
+                        <h1 class="card-title padding10px"><?= e($d->getTitre()) ?></h1>
+                        <h2 class="card-title padding10px"><?= $nomUtilisateur ?></h2>
+                        <h6 class="card-subtitle mb-2 text-muted padding10px">Nom Createur</h6>
+                        <div id="cote-a-cote">
+                        <a href="index.php?module=discussion&route=detailDiscussion&id_disc=<?= $d->getIdDiscussion() ?>" class="btn badge-pill btn-primary" >Entrer dans la discussion</a>
                         <?php
                         if ($idCreateur === $_SESSION['id_utilisateur']) {
                             $idDiscussion = $d->getIdDiscussion();
                             $this->boutonSuppression($idDiscussion);
-                        }?>
+                        }?></div>
                    </article>
                 </div>
+
             <?php
             }
             ?>
+            </div>
         </div>
         <?php
 
@@ -84,7 +89,6 @@ class DiscussionVue extends Vue
         <?php
         $texte = "fils de discussion n° ".e($id_disc) ;
         $this->afficherPage($texte);
-
     }
 
 
@@ -93,10 +97,10 @@ class DiscussionVue extends Vue
         <form action="index.php?module=discussion&route=creerDiscussion" method="post" enctype="multipart/form-data">
             <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
             <input type="hidden" name="id_jeux" value="<?= $id_jeux ?>">
-            <label for="titre">Nom</label>
+            <label for="titre"><span class="badge badge-info">Titre</span></label>
             <input type="text" id="titre" name="titre" required>
             <br>
-            <button type="submit" class="badge badge-subtle theme-primary">Creer</button>
+            <button type="submit" class="btn badge-pill btn-primary">Creer</button>
         </form>
 
         <?php
@@ -104,10 +108,10 @@ class DiscussionVue extends Vue
 
     public function boutonSuppression(int $idDiscussion) {
         ?>
-            <form method="post" action="index.php?module=discussion&route=supprimerDiscussion"><br>
+            <form method="post" action="index.php?module=discussion&route=supprimerDiscussion">
                  <input type="hidden" name="id_disc" value="<?=  $idDiscussion ?>">
                  <input type="hidden" name="jeton" value="<?=  e($_SESSION["jeton"]) ?>">
-                 <button type="submit" class="badge theme-warning">Supprimer</button>
+                 <button type="submit" class="btn badge-pill btn-danger">Supprimer</button>
             </form>
 
             <?php

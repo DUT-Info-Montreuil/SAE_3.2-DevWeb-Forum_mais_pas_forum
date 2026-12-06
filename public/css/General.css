@@ -100,3 +100,36 @@ footer {
 #miniDeplacementJeux:hover {
     transform: translateY(-5px);
 }
+
+.boite-pourDiscussion {
+    padding: 10px;
+    background-color: var(--fond-secondaire);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+#partieCreationDiscussion {
+    margin-bottom: 10px;
+    margin-top: 10px;
+    padding: 7px;
+    background-color: var(--carte);
+    bottom: 20px;
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+#formulaire-discussion {
+    padding-top: 10px;
+}
+.cardDiscussion {/* meme card que bootstrab mais je change les couleurs */
+    background-color: var(--carte);
+    color: #F9FAFB;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.padding10px   {
+    padding: 10px;
+}
+#cote-a-cote {
+    display: flex;
+    margin: 5px;
+}
