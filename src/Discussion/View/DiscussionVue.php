@@ -82,7 +82,7 @@ class DiscussionVue extends Vue
             </article>
         </div>
         <?php
-        $texte = "fils de discussion n° ". e($id_disc) ;
+        $texte = "fils de discussion n° ".e($id_disc) ;
         $this->afficherPage($texte);
 
     }

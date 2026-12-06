@@ -72,7 +72,8 @@ class JeuxRepository extends BDD{
 
         $requete = self::$pdo->prepare("DELETE FROM Developper WHERE id_jeux = :id_jeux");
         $requete->execute(['id_jeux' => $id_jeux ]);
-
+        $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_jeux = :id_jeux");
+        $requete->execute(['id_jeux' => $id_jeux ]);
 
 
         $requete = self::$pdo->prepare("DELETE FROM Jeux WHERE id_jeux = :id_jeux");
