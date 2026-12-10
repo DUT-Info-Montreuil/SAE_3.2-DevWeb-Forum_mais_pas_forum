@@ -17,6 +17,9 @@ require_once __DIR__ . '/../Xss.php';
 
     <link rel="stylesheet" href="/css/style.css">
     <title><?= e($titre) ?></title><?php // comme sa va etre appeler dans Template titre et contenue seront connus , donner via le constructeur de template ?>
+    <link rel="stylesheet" href="/~bkoftikouassi/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/css/General.css">
+
+
 </head>
 <body>
 <?php require __DIR__ . '/entete.php'; ?>
