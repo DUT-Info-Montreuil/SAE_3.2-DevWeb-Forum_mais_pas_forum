@@ -71,24 +71,209 @@ class JeuxView extends Vue
             $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
 
             ?>
-           <h1>Intitulé du jeux: <?= e($jeux->getNom_jeux()) ?></h1>
+
+
+
+        <!-- Version bootstrap  !-->
+
+        <div class="container my-4 ms-2">
+            <h4 class="text-white bg-dark p-3 mb-0 rounded-top ">Profile du Jeux</h4>
+        <table class="table table-hover table-dark">
+            <thead>
+            <tr>
+                <th></th>
+                <td></td>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <th scope="row">Intitulé du jeux</th>
+                <td><?= e($jeux->getNom_jeux()) ?></td>
+            </tr>
+            <tr>
+                <th class="table-active" scope="row">Configuration Minimal</th>
+                <td  class="table-active"><?= e($jeux->getConfig_minimal()) ?></td>
+
+            </tr>
+            <tr>
+                <th scope="row">Configuration Requise</th>
+                <td><?= e($jeux->getConfig_requise()) ?></td>
+
+            </tr>
+
+            <tr>
+
+            </tr>
+            </tbody>
+        </table>
+        </div >
+
+        <!-- Version tableau rouge degeulasse !-->
+            <br>
+            <div class="container text-center ">
+                <div class="row ">
+
+                    <div class="col-4 "style="border:1px solid red;">
+                    <p>Intitulé du jeux</p>
+                    </div>
+
+
+                    <div class="col-4"style="border:1px solid red;">
+                        <p><?= e($jeux->getNom_jeux()) ?></p>
+                    </div>
+
+                </div>
+                <div class="row">
+                    <div class="col-4"style="border:1px solid red;">
+                        <p>Configuration Minimal</p>
+                    </div>
+
+
+                    <div class="col-4"style="border:1px solid red;">
+                        <p><?= e($jeux->getConfig_minimal()) ?></p>
+                    </div>
+
+                </div>
+                    <div class="row">
+
+                    <div class="col-4"style="border:1px solid red;">
+                        <p>Configuration Requise</p>
+                    </div>
+
+                        <div class="col-4"style="border:1px solid red;">
+                            <p><?= e($jeux->getConfig_requise()) ?></p>
+                        </div>
+
+
+                    </div>
+            </div>
+    <br>
+
+        <!-- JAI BESOIN DE CSS COMMET ON LE INIATILISE  !-->
+    <div class="accordion accordion-flush w-50 mt-5 dark" id="accordionFlushExample" >
+        <div class="accordion-item">
+        <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                Descriptif du jeux
+            </button>
+        </h2>
+        <div id="flush-collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushExample">
+            <div class="accordion-body">
+                <p><?= e($jeux->getDescription()) ?></p>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <br>
+    <!--    <div class="container text-center p-4 border rounded-4 ">-->
+    <!--        <div class="row">-->
+    <!--            <div class="col-4"style="border:1px solid red;">-->
+    <!--                <p>Description du jeux</p>-->
+    <!--            </div>-->
+    <!---->
+    <!--            <div class="col-4"style="border:1px solid red;">-->
+    <!--                <p>--><?php //= e($jeux->getDescription()) ?><!--</p>-->
+    <!--            </div>-->
+    <!---->
+    <!--        </div>-->
+    <!--    </div>-->
+    <!--</div>-->
+
+
+
 
            <?php if ($existe) {
                 $src = '../data/' . $logo;
                 ?>
-                <img src="<?=  e($src)  ?>" alt="logo de <?=  e($jeux->getNom_jeux())  ?>" width="180">
-            <?php } else { ?>
+
+               <div class="container mt-4">
+                   <div class="position-absolute top-0 end-0 m-5 card rounded-4 shadow p-3" >
+
+
+                <img src="<?=  e($src)  ?>" alt="logo de <?=  e($jeux->getNom_jeux())  ?>" width="180" class="rounded-2">
+
+                       <div class="container text-center ">
+                           <div class="row ">
+
+                               <div class="col-5 "style="border:1px solid red;">
+                                   <p>Moyenne note </p>
+                                   <p>Teste </p>
+                               </div>
+
+
+                               <div class="col-4"style="border:1px solid red;">
+                                   <p>Nombre d'avis</p>
+                                   <p><?= count($avis) ?></p>
+                               </div>
+
+                           </div>
+                   </div>
+                   </div>
+            </div>
+            </div>
+                       <?php } else { ?>
                <p>Logo indisponible</p>
             <?php } ?>
 
-            <h1>Configuration Minimal : <?= e($jeux->getConfig_minimal()) ?></h1>
-            <h1>Configuration Requise :<?= e($jeux->getConfig_requise()) ?></h1>
-            <h1>Description du jeux : <?= e($jeux->getDescription()) ?></h1>
 
+
+        <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
+
+        <div class="container">
+            <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
+                <div class="row g-0">
+                    <div class="col-md-4 p-2 text-center ">
+                        <img src="https://randomuser.me/api/portraits/men/64.jpg" class="rounded-circle img-thumbnail" alt="Profile Picture">
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card-body">
+
+                            <h5 class="card-title d-flex justify-content-between align-items-center">
+                                John Doe
+                                <!--
+                                 <button class="btn btn-sm btn-outline-primary">
+                                     <i class="fas fa-edit"></i> Edit
+                                 </button>
+                                 La propre partie pour le studio !-->
+                            </h5>
+                            <p class="card-text">
+                            <p>Description : </p>
+                            <small class="text-muted">
+                                <i class="fas fa-map-marker-alt"></i> FFJQFDSDQJJDSQHSQDJQKJDSQSJDQDSQSDQSDQSDQSD
+                            </small>
+                            </p>
+                            <div class="border-top pt-2">
+                                <div class="row text-center">
+                                    <div class="col">
+                                        <h6>Jeux Posté </h6>
+                                        <strong>123</strong>
+                                    </div>
+                                    <div class="col border-start">
+                                        <h6>Abonnées</h6>
+                                        <strong>567</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white">
+                    <div class="d-flex justify-content-around">
+                        <button class="btn btn-link text-decoration-none">
+                            <i class="fas fa-user-plus"></i> S'Abonner +
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="container">
         <?php
         self::afficherRelationStudioJeux($studios);
         ?>
-
+        </div>
         <?php
         if (!empty($contexte['droits']['modifier'])){
             ?>
@@ -355,8 +540,27 @@ class JeuxView extends Vue
 
         foreach ($studios as $studio) {
             ?>
-            <li><a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a></li>
+            <?php
+            $logo = $studio->getLogoStudio();
+            //$logosAutorises = ['logos/iut-montreuil.svg','logos/iut-villetaneuse.svg','logos/iut-paris.svg'];
+            //$fourni = in_array($logo , $logosAutorises , true);z
+            $envoye = preg_match('~\Alogo_Studio/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
 
+            $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
+
+                ?>
+
+
+                <?php if ($existe) {
+                $src = '../data/' . $logo;
+
+                ?>
+            <div class="container d-flex align-items-center gap-2">
+                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
+                <img src="<?= e($src) ?>" alt="Logo" width="80" class="rounded-5" ></a>
+                <?php } ?>
+                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
+            </div>
 
             <?php
         }
