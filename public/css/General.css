@@ -119,6 +119,10 @@ footer {
 #formulaire-discussion {
     padding-top: 10px;
 }
+
+
+
+
 .cardDiscussion {/* meme card que bootstrab mais je change les couleurs */
     background-color: var(--carte);
     color: #F9FAFB;
@@ -133,3 +137,101 @@ footer {
     display: flex;
     margin: 5px;
 }
+
+.accordion{
+    --bs-accordion-btn-bg: #212529FF;
+    --bs-accordion-color: #373B3EFF;
+    --bs--accordion-bg: #373b3e;
+}
+
+/* debut partie pour les etoile */
+
+.stars {
+    width: 25%;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    flex-direction: row-reverse;
+    margin-bottom: 30px;
+}
+.star {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    cursor: pointer;
+}
+.star::before {
+    content: "star_border";
+    font-family: "Material Icons", serif;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    color: gold;
+}
+
+.stars input {
+
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stars input:checked ~ .star::before,
+.star:hover::before,
+.star:hover ~ .star::before {
+    content: "star";
+    animation: 0.25s linear expand;
+}
+.star:hover {
+    transform: scale(1.2);
+}
+
+
+@keyframes expand {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+/* fin partie pour les etoile */
+
+.carte_jeux {
+    width: 100%;
+}
+
+.image-jeu {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.taille-accordeon {
+    width: 100%;
+}
+
+/* animation de la fleche */
+
+#logo-pivotation .material-icons,
+#logo-pivotation .material-symbols-outlined {
+    transition: transform 0.3s ease;
+    transform: rotate(180deg); /* Flèche vers le haut quand l'accordéon est ouvert */
+}
+
+#logo-pivotation.collapsed .material-icons,
+#logo-pivotation.collapsed .material-symbols-outlined {
+    transform: rotate(0deg);   /* Flèche vers le bas quand l'accordéon est fermé */
+}
+
+/*fin animation de la fleche */

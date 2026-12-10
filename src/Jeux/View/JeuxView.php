@@ -11,6 +11,7 @@ class JeuxView extends Vue
     public function __construct()
     {
         $this->discussionVue = new DiscussionVue();
+        $this->catalogueJeuxView = new CatalogueJeuxView();
     }
 
     public function afficherListe(array $jeux , array $contexte): void
@@ -54,7 +55,8 @@ class JeuxView extends Vue
 
         $this->afficherPage('Listes des jeux');
     }
-    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte ,array $discussions): void
+    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte ,array $discussions ): void
+
     {
 
         $this->debutContenu();
@@ -74,7 +76,13 @@ class JeuxView extends Vue
 
 
 
+
+
+
+
         <!-- Version bootstrap  !-->
+
+
 
         <div class="container my-4 ms-2">
             <h4 class="text-white bg-dark p-3 mb-0 rounded-top ">Profile du Jeux</h4>
@@ -92,7 +100,7 @@ class JeuxView extends Vue
             </tr>
             <tr>
                 <th class="table-active" scope="row">Configuration Minimal</th>
-                <td  class="table-active"><?= e($jeux->getConfig_minimal()) ?></td>
+                <td class="table-active"><?= e($jeux->getConfig_minimal()) ?></td>
 
             </tr>
             <tr>
@@ -108,161 +116,34 @@ class JeuxView extends Vue
         </table>
         </div >
 
-        <!-- Version tableau rouge degeulasse !-->
-            <br>
-            <div class="container text-center ">
-                <div class="row ">
 
-                    <div class="col-4 "style="border:1px solid red;">
-                    <p>Intitulé du jeux</p>
-                    </div>
+        <?php if ($existe) {
+            $src = '../data/' . $logo;
+            ?>
 
-
-                    <div class="col-4"style="border:1px solid red;">
-                        <p><?= e($jeux->getNom_jeux()) ?></p>
-                    </div>
-
-                </div>
-                <div class="row">
-                    <div class="col-4"style="border:1px solid red;">
-                        <p>Configuration Minimal</p>
-                    </div>
-
-
-                    <div class="col-4"style="border:1px solid red;">
-                        <p><?= e($jeux->getConfig_minimal()) ?></p>
-                    </div>
-
-                </div>
-                    <div class="row">
-
-                    <div class="col-4"style="border:1px solid red;">
-                        <p>Configuration Requise</p>
-                    </div>
-
-                        <div class="col-4"style="border:1px solid red;">
-                            <p><?= e($jeux->getConfig_requise()) ?></p>
-                        </div>
-
-
-                    </div>
-            </div>
-    <br>
-
-        <!-- JAI BESOIN DE CSS COMMET ON LE INIATILISE  !-->
-    <div class="accordion accordion-flush w-50 mt-5 dark" id="accordionFlushExample" >
-        <div class="accordion-item">
-        <h2 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
-                Descriptif du jeux
-            </button>
-        </h2>
-        <div id="flush-collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionFlushExample">
-            <div class="accordion-body">
-                <p><?= e($jeux->getDescription()) ?></p>
-            </div>
-        </div>
-    </div>
-    </div>
-
-    <br>
-    <!--    <div class="container text-center p-4 border rounded-4 ">-->
-    <!--        <div class="row">-->
-    <!--            <div class="col-4"style="border:1px solid red;">-->
-    <!--                <p>Description du jeux</p>-->
-    <!--            </div>-->
-    <!---->
-    <!--            <div class="col-4"style="border:1px solid red;">-->
-    <!--                <p>--><?php //= e($jeux->getDescription()) ?><!--</p>-->
-    <!--            </div>-->
-    <!---->
-    <!--        </div>-->
-    <!--    </div>-->
-    <!--</div>-->
-
-
-
-
-           <?php if ($existe) {
-                $src = '../data/' . $logo;
-                ?>
-
-               <div class="container mt-4">
-                   <div class="position-absolute top-0 end-0 m-5 card rounded-4 shadow p-3" >
-
-
-                <img src="<?=  e($src)  ?>" alt="logo de <?=  e($jeux->getNom_jeux())  ?>" width="180" class="rounded-2">
-
-                       <div class="container text-center ">
-                           <div class="row ">
-
-                               <div class="col-5 "style="border:1px solid red;">
-                                   <p>Moyenne note </p>
-                                   <p>Teste </p>
-                               </div>
-
-
-                               <div class="col-4"style="border:1px solid red;">
-                                   <p>Nombre d'avis</p>
-                                   <p><?= count($avis) ?></p>
-                               </div>
-
-                           </div>
-                   </div>
-                   </div>
+            <div class="container-fluid carte_jeux">
+            <div class=" card p-3"  style="width: 18rem ">
+                <img class="card-img-top" src="<?=  e($src)  ?>"  alt="Card image cap">
             </div>
             </div>
-                       <?php } else { ?>
-               <p>Logo indisponible</p>
-            <?php } ?>
 
+        <?php } else { ?>
+            <p>Logo indisponible</p>
+        <?php } ?>
 
-
-        <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
-
-        <div class="container">
-            <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
-                <div class="row g-0">
-                    <div class="col-md-4 p-2 text-center ">
-                        <img src="https://randomuser.me/api/portraits/men/64.jpg" class="rounded-circle img-thumbnail" alt="Profile Picture">
-                    </div>
-                    <div class="col-md-8">
-                        <div class="card-body">
-
-                            <h5 class="card-title d-flex justify-content-between align-items-center">
-                                John Doe
-                                <!--
-                                 <button class="btn btn-sm btn-outline-primary">
-                                     <i class="fas fa-edit"></i> Edit
-                                 </button>
-                                 La propre partie pour le studio !-->
-                            </h5>
-                            <p class="card-text">
-                            <p>Description : </p>
-                            <small class="text-muted">
-                                <i class="fas fa-map-marker-alt"></i> FFJQFDSDQJJDSQHSQDJQKJDSQSJDQDSQSDQSDQSDQSD
-                            </small>
-                            </p>
-                            <div class="border-top pt-2">
-                                <div class="row text-center">
-                                    <div class="col">
-                                        <h6>Jeux Posté </h6>
-                                        <strong>123</strong>
-                                    </div>
-                                    <div class="col border-start">
-                                        <h6>Abonnées</h6>
-                                        <strong>567</strong>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="card-footer bg-white">
-                    <div class="d-flex justify-content-around">
-                        <button class="btn btn-link text-decoration-none">
-                            <i class="fas fa-user-plus"></i> S'Abonner +
+        <div id="accordion" class="taille-accordeon mx-auto">
+            <div class="card">
+                <div class="card-header" id="headingOne">
+                    <h2 class="mb-0">
+                        <button id="logo-pivotation" class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            <span class="material-icons align-middle">expand_more</span>   Descriptif du jeux   <span class="material-icons align-middle">expand_more</span>
                         </button>
+                    </h2>
+                </div>
+
+                <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordion">
+                    <div class="card-body">
+                        <?= e($jeux->getDescription()) ?>
                     </div>
                 </div>
             </div>
@@ -270,6 +151,7 @@ class JeuxView extends Vue
 
 
         <div class="container">
+
         <?php
         self::afficherRelationStudioJeux($studios);
         ?>
@@ -290,7 +172,7 @@ class JeuxView extends Vue
             <form method="post" action="index.php?module=jeux&route=supprimer"><br>
                 <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
                 <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
-                <button type="submit">Supprimer</button></form>
+                <button  type="submit">Supprimer</button></form>
             <?php
         }
         ?>
@@ -309,91 +191,155 @@ class JeuxView extends Vue
 
         <?php if (!$dejaposter) { ?>
 
-            <details>
-                <summary>Donné Un avis</summary>
-
-                <form method='post' action='index.php?module=jeux&route=donner_avis'>
-                    <input type='hidden' name='id_jeux' value='<?= e($jeux->getId()) ?>'>
-                    <input type='hidden' name="jeton" value='<?= e(Csrf::jeton()) ?>'>
-
-                    <label>Noter le jeu* </label><br>
-
-
-
-
-                    <div>
-                        <?php for ($i = 1; $i <= 5; $i++) { ?>
-                            <label>
-                                <input type="radio" name="note" value="<?= $i ?>" required>
-                                <?= $i ?>
-                            </label>
-                        <?php } ?>
+            <div id="accordionAvis">
+                <div class="card">
+                    <div class="card-header" id="headingTwo">
+                        <h2 class="mb-0">
+                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Donner un avis
+                            </button>
+                        </h2>
                     </div>
 
-                    <label>Mettre un Commentaire : </label><br><br>
-                    <textarea rows='10' cols='40' name='description_avis' placeholder='Vous pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi'></textarea><br>
+                    <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionAvis">
+                        <div class="card-body">
+                            <form method="post" action="index.php?module=jeux&route=donner_avis">
+                                <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                                <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
 
-                    <button type='submit'>Envoyer</button>
-                </form>
-            </details>
+                                <div class="stars">
+                                    <?php for ($i = 5; $i >= 1; $i--) { ?>
+                                        <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?>" required >
+                                        <label for="star<?= $i ?>" class="star"></label>
+                                    <?php } ?>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="description_avis">Mettre un commentaire :</label>
+                                    <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Envoyer</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
         <?php } else { ?>
 
             <?php foreach ($avis as $a) { ?>
 
                 <?php if ($a['id_utilisateur'] === $idUtilisateurConnecte) { ?>
-                    <h3> Votre comentaire </h3>
-                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                    <div class="card">
+                        <div class="card-header" ">
+                            <h3 class="mb-0">
+                                    Votre comentaire
+                            </h3>
+                        </div>
+                    <dt>(Vous)Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
                     <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
                     <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+                    </div>
 
-                    <details>
-                        <summary>Modifier l'avis</summary>
-                        <form method="post" action="index.php?module=jeux&route=modifier_avis">
-                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
-                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
-                            <label>Modifier la note* :</label><br>
-                            <div>
-                                <?php for ($i = 1; $i <= 5; $i++) { ?>
-                                    <label>
-                                        <input type="radio" name="note" value="<?= $i ?>" <?= $a['note'] == $i ? 'checked' : '' ?>  required>
-                                        <?= $i ?>
-                                    </label>
-                                <?php } ?>
+
+
+                    <div id="accordionmodifierAvis">
+                        <div class="card">
+                            <div class="card-header" id="headingThree">
+                                <h2 class="mb-0"> Modifier l'avis
+                                    <button  class="btn badge-pill btn-primary btn-info btn-link w-5  text-left collapsed " type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        <span class="material-icons align-middle">edit</span>
+                                    </button>
+                                </h2>
                             </div>
 
-                            <label>Modifier mon commentaire :</label><br>
+                            <div id="collapseThree" class="collapse " aria-labelledby="headingThree" data-parent="#accordionmodifierAvis">
+                                <div class="card-body">
+                                    <form method="post" action="index.php?module=jeux&route=donner_avis">
+                                        <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                                        <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
 
-                            <textarea rows='10' cols='40' name="description_avis" required placeholder="Cliquer sur Modifier mon avis pour confirmer sa modification"><?= e($a['description_avis']) ?></textarea><br>
-                            <button type="submit">Modifier mon avis</button>
-                        </form>
-                        <form method="post" action="index.php?module=jeux&route=supprimer_avis">
-                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
-                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
-                            <button type="submit">Supprimer mon commentaire</button>
-                        </form>
-                    </details>
+                                        <label for="description_avis">Modifier la note :</label>
+                                        <div class="stars">
+                                            <?php for ($i = 5; $i >= 1; $i--) { ?>
+                                                <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?>"  required>
+                                                <label for="star<?= $i ?>" class="star"></label>
+
+
+
+
+                                            <?php } ?>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="description_avis">Modifier le commentaire :</label>
+                                            <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-primary">Modifier</button>
+                                    </form>
+                                    <br>
+                                    <form method="post" action="index.php?module=jeux&route=supprimer_avis">
+                                        <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                                        <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+                                        <button class="btn badge-pill btn-danger" type="submit">Supprimer</button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 <?php } ?>
             <?php } ?>
         <?php } ?>
 
-        <p>Nombre d'avis : <?= count($avis) ?></p>
-
-        <details>
-            <summary>Le restes des commentaires/avis</summary>
-
-            <?php foreach ($avis as $a) { ?>
-                <dl>
-                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
-                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
-                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
-                </dl>
-            <?php } ?>
 
 
-            </form>
 
-        </details>
+
+
+
+        <div id="accordionAvis">
+            <div class="card">
+                <div class="card-header" id="headingTwo">
+                    <h2 class="mb-0">
+                        <button id="logo-pivotation" class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <span class="material-icons align-middle">expand_more</span>   Commentaire
+
+
+                            <?php if (e(count($avis)) > 9){
+                                echo"(9+)";
+                            }else{
+                                echo "(" . e((count($avis))) .")";
+                            }?>
+                            <span class="material-icons align-middle">expand_more</span>
+                        </button>
+                    </h2>
+                </div>
+
+                <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionAvis">
+                    <div class="card-body">
+                        <form method="post" action="index.php?module=jeux&route=donner_avis">
+                            <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
+                            <input type="hidden" name="jeton" value="<?= e(Csrf::jeton()) ?>">
+
+                            <div class="card">
+                                <?php foreach ($avis as $a) { ?>
+                                    <dl>
+                                        <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                                        <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                                        <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+                                    </dl>
+                                <?php } ?>
+                            </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br>
 
         <?php
         //partie des discussions
@@ -555,12 +501,62 @@ class JeuxView extends Vue
                 $src = '../data/' . $logo;
 
                 ?>
-            <div class="container d-flex align-items-center gap-2">
-                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
-                <img src="<?= e($src) ?>" alt="Logo" width="80" class="rounded-5" ></a>
+
+                <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
+
+                <div class="container">
+                    <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
+                        <div class="row g-0">
+                            <div class="col-md-4 p-2 text-center ">
+                                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
+
+                                <img src="<?= e($src) ?>"alt="logo de <?= e($studio->getNomStudio()) ?>" width="75" height="75"  class="img-fluid h-75 w-75  border ">
+                                </a>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+
+                                    <h5 class="card-title d-flex justify-content-between align-items-center">
+
+                                        <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
+                                        <!--
+                                         <button class="btn btn-sm btn-outline-primary">
+                                             <i class="fas fa-edit"></i> Edit
+                                         </button>
+                                         La propre partie pour le studio !-->
+                                    </h5>
+
+                                    <div class="border-top pt-2">
+                                        <div class="row text-center">
+                                            <div class="col">
+                                                <h6>Jeux Posté </h6>
+                                                <strong>123</strong>
+                                            </div>
+                                            <div class="col border-start">
+                                                <h6>Abonnées</h6>
+                                                <strong><?=e($studio->getNbAbonne())?></strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <div class="d-flex justify-content-around">
+                                <button class="btn btn-link text-decoration-none">
+                                    <i class="fas fa-user-plus"></i> S'Abonner +
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <br>
                 <?php } ?>
-                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
-            </div>
+
 
             <?php
         }
