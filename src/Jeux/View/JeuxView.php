@@ -191,17 +191,19 @@ class JeuxView extends Vue
 
         <?php if (!$dejaposter) { ?>
 
-            <div id="accordionAvis">
+            <div id="accordionDonnerAvis">
                 <div class="card">
-                    <div class="card-header" id="headingTwo">
+                    <div class="card-header" id="headingDonnerAvis">
                         <h2 class="mb-0">
-                            <button class="btn btn-link btn-block text-left collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            <button id="logo-pivotation" class="btn btn-link btn-block text-left" type="button" data-toggle="collapse" data-target="#collapseDonnerAvis" aria-expanded="true" aria-controls="collapseDonnerAvis">
+                                <span class="material-icons align-middle fleche-pivot">expand_more</span>
                                 Donner un avis
+                                <span class="material-icons align-middle">rate_review</span>
                             </button>
                         </h2>
                     </div>
 
-                    <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionAvis">
+                    <div id="collapseDonnerAvis" class="collapse show" aria-labelledby="headingDonnerAvis" data-parent="#accordionDonnerAvis">
                         <div class="card-body">
                             <form method="post" action="index.php?module=jeux&route=donner_avis">
                                 <input type="hidden" name="id_jeux" value="<?= e($jeux->getId()) ?>">
@@ -209,7 +211,7 @@ class JeuxView extends Vue
 
                                 <div class="stars">
                                     <?php for ($i = 5; $i >= 1; $i--) { ?>
-                                        <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?>" required >
+                                        <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?>" required>
                                         <label for="star<?= $i ?>" class="star"></label>
                                     <?php } ?>
                                 </div>
@@ -225,6 +227,7 @@ class JeuxView extends Vue
                     </div>
                 </div>
             </div>
+
 
         <?php } else { ?>
 
@@ -263,7 +266,7 @@ class JeuxView extends Vue
                                         <label for="description_avis">Modifier la note :</label>
                                         <div class="stars">
                                             <?php for ($i = 5; $i >= 1; $i--) { ?>
-                                                <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?>"  required>
+                                                <input type="radio" name="note" id="star<?= $i ?>" value="<?= $i ?> "<?= ($a['note'] === $i) ? 'checked' : '' ?>  required>
                                                 <label for="star<?= $i ?>" class="star"></label>
 
 
@@ -274,7 +277,7 @@ class JeuxView extends Vue
 
                                         <div class="form-group">
                                             <label for="description_avis">Modifier le commentaire :</label>
-                                            <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                            <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"> <?= e($a['description_avis']) ?> </textarea>
                                         </div>
 
                                         <button type="submit" class="btn btn-primary">Modifier</button>
