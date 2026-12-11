@@ -1,6 +1,9 @@
 <?php
 require_once __DIR__ . '/../Model/Discussion.php';
 require_once __DIR__ . '/../Model/DiscussionRepository.php';
+require_once __DIR__ . '/../../Message/Controller/MessageController.php';
+require_once __DIR__ . '/../../Message/Model/MessageRepository.php';
+require_once __DIR__ . '/../../Message/View/MessageVue.php';
 require_once __DIR__ . '/../../Utilisateur/Model/UtilisateurRepository.php';
 require_once __DIR__ . '/../../Commun/Xss.php';//méthode e()
 require_once __DIR__ . '/../../Commun/Vue.php';
@@ -9,9 +12,11 @@ class DiscussionVue extends Vue
 {
     private UtilisateurRepository $utilisateurRepository;
     private DiscussionRepository $discussionRepository;
+    public MessageController $messageController;
     public function __construct() {
         $this->utilisateurRepository = new UtilisateurRepository();
         $this->discussionRepository = new DiscussionRepository();
+        $this->messageController = new MessageController(new MessageRepository(),new MessageVue(),$this->utilisateurRepository);
     }
 
     public function afficherInfoDiscussion(int $id_jeux,array $listeDiscussionDuJeu) {
@@ -30,35 +35,35 @@ class DiscussionVue extends Vue
             <h1 id="titre">Les fils de discussion</h1>
             <div class="row row-cols-1 row-cols-md-2">
 
-            <?php
-            foreach ($listeDiscussionDuJeu as $d) {
-                $idCreateur = $d->getIdCreateur();
-                 $utilisateur=$this->utilisateurRepository->findById($idCreateur);
-                 if ($utilisateur === null){
-                     $nomUtilisateur = 'pas trouvé';//ptetre qu'il est supprimés
-                 }
-                 else {
-                     $nomUtilisateur = e($utilisateur->getNom());
-                 }
-                ?>
-                <div class="col">
-                    <article class="cardDiscussion h-100 ">
-                        <h1 class="card-title padding10px"><?= e($d->getTitre()) ?></h1>
-                        <h2 class="card-title padding10px"><?= $nomUtilisateur ?></h2>
-                        <h6 class="card-subtitle mb-2 text-muted padding10px">Nom Createur</h6>
-                        <div id="cote-a-cote">
-                        <a href="index.php?module=discussion&route=detailDiscussion&id_disc=<?= $d->getIdDiscussion() ?>" class="btn badge-pill btn-primary" >Entrer dans la discussion</a>
-                        <?php
-                        if ($idCreateur === $_SESSION['id_utilisateur']) {
-                            $idDiscussion = $d->getIdDiscussion();
-                            $this->boutonSuppression($idDiscussion);
-                        }?></div>
-                   </article>
-                </div>
+                <?php
+                foreach ($listeDiscussionDuJeu as $d) {
+                    $idCreateur = $d->getIdCreateur();
+                    $utilisateur=$this->utilisateurRepository->findById($idCreateur);
+                    if ($utilisateur === null){
+                        $nomUtilisateur = 'pas trouvé';//ptetre qu'il est supprimés
+                    }
+                    else {
+                        $nomUtilisateur = e($utilisateur->getNom());
+                    }
+                    ?>
+                    <div class="col">
+                        <article class="cardDiscussion h-100 ">
+                            <h1 class="card-title padding10px"><?= e($d->getTitre()) ?></h1>
+                            <h2 class="card-title padding10px"><?= $nomUtilisateur ?></h2>
+                            <h6 class="card-subtitle mb-2 text-muted padding10px">Nom Createur</h6>
+                            <div id="cote-a-cote">
+                                <a href="index.php?module=discussion&route=detailDiscussion&id_disc=<?= $d->getIdDiscussion() ?>" class="btn badge-pill btn-primary" >Entrer dans la discussion</a>
+                                <?php
+                                if ($idCreateur === $_SESSION['id_utilisateur']) {
+                                    $idDiscussion = $d->getIdDiscussion();
+                                    $this->boutonSuppression($idDiscussion);
+                                }?></div>
+                        </article>
+                    </div>
 
-            <?php
-            }
-            ?>
+                    <?php
+                }
+                ?>
             </div>
         </div>
         <?php
@@ -71,21 +76,17 @@ class DiscussionVue extends Vue
         $discussion = $this->discussionRepository->findById($id_disc);
 
         ?>
-            <div > <!-- mini entete pour la discussion-->
-                <article class="card h-100 ">
-                    <h2 class="card-title "><?= e($discussion->getTitre()) ?></h2><br>
-                    <!-- voir quoi ajouter ,par exemple nb de message total , liste des participants -->
-
-                </article>
-            </div>
-
-        <!--partie qui affichera tout les messages ,je peux m'occuper du css si vous voulez ,mais faut que le code sois clair quand meme -->
-
-        <div>
+        <div > <!-- mini entete pour la discussion-->
             <article class="card h-100 ">
-                <p>Test</p>
+                <h2 class="card-title "><?= e($discussion->getTitre()) ?></h2><br>
+                <!-- voir quoi ajouter ,par exemple nb de message total , liste des participants -->
+
             </article>
         </div>
+        <?php
+        $this->messageController->afficherLesMessages($id_disc);
+        ?>
+
         <?php
         $texte = "fils de discussion n° ".e($id_disc) ;
         $this->afficherPage($texte);
@@ -108,12 +109,12 @@ class DiscussionVue extends Vue
 
     public function boutonSuppression(int $idDiscussion) {
         ?>
-            <form method="post" action="index.php?module=discussion&route=supprimerDiscussion">
-                 <input type="hidden" name="id_disc" value="<?=  $idDiscussion ?>">
-                 <input type="hidden" name="jeton" value="<?=  e($_SESSION["jeton"]) ?>">
-                 <button type="submit" class="btn badge-pill btn-danger">Supprimer</button>
-            </form>
+        <form method="post" action="index.php?module=discussion&route=supprimerDiscussion">
+            <input type="hidden" name="id_disc" value="<?=  $idDiscussion ?>">
+            <input type="hidden" name="jeton" value="<?=  e($_SESSION["jeton"]) ?>">
+            <button type="submit" class="btn badge-pill btn-danger">Supprimer</button>
+        </form>
 
-            <?php
+        <?php
     }
 }

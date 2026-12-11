@@ -51,11 +51,11 @@ Class DiscussionRepository extends BDD
     public function supprimerDiscussion(int $d):int {
         $id_jeux = $this->findById($d)->getIdJeux();
         //faire ici supprimer tout les messages dont l'id de leurs discussion = $d
+        //appeler la methode de suppression de message
 
 
-
-            $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_discussion = :id_discussion");
-            $requete->execute(["id_discussion" => $d]);
+        $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_discussion = :id_discussion");
+        $requete->execute(["id_discussion" => $d]);
         return $id_jeux;
     }
 

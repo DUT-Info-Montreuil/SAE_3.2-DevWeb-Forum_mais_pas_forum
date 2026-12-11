@@ -9,7 +9,7 @@ session_set_cookie_params([
 session_start();
 
 require_once __DIR__ . '/../src/Commun/Csrf.php';
-
+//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
 //Require Utilisateur
 require_once __DIR__ . '/../src/Utilisateur/RouteurUtilisateur.php';
 require_once __DIR__ . '/../src/Utilisateur/Controller/UtilisateurController.php';
@@ -46,6 +46,13 @@ require_once __DIR__ . '/../src/Discussion/DiscussionRouteur.php';
 require_once __DIR__ . '/../src/Discussion/Controller/DiscussionController.php';
 require_once __DIR__ . '/../src/Discussion/View/DiscussionVue.php';
 require_once __DIR__ . '/../src/Discussion/Model/DiscussionRepository.php';
+
+//require Message
+require_once __DIR__ . '/../src/Message/MessageRouteur.php';
+require_once __DIR__ . '/../src/Message/View/MessageVue.php';
+require_once __DIR__ . '/../src/Message/Model/MessageRepository.php';
+require_once __DIR__ . '/../src/Message/Controller/MessageController.php';
+
 //lien test
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
 
@@ -97,6 +104,11 @@ elseif ($module == "catalogueJeu") {
 elseif ($module == "discussion") {
     $controleur = new DiscussionController(new DiscussionRepository(), new DiscussionVue(),new UtilisateurRepository() );
     $routeur = new DiscussionRouteur($controleur);
+    $routeur->router();
+}
+elseif ($module === "message"){
+    $controleur = new MessageController(new MessageRepository(), new MessageVue(),new UtilisateurRepository() );
+    $routeur = new MessageRouteur($controleur);
     $routeur->router();
 }
 else{

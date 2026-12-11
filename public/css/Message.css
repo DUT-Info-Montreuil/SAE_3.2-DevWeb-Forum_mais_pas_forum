@@ -1,0 +1,41 @@
+:root {/* je met les couleurs la*/
+    --fond: #111827;
+    --fond-secondaire: #1F2937;
+    --carte: #273449;
+    --bleu: #3B82F6;
+    --violet: #8B5CF6;
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --bordure: #374151;
+}
+
+.boite-message {
+    padding: 10px;
+    background-color: var(--fond-secondaire);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+
+.message-Agauche {
+    background-color: var(--violet);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    left: auto;
+    float: left;
+    justify-content: flex-start;
+}
+.message-Adroite {
+    background-color: var(--fond);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    align-items: center;
+    right: auto;
+    float: right;
+    justify-content: flex-end;
+}
