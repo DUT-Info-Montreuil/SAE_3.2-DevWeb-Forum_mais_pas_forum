@@ -497,7 +497,6 @@ class JeuxView extends Vue
 
                 ?>
 
-
                 <?php if ($existe) {
                 $src = '../data/' . $logo;
 
@@ -511,7 +510,7 @@ class JeuxView extends Vue
                             <div class="col-md-4 p-2 text-center ">
                                 <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
 
-                                <img src="<?= e($src) ?>"alt="logo de <?= e($studio->getNomStudio()) ?>" width="75" height="75"  class="img-fluid h-75 w-75  border ">
+                                <img src="<?= e($src) ?>" alt="logo de <?= e($studio->getNomStudio()) ?>" width="75" height="75"  class="img-fluid h-75 w-75  border ">
                                 </a>
                             </div>
                             <div class="col-md-8">
@@ -552,10 +551,6 @@ class JeuxView extends Vue
                     </div>
                 </div>
 
-
-
-
-                <br>
                 <?php } ?>
 
 
