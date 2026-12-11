@@ -79,15 +79,15 @@ CREATE TABLE Utilisateur(
 );
 
 CREATE TABLE Message(
-   id_message INT,
-   contenu VARCHAR(256),
-   date_message DATE,
-   id_utilisateur INT NOT NULL,
-   id_discussion INT NOT NULL,
-   PRIMARY KEY(id_message),
-   FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur),
-   FOREIGN KEY(id_discussion) REFERENCES Discussion(id_discussion)
+                        id_message INTEGER PRIMARY KEY AUTOINCREMENT,
+                        contenu VARCHAR(256),
+                        date_message DATE,
+                        id_utilisateur INT NOT NULL,
+                        id_discussion INT NOT NULL,
+                        FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur),
+                        FOREIGN KEY(id_discussion) REFERENCES Discussion(id_discussion)
 );
+
 
 CREATE TABLE Effectuer(
    id_utilisateur INT,

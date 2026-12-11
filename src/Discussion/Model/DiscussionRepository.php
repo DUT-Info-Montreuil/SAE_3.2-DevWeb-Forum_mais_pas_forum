@@ -48,14 +48,14 @@ Class DiscussionRepository extends BDD
         $requete->execute(['id_createur' => $discussion->getIdCreateur(),'titre' => $discussion->getTitre(),'id_jeux' => $discussion->getIdJeux()]);
     }
 
-    public function supprimerDiscussion(int $d):int {
+    public function supprimerDiscussion(int $d):int {//une discussion supprime c propre message
         $id_jeux = $this->findById($d)->getIdJeux();
-        //faire ici supprimer tout les messages dont l'id de leurs discussion = $d
 
+        $requete = self::$pdo->prepare("DELETE FROM Message WHERE id_discussion = :id_discussion");
+        $requete->execute(["id_discussion" => $d]);
 
-
-            $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_discussion = :id_discussion");
-            $requete->execute(["id_discussion" => $d]);
+        $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_discussion = :id_discussion");
+        $requete->execute(["id_discussion" => $d]);
         return $id_jeux;
     }
 

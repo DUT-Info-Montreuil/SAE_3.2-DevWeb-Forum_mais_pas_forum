@@ -335,13 +335,12 @@ class JeuxView extends Vue
                                     </dl>
                                 <?php } ?>
                             </div>
-
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
 
-        <br>
 
         <?php
         //partie des discussions
@@ -373,15 +372,15 @@ class JeuxView extends Vue
                 <ul class="dropdown-menu">
 
             <?php
-            foreach ($studios as $studio){ $studios?>
+            foreach ($studios as $studio){ ?>
 
 
-                    <div>
+                <div>
                 <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  value="<?= $studio->getIdStudio() ?>">
                 <label for="studio<?= $studio->getIdStudio() ?>">
                     <?= e($studio->getNomStudio()) ?>
                 </label>
-                    </div>
+                </div>
             <?php }
             ?>
                 </ul>

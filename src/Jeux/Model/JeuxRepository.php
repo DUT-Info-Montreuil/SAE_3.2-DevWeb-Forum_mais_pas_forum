@@ -1,11 +1,13 @@
 <?php
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/ test
+require_once __DIR__ . '/../../Discussion/Model/DiscussionRepository.php';
 class JeuxRepository extends BDD{
-
+    private DiscussionRepository $discussionRepository;
     public function __construct()
     {
 
         parent::__construct();
+        $this->discussionRepository = new DiscussionRepository();
     }
     public function findAll(): array{
         $requete = self::$pdo->prepare("SELECT * FROM Jeux");
@@ -72,8 +74,13 @@ class JeuxRepository extends BDD{
 
         $requete = self::$pdo->prepare("DELETE FROM Developper WHERE id_jeux = :id_jeux");
         $requete->execute(['id_jeux' => $id_jeux ]);
-        $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_jeux = :id_jeux");
+
+        $requete = self::$pdo->prepare("SELECT id_discussion FROM Discussion WHERE id_jeux = :id_jeux");//modifier pour que chaque discussion s'occupe de la suppression de ses messages
         $requete->execute(['id_jeux' => $id_jeux ]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($lignes as $ligne) {
+            $this->discussionRepository->supprimerDiscussion($ligne['id_discussion']);
+        }
 
 
         $requete = self::$pdo->prepare("DELETE FROM Jeux WHERE id_jeux = :id_jeux");

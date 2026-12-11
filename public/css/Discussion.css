@@ -1,0 +1,55 @@
+:root {/* je met les couleurs la*/
+    --fond: #111827;
+    --fond-secondaire: #1F2937;
+    --fond-tertiaire1: #132535;
+    --fond-tertiaire2: #0b2e45;
+    --carte: #273449;
+    --bleu: #3B82F6;
+    --violet: #8B5CF6;
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --bordure: #374151;
+}
+
+
+.boite-pourDiscussion {
+    padding-right: 100px;
+    padding-left: 100px;
+
+}
+.entete-discussion{
+    margin-bottom: 15px;
+    background-image: linear-gradient(#132535, #0b2e45, #132535);
+    border: 1px solid #374151;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#titre-entete-Discussion {
+    margin: 10px;
+}
+#partieCreationDiscussion {
+    margin-bottom: 10px;
+    margin-top: 10px;
+    padding: 7px;
+    background-color: var(--carte);
+    bottom: 20px;
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+#formulaire-discussion {
+    padding-top: 10px;
+}
+.cardDiscussion {/* meme card que bootstrab mais je change les couleurs */
+    background-color: var(--carte);
+    color: #F9FAFB;
+    border: 1px solid #374151;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#cote-a-cote {
+    display: flex;
+    margin: 5px;
+}
