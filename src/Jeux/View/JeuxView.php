@@ -525,29 +525,29 @@ class JeuxView extends Vue
                                          </button>
                                          La propre partie pour le studio !-->
                                     </h5>
-
-                                    <div class="border-top pt-2">
-                                        <div class="row text-center">
-                                            <div class="col">
-                                                <h6>Jeux Posté </h6>
-                                                <strong>123</strong>
-                                            </div>
-                                            <div class="col border-start">
-                                                <h6>Abonnées</h6>
-                                                <strong><?=e($studio->getNbAbonne())?></strong>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-footer bg-white">
-                            <div class="d-flex justify-content-around">
-                                <button class="btn btn-link text-decoration-none">
-                                    <i class="fas fa-user-plus"></i> S'Abonner +
-                                </button>
-                            </div>
-                        </div>
+                    <!-- quelqune chouine parceuqe faut pas le mettre donc je lai mis en commentaire pour le momen -->
+<!--                                    <div class="border-top pt-2">-->
+<!--                                        <div class="row text-center">-->
+<!--                                            <div class="col">-->
+<!--                                                <h6>Jeux Posté </h6>-->
+<!--                                                <strong>123</strong>-->
+<!--                                            </div>-->
+<!--                                            <div class="col border-start">-->
+<!--                                                <h6>Abonnées</h6>-->
+<!--                                                <strong>--><?php //=e($studio->getNbAbonne())?><!--</strong>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                        <div class="card-footer bg-white">-->
+<!--                            <div class="d-flex justify-content-around">-->
+<!--                                <button class="btn btn-link text-decoration-none">-->
+<!--                                    <i class="fas fa-user-plus"></i> S'Abonner +-->
+<!--                                </button>-->
+<!--                            </div>-->
+<!--                        </div>-->
                     </div>
                 </div>
 

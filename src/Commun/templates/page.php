@@ -8,6 +8,7 @@ require_once __DIR__ . '/../Xss.php';
 <head>
     <meta charset="utf-8">
 
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" >-->
 
     <title><?= e($titre) ?></title><?php // comme sa va etre appeler dans Template titre et contenue seront connus , donner via le constructeur de template ?>
 
