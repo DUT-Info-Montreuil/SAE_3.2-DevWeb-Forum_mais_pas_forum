@@ -11,7 +11,6 @@ class JeuxView extends Vue
     public function __construct()
     {
         $this->discussionVue = new DiscussionVue();
-        $this->catalogueJeuxView = new CatalogueJeuxView();
     }
 
     public function afficherListe(array $jeux , array $contexte): void
