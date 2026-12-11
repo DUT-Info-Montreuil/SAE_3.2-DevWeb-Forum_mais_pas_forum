@@ -7,35 +7,60 @@
     --texte: #F9FAFB;
     --texte-secondaire: #9CA3AF;
     --bordure: #374151;
+    --messageUtilisateurActuel: #1219bc;
+    --messageUtilisateur: #131d30;
 }
 
 .boite-message {
     padding: 10px;
-    background-color: var(--fond-secondaire);
-    border: 1px solid #374151;
+    background-image: linear-gradient(to bottom, #131d30, #090c71);
+    min-height: 1200px;
+    border: 1px solid var(--bordure);
     border-radius: 12px;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: space-between;
+    gap: 12px;
+
 }
 
 
 .message-Agauche {
-    background-color: var(--violet);
-    border: 1px solid #374151;
+    background-color: var(--messageUtilisateur);
+    border: 1px solid var(--bordure);
     border-radius: 12px;
-    left: auto;
-    float: left;
-    justify-content: flex-start;
+    padding: 10px;
+    align-self: flex-start;
+    min-width: 15%;
+    max-width: 70%;
 }
 .message-Adroite {
-    background-color: var(--fond);
-    border: 1px solid #374151;
+    background-color: var(--messageUtilisateurActuel);
+    border: 1px solid var(--bordure);
     border-radius: 12px;
-    align-items: center;
-    right: auto;
-    float: right;
-    justify-content: flex-end;
+    padding: 10px;
+    align-self: flex-end;
+    min-width: 15%;
+    max-width: 70%;
 }
+.contenu-message p {
+    margin: 0;
+
+}
+
+.nom-createur {
+    font-weight: bold;
+    margin: 0;
+}
+
+.texte-message {
+    margin: initial;
+}
+
+.date-message {
+    color: var(--texte-secondaire);
+}
+
+.barreEnvoieDeMessage {
+    margin-top: auto;
+}
+

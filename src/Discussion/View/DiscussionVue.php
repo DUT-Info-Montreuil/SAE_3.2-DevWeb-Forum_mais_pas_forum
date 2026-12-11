@@ -70,23 +70,27 @@ class DiscussionVue extends Vue
 
     }
 
-    public function detailDiscussion(int $id_disc) {
+    public function detailDiscussion(int $id_disc,int $id_jeux) {
         // l'id de la discussion est passé depuis le routeur
-        $this->debutContenu();
         $discussion = $this->discussionRepository->findById($id_disc);
-
+        if ($discussion === null) {
+            echo 'pas bon';
+            return;
+        }
+        $this->debutContenu();
         ?>
-        <div > <!-- mini entete pour la discussion-->
-            <article class="card h-100 ">
-                <h2 class="card-title "><?= e($discussion->getTitre()) ?></h2><br>
-                <!-- voir quoi ajouter ,par exemple nb de message total , liste des participants -->
+        <div class="boite-pourDiscussion">
+            <div class="entete-discussion"> <!-- mini entete pour la discussion-->
 
-            </article>
-        </div>
+                <h2 id="titre-entete-Discussion"><?= e($discussion->getTitre()) ?></h2><br>
+                <!-- voir quoi ajouter ,par exemple nb de message total , liste des participants -->
+            </div>
+
         <?php
         $this->messageController->afficherLesMessages($id_disc);
         ?>
-
+        </div>
+        <a href="index.php?module=jeux&route=detail&id_jeux=<?= $id_jeux ?>" class="btn badge-pill btn-danger" >Retour</a>
         <?php
         $texte = "fils de discussion n° ".e($id_disc) ;
         $this->afficherPage($texte);

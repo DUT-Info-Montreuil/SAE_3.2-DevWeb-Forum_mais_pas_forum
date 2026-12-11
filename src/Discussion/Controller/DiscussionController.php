@@ -78,7 +78,8 @@ class DiscussionController {
 
     }
     public function afficherDetailDiscussion(int $idDiscussion) {
-        $this->vue->detailDiscussion($idDiscussion);
+        $id_jeux=$this->discussionRepository->findById($idDiscussion)->getIdJeux();
+        $this->vue->detailDiscussion($idDiscussion,$id_jeux);
     }
 
 
