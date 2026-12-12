@@ -35,6 +35,8 @@ https://www.youtube.com/watch?v=AhrqLEP3YGY
     <link rel="stylesheet" href="/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/css/General.css">
     <link rel="stylesheet" href="/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/css/Message.css">
     <link rel="stylesheet" href="/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/css/Discussion.css">
+    <link rel="stylesheet" href="/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/css/Footer.css">
+
 
 
     <!-- a david -->

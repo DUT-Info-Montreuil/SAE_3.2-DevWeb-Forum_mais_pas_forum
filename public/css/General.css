@@ -71,14 +71,6 @@ ul.lienEntete li a:active {
     color: white;
 }
 
-footer {
-    padding: 30px;
-    text-align: center;
-    background-color: var(--fond-secondaire);
-    color: var(--texte-secondaire);
-    border-top: 1px solid var(--bordure);
-}
-
 .card {/* meme card que bootstrab mais je change les couleurs */
     background-color: #1F2937;
     color: #F9FAFB;

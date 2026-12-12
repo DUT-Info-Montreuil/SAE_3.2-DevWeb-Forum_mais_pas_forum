@@ -1,0 +1,48 @@
+:root {/* je met les couleurs la*/
+    --fond: #111827;
+    --fond-secondaire: #1F2937;
+    --carte: #273449;
+    --bleu: #3B82F6;
+    --violet: #8B5CF6;
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --bordure: #374151;
+}
+
+
+
+
+.footer-basic {
+    padding: 30px;
+    text-align: center;
+    background-color: var(--fond-secondaire);
+    color: var(--texte-secondaire);
+    border-top: 1px solid var(--bordure);
+}
+.footer-basic .list-inline-item {
+    margin: 0 .6rem;
+    font-size: 1.1rem;
+}
+.footer-basic a {
+    color: inherit;
+    text-decoration: none;
+    opacity: .8;
+}
+.footer-basic a:hover,
+.footer-basic a:focus-visible {
+    opacity: 1;
+}
+.footer-basic .social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0 .4rem;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    font-size: 1.2rem;
+}
+.footer-basic .copyright {
+    color: #767676;
+}
