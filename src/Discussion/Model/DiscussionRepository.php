@@ -1,9 +1,16 @@
 <?php
 
 require_once __DIR__ . '/../../Commun/BDD.php';
-
+require_once __DIR__ . '/../../Message/Model/MessageRepository.php';
 Class DiscussionRepository extends BDD
 {
+    private MessageRepository $messageRepository;
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->messageRepository = new MessageRepository();
+    }
 
     public function findById(int $id): ?Discussion
     {
@@ -51,8 +58,13 @@ Class DiscussionRepository extends BDD
     public function supprimerDiscussion(int $d):int {//une discussion supprime c propre message
         $id_jeux = $this->findById($d)->getIdJeux();
 
-        $requete = self::$pdo->prepare("DELETE FROM Message WHERE id_discussion = :id_discussion");
-        $requete->execute(["id_discussion" => $d]);
+        $requete = self::$pdo->prepare("SELECT id_message FROM Message WHERE id_discussion = :id_discussion");
+        $requete->execute(['id_discussion' => $d ]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($lignes as $ligne) {
+            $this->messageRepository->supprimerMessage($ligne['id_message']);
+        }
+
 
         $requete = self::$pdo->prepare("DELETE FROM Discussion WHERE id_discussion = :id_discussion");
         $requete->execute(["id_discussion" => $d]);
