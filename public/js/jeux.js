@@ -62,19 +62,19 @@ $(function () {
 
     function rechercher() {
         const q = $champ.val().trim();
-        if (q === '') {
-            if (derniereRequete) {
-                derniereRequete.abort();
-                derniereRequete = null;
-            }
+        const tri = $tri.val();
+
+        if (derniereRequete) {
+            derniereRequete.abort();
+            derniereRequete = null;
+        }
+
+        if (q === '' && tri === 'nom') {
             $liste.html(catalogueInitial);
             $etat.text('');
             return;
         }
-
         $etat.text(q === '' ? '' : 'Recherche en cours...');
-
-        if (derniereRequete) derniereRequete.abort();
 
         derniereRequete = $.ajax({
             url: 'Ajax.php',
@@ -84,8 +84,9 @@ $(function () {
                 module: 'jeux',
                 route: 'rechercher',
                 q: q,
-                tri: $tri.val()
+                tri: tri
             }
+
         }).done(function (data) {
             afficher(data.jeux);
             $etat.text(q === '' ? '' : data.jeux.length + ' jeu(x) trouvé(s)');
