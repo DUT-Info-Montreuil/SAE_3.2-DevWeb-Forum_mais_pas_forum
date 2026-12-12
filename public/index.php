@@ -59,9 +59,9 @@ require_once __DIR__ . '/../src/Message/Controller/MessageController.php';
 
 
 if (!isset($_SESSION["jeton"])){
-    echo "c bon ";
+    //echo "c bon ";
     $_SESSION["jeton"] = Csrf::jeton();//attribue un jeton
-    echo $_SESSION["jeton"];// afficher le jeton , pas obliger c juste pour test
+    //echo $_SESSION["jeton"];// afficher le jeton , pas obliger c juste pour test
 }
 else {
 
