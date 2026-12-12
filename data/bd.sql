@@ -64,7 +64,7 @@ CREATE TABLE Demande(
                         configuration_requise_propose VARCHAR(256),
                         id_utilisateur INTEGER NOT NULL,
                         id_jeux INTEGER,
-                        logo VARCHAR(256) NOT NULL,
+                        logo_propose VARCHAR(256) NOT NULL,
                         FOREIGN KEY(id_utilisateur) REFERENCES Utilisateur(id_utilisateur) ON DELETE CASCADE,
                         FOREIGN KEY(id_jeux) REFERENCES Jeux(id_jeux) ON DELETE CASCADE
 );
