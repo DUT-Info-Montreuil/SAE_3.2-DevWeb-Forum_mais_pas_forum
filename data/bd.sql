@@ -25,7 +25,7 @@ CREATE TABLE Discussion(
 );
 
 CREATE TABLE Genre(
-   id_genre INT,
+   id_genre INTEGER PRIMARY KEY AUTOINCREMENT,
    Genre VARCHAR(256) NOT NULL,
    PRIMARY KEY(id_genre),
    UNIQUE(Genre)

@@ -20,58 +20,57 @@ class JeuxView extends Vue
         foreach ($jeux as $j) {
             ?>
             <p>
-            <a href="index.php?module=jeux&route=detail&id_jeux=<?= $j->getId() ?>"><?= e($j->getNom_jeux()) ?></a><br>
+                <a href="index.php?module=jeux&route=detail&id_jeux=<?= $j->getId() ?>"><?= e($j->getNom_jeux()) ?></a><br>
+
+                <?php
+                if (!empty($contexte['droits']['modifier'])){
+                    ?>
+
+                    <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= $j->getId() ?>"> Modifier </a>
 
                     <?php
-        if (!empty($contexte['droits']['modifier'])){
-        ?>
-
-                   <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= $j->getId() ?>"> Modifier </a>
-
-            <?php
-        }
-        ?>
+                }
+                ?>
 
             </p>
 
 
-        <?php
-    }
+            <?php
+        }
 
-    ?>
-    <?php
+        ?>
+        <?php
 
         ?>
 
         <?php
         if (!empty($contexte['droits']['ajouter'])){
-        ?>
+            ?>
 
-        <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
+            <a href="index.php?module=jeux&route=formulaire_ajout">Ajouter</a>
             <?php
         }
 
 
         $this->afficherPage('Listes des jeux');
     }
-    public function afficherDetail(?Jeux $jeux, array $studios, array $extension , array $avis , array $contexte ,array $discussions ): void
-
+    public function afficherDetail(?Jeux $jeux, array $studios, array $extension, array $avis, array $contexte, array $discussions, array $genres = []): void
     {
 
         $this->debutContenu();
         ?>
         <?php if ($jeux == null) { ?>
-            <p>Erreur en affichant le detail du jeux</p>
-        <?php } else {
+        <p>Erreur en affichant le detail du jeux</p>
+    <?php } else {
 
-            $logo = $jeux->getLogo();
-            //$logosAutorises = ['logos/iut-montreuil.svg','logos/iut-villetaneuse.svg','logos/iut-paris.svg'];
-            //$fourni = in_array($logo , $logosAutorises , true);z
-            $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
+        $logo = $jeux->getLogo();
+        //$logosAutorises = ['logos/iut-montreuil.svg','logos/iut-villetaneuse.svg','logos/iut-paris.svg'];
+        //$fourni = in_array($logo , $logosAutorises , true);z
+        $envoye = preg_match('~\Aimages/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
 
-            $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
+        $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
 
-            ?>
+        ?>
 
 
 
@@ -85,34 +84,34 @@ class JeuxView extends Vue
 
         <div class="container my-4 ms-2">
             <h4 class="text-white bg-dark p-3 mb-0 rounded-top ">Profile du Jeux</h4>
-        <table class="table table-hover table-dark">
-            <thead>
-            <tr>
-                <th></th>
-                <td></td>
-            </tr>
-            </thead>
-            <tbody>
-            <tr>
-                <th scope="row">Intitulé du jeux</th>
-                <td><?= e($jeux->getNom_jeux()) ?></td>
-            </tr>
-            <tr>
-                <th class="table-active" scope="row">Configuration Minimal</th>
-                <td class="table-active"><?= e($jeux->getConfig_minimal()) ?></td>
+            <table class="table table-hover table-dark">
+                <thead>
+                <tr>
+                    <th></th>
+                    <td></td>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <th scope="row">Intitulé du jeux</th>
+                    <td><?= e($jeux->getNom_jeux()) ?></td>
+                </tr>
+                <tr>
+                    <th class="table-active" scope="row">Configuration Minimal</th>
+                    <td class="table-active"><?= e($jeux->getConfig_minimal()) ?></td>
 
-            </tr>
-            <tr>
-                <th scope="row">Configuration Requise</th>
-                <td><?= e($jeux->getConfig_requise()) ?></td>
+                </tr>
+                <tr>
+                    <th scope="row">Configuration Requise</th>
+                    <td><?= e($jeux->getConfig_requise()) ?></td>
 
-            </tr>
+                </tr>
 
-            <tr>
+                <tr>
 
-            </tr>
-            </tbody>
-        </table>
+                </tr>
+                </tbody>
+            </table>
         </div >
 
 
@@ -121,9 +120,9 @@ class JeuxView extends Vue
             ?>
 
             <div class="container-fluid carte_jeux">
-            <div class=" card p-3"  style="width: 18rem ">
-                <img class="card-img-top" src="<?=  e($src)  ?>"  alt="Card image cap">
-            </div>
+                <div class=" card p-3"  style="width: 18rem ">
+                    <img class="card-img-top" src="<?=  e($src)  ?>"  alt="Card image cap">
+                </div>
             </div>
 
         <?php } else { ?>
@@ -151,9 +150,18 @@ class JeuxView extends Vue
 
         <div class="container">
 
-        <?php
-        self::afficherRelationStudioJeux($studios);
-        ?>
+            <?php
+            self::afficherRelationStudioJeux($studios);
+            ?>
+        </div>
+
+        <div class="container my-3">
+            <h2>Genre(s)</h2>
+            <?php if (empty($genres)) { ?>
+                <p>Aucun genre renseigné</p>
+            <?php } else { foreach ($genres as $g) { ?>
+                <span class="badge badge-primary mr-1"><?= e($g['Genre']) ?></span>
+            <?php } } ?>
         </div>
         <?php
         if (!empty($contexte['droits']['modifier'])){
@@ -235,10 +243,10 @@ class JeuxView extends Vue
                 <?php if ($a['id_utilisateur'] === $idUtilisateurConnecte) { ?>
                     <div class="card">
                         <div class="card-header" ">
-                            <h3 class="mb-0">
-                                    Votre comentaire
-                            </h3>
-                        </div>
+                        <h3 class="mb-0">
+                            Votre comentaire
+                        </h3>
+                    </div>
                     <dt>(Vous)Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
                     <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
                     <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
@@ -353,10 +361,10 @@ class JeuxView extends Vue
 
     <?php } ?>
         <?php
-    $this->afficherPage("Afficher Details");
+        $this->afficherPage("Afficher Details");
     }
 
-    public function afficherFormulaireAjout(array $studios , array $contexte): void{
+    public function afficherFormulaireAjout(array $studios , array $contexte, array $genres = []): void{
         $this->debutContenu();
         ?>
         <form  id="formulaire-jeux" method="post" action="index.php?module=jeux&route=ajouter" enctype="multipart/form-data">
@@ -364,28 +372,32 @@ class JeuxView extends Vue
 
             <label for="nom_jeux">Nom</label>
             <input type ="text" required name="nom_jeux"><br>
-            <label for="id_studio"> Studio développeur du jeu</label>
-            <div class="btn-group">
-                <button class="btn btn-default btn-xs dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    Extra small button <span class="caret"></span>
-                </button>
-                <ul class="dropdown-menu">
-
-            <?php
-            foreach ($studios as $studio){ ?>
-
-
-                <div>
-                <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  value="<?= $studio->getIdStudio() ?>">
-                <label for="studio<?= $studio->getIdStudio() ?>">
-                    <?= e($studio->getNomStudio()) ?>
-                </label>
-                </div>
-            <?php }
-            ?>
-                </ul>
-            </div>
+            <fieldset>
+                <legend>Studio développeur du jeu</legend>
+                <?php foreach ($studios as $studio) { ?>
+                    <div>
+                        <input type="checkbox" name="id_studio[]"
+                               id="studio<?= e((string) $studio->getIdStudio()) ?>"
+                               value="<?= e((string) $studio->getIdStudio()) ?>">
+                        <label for="studio<?= e((string) $studio->getIdStudio()) ?>">
+                            <?= e($studio->getNomStudio()) ?>
+                        </label>
+                    </div>
+                <?php } ?>
+            </fieldset>
             <p id="erreur-studio" role="alert"></p>
+
+            <fieldset>
+                <legend>Genres</legend>
+                <?php foreach ($genres as $g) { ?>
+                    <div>
+                        <input type="checkbox" name="id_genre[]"
+                               id="genre<?= e((string) $g['id_genre']) ?>"
+                               value="<?= e((string) $g['id_genre']) ?>">
+                        <label for="genre<?= e((string) $g['id_genre']) ?>"><?= e($g['Genre']) ?></label>
+                    </div>
+                <?php } ?>
+            </fieldset>
             <br>
             <label for="logo">logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>
@@ -406,19 +418,17 @@ class JeuxView extends Vue
             <?php
         }
         $this->afficherPage("Formulaire d'ajout");
-
     }
 
-
-    public function afficherFormulaireModification(Jeux $j , array $studios , array $studioavantmodification): void
+    public function afficherFormulaireModification(Jeux $j, array $studios, array $studioavantmodification, array $genres = [], array $genresDuJeu = []): void
     {
         $this->debutContenu();
         ?>
         <form method="post" action="index.php?module=jeux&route=modifier" enctype="multipart/form-data">
-         <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
+            <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
 
-    <input type="hidden" name="id_jeux" value="<?=  $j->getId()  ?>">
-        <label>Nom : </label>
+            <input type="hidden" name="id_jeux" value="<?=  $j->getId()  ?>">
+            <label>Nom : </label>
 
             <input type="text" name="nom_jeux" required placeholder="Modifier Le Nom du jeu" value="<?=
             e($j->getNom_jeux(), ENT_QUOTES, 'UTF-8') ?>"><br>
@@ -428,44 +438,57 @@ class JeuxView extends Vue
             foreach ($studios as $studio){ ?>
                 <div>
                     <?php
-                     $aa = false;
+                    $aa = false;
                     foreach($studioavantmodification as $s) {
                         if ($aa === false && $studio->getIdStudio() === $s->getIdStudio()) {
                             $aa = true;
                         }
                     }?>
-                         <?php if($aa === true){?>
-                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  checked value="<?= $studio->getIdStudio() ?> ">
-                    <label for="studio<?= $studio->getIdStudio() ?>">
-                        <?= e($studio->getNomStudio()) ?>
+                    <?php if($aa === true){?>
+                        <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"  checked value="<?= $studio->getIdStudio() ?>">
+                        <label for="studio<?= $studio->getIdStudio() ?>">
+                            <?= e($studio->getNomStudio()) ?>
 
-                    </label>
-                   <?php }else{?>
-                            <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"   value="<?= $studio->getIdStudio() ?> ">
-                    <label for="studio<?= $studio->getIdStudio() ?>">
-                        <?= e($studio->getNomStudio()) ?>
-                    </label>
-                    <?php
+                        </label>
+                    <?php }else{?>
+                        <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>"   value="<?= $studio->getIdStudio() ?>">
+                        <label for="studio<?= $studio->getIdStudio() ?>">
+                            <?= e($studio->getNomStudio()) ?>
+                        </label>
+                        <?php
 
-                   } ?>
+                    } ?>
 
                 </div>
             <?php }
             ?>
+
+            <fieldset>
+                <legend>Genres</legend>
+                <?php foreach ($genres as $g) { ?>
+                    <div>
+                        <input type="checkbox" name="id_genre[]"
+                               id="genre<?= e((string) $g['id_genre']) ?>"
+                               value="<?= e((string) $g['id_genre']) ?>"
+                            <?= in_array($g['id_genre'], $genresDuJeu) ? 'checked' : '' ?>>
+                        <label for="genre<?= e((string) $g['id_genre']) ?>"><?= e($g['Genre']) ?></label>
+                    </div>
+                <?php } ?>
+            </fieldset>
 
             <br>
             <label for="logo">Logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml"><br>
 
             <label for="logoactuelle">Logo actuelle</label><br>
-            <img src="../data/ <?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150"><br>
+            <img src="../data/<?= e($j->getLogo(), ENT_QUOTES, 'UTF-8')  ?>" width="150"><br>
 
 
-        <label>Configuration minimal : </label>
-        <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
-         <label>Configuration requise : </label>
-        <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
-        <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" ><?= e($j->getDescription()) ?></textarea>
+            <label>Configuration minimal : </label>
+            <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
+            <label>Configuration requise : </label>
+            <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
+            <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" ><?= e($j->getDescription()) ?></textarea>
 
             <button type="Submit"> Modifier </button>
 
@@ -474,7 +497,7 @@ class JeuxView extends Vue
         </form>
         <?php
         $this->afficherPage('Formulaire de Modification');
-        }
+    }
 
 
     public function afficherRelationStudioJeux(array $studios){//comme c'est appeler dans la methode details bah pas de debutContenue
@@ -483,9 +506,9 @@ class JeuxView extends Vue
         ?>
         <h2>Studio(s)</h2>
         <ul>
-        <?php
+            <?php
 
-        foreach ($studios as $studio) {
+            foreach ($studios as $studio) {
             ?>
             <?php
             $logo = $studio->getLogoStudio();
@@ -495,75 +518,70 @@ class JeuxView extends Vue
 
             $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
 
-                ?>
+            ?>
 
-                <?php if ($existe) {
-                $src = '../data/' . $logo;
+            <?php if ($existe) {
+            $src = '../data/' . $logo;
 
-                ?>
+            ?>
 
-                <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
+            <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
 
-                <div class="container">
-                    <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
-                        <div class="row g-0">
-                            <div class="col-md-4 p-2 text-center ">
-                                <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
+            <div class="container">
+                <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
+                    <div class="row g-0">
+                        <div class="col-md-4 p-2 text-center ">
+                            <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
 
                                 <img src="<?= e($src) ?>" alt="logo de <?= e($studio->getNomStudio()) ?>" width="75" height="75"  class="img-fluid h-75 w-75  border ">
-                                </a>
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+
+                                <h5 class="card-title d-flex justify-content-between align-items-center">
+
+                                    <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
+                                    <!--
+                                     <button class="btn btn-sm btn-outline-primary">
+                                         <i class="fas fa-edit"></i> Edit
+                                     </button>
+                                     La propre partie pour le studio !-->
+                                </h5>
+                                <!-- quelqune chouine parceuqe faut pas le mettre donc je lai mis en commentaire pour le momen -->
+                                <!--                                    <div class="border-top pt-2">-->
+                                <!--                                        <div class="row text-center">-->
+                                <!--                                            <div class="col">-->
+                                <!--                                                <h6>Jeux Posté </h6>-->
+                                <!--                                                <strong>123</strong>-->
+                                <!--                                            </div>-->
+                                <!--                                            <div class="col border-start">-->
+                                <!--                                                <h6>Abonnées</h6>-->
+                                <!--                                                <strong>--><?php //=e($studio->getNbAbonne())?><!--</strong>-->
+                                <!--                                            </div>-->
+                                <!--                                        </div>-->
+                                <!--                                    </div>-->
+                                <!--                                </div>-->
+                                <!--                            </div>-->
+                                <!--                        </div>-->
+                                <!--                        <div class="card-footer bg-white">-->
+                                <!--                            <div class="d-flex justify-content-around">-->
+                                <!--                                <button class="btn btn-link text-decoration-none">-->
+                                <!--                                    <i class="fas fa-user-plus"></i> S'Abonner +-->
+                                <!--                                </button>-->
+                                <!--                            </div>-->
+                                <!--                        </div>-->
                             </div>
-                            <div class="col-md-8">
-                                <div class="card-body">
+                        </div>
 
-                                    <h5 class="card-title d-flex justify-content-between align-items-center">
-
-                                        <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
-                                        <!--
-                                         <button class="btn btn-sm btn-outline-primary">
-                                             <i class="fas fa-edit"></i> Edit
-                                         </button>
-                                         La propre partie pour le studio !-->
-                                    </h5>
-                    <!-- quelqune chouine parceuqe faut pas le mettre donc je lai mis en commentaire pour le momen -->
-<!--                                    <div class="border-top pt-2">-->
-<!--                                        <div class="row text-center">-->
-<!--                                            <div class="col">-->
-<!--                                                <h6>Jeux Posté </h6>-->
-<!--                                                <strong>123</strong>-->
-<!--                                            </div>-->
-<!--                                            <div class="col border-start">-->
-<!--                                                <h6>Abonnées</h6>-->
-<!--                                                <strong>--><?php //=e($studio->getNbAbonne())?><!--</strong>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                        <div class="card-footer bg-white">-->
-<!--                            <div class="d-flex justify-content-around">-->
-<!--                                <button class="btn btn-link text-decoration-none">-->
-<!--                                    <i class="fas fa-user-plus"></i> S'Abonner +-->
-<!--                                </button>-->
-<!--                            </div>-->
-<!--                        </div>-->
-                    </div>
-                </div>
-
-                <?php } ?>
+                        <?php } ?>
 
 
-            <?php
-        }
-        ?>
+                        <?php
+                        }
+                        ?>
         </ul>
         <?php
     }
-
-
-
-
-
 }
 ?>
