@@ -43,8 +43,8 @@ public function detail(int $id_jeux): void{
     $avis = $this->jeuxRepository->resultat_avis($id_jeux);
 
     $discussions = $this->discussionRepository->findAllDiscussionEnFonctionDuJeu($id_jeux);
-    $this->jeuxView->afficherDetail($jeux, $studio,[] , $avis , $contexte,$discussions);
-
+    $genres = $this->jeuxRepository->findGenresByJeux($id_jeux);
+    $this->jeuxView->afficherDetail($jeux, $studio, [], $avis, $contexte, $discussions, $genres);
 }
 
 public function formulaireAjout(): void{
@@ -57,7 +57,8 @@ public function formulaireAjout(): void{
     }
 
     $studios = $this->studioRepository->findAll();
-    $this->jeuxView->afficherFormulaireAjout($studios , $contexte);
+    $genres = $this->jeuxRepository->findAllGenres();
+    $this->jeuxView->afficherFormulaireAjout($studios , $contexte, $genres);
 }
 
 public function formulaireModification($id): void{
@@ -73,7 +74,10 @@ public function formulaireModification($id): void{
     $studioavantmodif = $this->jeuxRepository->findStudioByJeux($id);
     $studioid = $this->studioRepository->findAll();
     if($monid !== null){
-        $this->jeuxView->afficherFormulaireModification($monid , $studioid , $studioavantmodif);
+        $genres = $this->jeuxRepository->findAllGenres();
+        $genresDuJeu = array_column($this->jeuxRepository->findGenresByJeux($id), 'id_genre'); // modification seulement
+
+        $this->jeuxView->afficherFormulaireModification($monid , $studioid , $studioavantmodif, $genres, $genresDuJeu);
 
     }else{
         http_response_code(404);
@@ -92,7 +96,6 @@ public function ajouter(): void{
         exit;
     }
 
-
     $role = $this->getUtilisateurConnecteRole();
     $contexte = ['droits' => ['ajouter' => $role !== 0 && Autorisations::peut($role, 'jeux', 'ajouter')]];
 
@@ -100,8 +103,6 @@ public function ajouter(): void{
         http_response_code(403);
         die("Action inderdit");
     }
-
-
 
     $cheminLogo = $this->enregistrerLogo();
     if($cheminLogo === null){
@@ -114,13 +115,19 @@ public function ajouter(): void{
         echo 'c pas bon';
     }
 
+    $jeux = new Jeux(0, $_POST['nom_jeux'], $_POST['configuration_minimal'], $_POST['configuration_requise'], $_POST['description_jeux'], $cheminLogo);
 
-
-
-    $jeux = new Jeux(0 , $_POST['nom_jeux'] , $_POST['configuration_minimal'] , $_POST['configuration_requise'] , $_POST['description_jeux'] , $cheminLogo);
     $id_jeux = $this->jeuxRepository->ajouter($jeux);
-    foreach ($id_studios as $id_studio) {// pour chaque studio choisi on crée une relation developper
-        $this ->jeuxRepository->relationDevelopper($id_jeux,$id_studio);
+
+    $id_genres = array_values(array_unique(array_filter(
+        array_map('intval', (array) ($_POST['id_genre'] ?? [])),
+        fn($i) => $i > 0
+    )));
+
+    $this->jeuxRepository->remplacerGenres($id_jeux, $id_genres);
+
+    foreach ($id_studios as $id_studio) {
+        $this->jeuxRepository->relationDevelopper($id_jeux, $id_studio);
     }
 
     header('Location: index.php?module=jeux&route=detail&id_jeux=' . $id_jeux);
@@ -189,6 +196,13 @@ public function ajouter(): void{
             }
        throw $e;
         }
+
+        $id_genres = array_values(array_unique(array_filter(
+            array_map('intval', (array) ($_POST['id_genre'] ?? [])),
+            fn($i) => $i > 0
+        )));
+
+        $this->jeuxRepository->remplacerGenres($id_jeux, $id_genres);
 
         $id_studios = $_POST['id_studio'] ?? [];
         $this->jeuxRepository->supprimerrelationDevelopper($id_jeux,$id_studios);

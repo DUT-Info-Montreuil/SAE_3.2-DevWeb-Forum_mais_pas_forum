@@ -62,6 +62,9 @@ class JeuxRepository extends BDD{
     }
 
     public function supprimer(int $id_jeux): void{
+        $requete = self::$pdo->prepare("DELETE FROM Detient WHERE id_jeux = :id_jeux");
+        $requete->execute(['id_jeux' => $id_jeux]);
+
         $requete = self::$pdo->prepare("
         DELETE FROM Donne_avis
         WHERE id_jeux = :id_jeux");
@@ -205,4 +208,33 @@ class JeuxRepository extends BDD{
             "id_jeux" => $id_jeux
         ]);
     }
+
+    public function findAllGenres(): array{
+        return self::$pdo->query("SELECT id_genre, Genre FROM Genre ORDER BY Genre")
+            ->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function findGenresByJeux(int $id_jeux): array{
+        $requete = self::$pdo->prepare("
+        SELECT g.id_genre, g.Genre
+        FROM Genre g
+        JOIN Detient d ON d.id_genre = g.id_genre
+        WHERE d.id_jeux = :id_jeux
+        ORDER BY g.Genre");
+        $requete->execute(['id_jeux' => $id_jeux]);
+        return $requete->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function remplacerGenres(int $id_jeux, array $id_genres): void{
+        self::$pdo->beginTransaction();
+        $requete = self::$pdo->prepare("DELETE FROM Detient WHERE id_jeux = :id_jeux");
+        $requete->execute(['id_jeux' => $id_jeux]);
+
+        $requete = self::$pdo->prepare("INSERT OR IGNORE INTO Detient (id_jeux, id_genre) VALUES (:id_jeux, :id_genre)");
+        foreach ($id_genres as $id_genre) {
+            $requete->execute(['id_jeux' => $id_jeux, 'id_genre' => $id_genre]);
+        }
+        self::$pdo->commit();
+    }
+
 }
