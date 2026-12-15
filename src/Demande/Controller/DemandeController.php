@@ -48,6 +48,21 @@ class DemandeController{
         $this->demandeView->afficherFormulaireModification($jeu , $this->menu($id_utilisateur));
     }
 
+    public function formulaireStudio(): void{
+        $id_utilisateur = $this->idUtilisateurConnecte();
+        $this->demandeView->afficherFormulaireStudio($this->menu($id_utilisateur));
+    }
+
+    public function formulaireSuppression(): void{
+        $id_utilisateur = $this->idUtilisateurConnecte();
+        $this->demandeView->afficherFormulaireSuppression($this->menu($id_utilisateur) , $this->jeuxRepository->findAll());
+    }
+
+    public function choisirJeuModification(): void{
+        $id_utilisateur = $this->idUtilisateurConnecte();
+        $this->demandeView->afficherChoixJeuModification($this->menu($id_utilisateur) , $this->jeuxRepository->findAll());
+    }
+
     public function creer(): void{
         $id_utilisateur = $this->idUtilisateurConnecte();
         $this->verifierCsrf();
@@ -59,9 +74,15 @@ class DemandeController{
         }
 
         $id_jeux = null;
-        if($type === 'modification'){
+        $jeu = null;
+        if($type === 'modification' || $type === 'suppression'){
             $id_jeux = filter_var($_POST["id_jeux"] ?? null , FILTER_VALIDATE_INT);
-            if($id_jeux === false || $id_jeux === null || $id_jeux <= 0 || $this->jeuxRepository->findById($id_jeux) === null){
+            if($id_jeux === false || $id_jeux === null || $id_jeux <= 0){
+                http_response_code(404);
+                die("Jeu introuvable");
+            }
+            $jeu = $this->jeuxRepository->findById($id_jeux);
+            if($jeu === null){
                 http_response_code(404);
                 die("Jeu introuvable");
             }
@@ -81,13 +102,21 @@ class DemandeController{
             http_response_code(400);
             die("Expliquez ce qui est incorrect dans la fiche");
         }
-        $id_studios = [];
+        if($type === 'suppression' && $description_demande === ''){
+            http_response_code(400);
+            die("Expliquez pourquoi ce jeu doit être supprimé");
+        }
+        if($type === 'studio' && ($nom_jeux === '' || $description_jeux === '')){
+            http_response_code(400);
+            die("Le nom et la description du studio sont obligatoires");
+        }
+        $id_studio = null;
         if($type === 'ajout'){
             if($config_minimal === '' || $config_requise === '' || $description_jeux === ''){
                 http_response_code(400);
                 die("Tous les champs du jeu sont obligatoires");
             }
-            $id_studios = $this->studiosChoisis();
+            $id_studio = $this->studioChoisi();
         }
         foreach([$description_demande , $nom_jeux , $description_jeux , $config_minimal , $config_requise] as $valeur){
             if(mb_strlen($valeur) > self::LONGUEUR_MAX){
@@ -96,16 +125,21 @@ class DemandeController{
             }
         }
 
+        if($type === 'suppression'){
+            $nom_jeux = $jeu->getNom_jeux();// on garde le nom du jeu dans la demande pour l'historique
+        }
+
         $cheminLogo = '';
-        if($type === 'ajout'){
-            $cheminLogo = $this->enregistrerLogo();
+        if($type === 'ajout' || $type === 'studio'){
+            $dossier = ($type === 'studio') ? 'logo_Studio' : 'images';
+            $cheminLogo = $this->enregistrerLogo($dossier);
             if($cheminLogo === null){
                 http_response_code(400);
                 die("Le logo est obligatoire");
             }
         }
 
-        $demande = new Demande(0 , $type , 'en_cours' , date('Y-m-d') , $description_demande , $nom_jeux , $description_jeux , $config_minimal , $config_requise , $id_utilisateur , $id_jeux , '' , '' , $cheminLogo);
+        $demande = new Demande(0 , $type , 'en_cours' , date('Y-m-d') , $description_demande , $nom_jeux , $description_jeux , $config_minimal , $config_requise , $id_utilisateur , $id_jeux , '' , '' , $cheminLogo , $id_studio);
         $this->demandeRepository->commencerTransaction();
         try{
             $id_demande = $this->demandeRepository->creer($demande);
@@ -118,8 +152,11 @@ class DemandeController{
 
         if($type === 'ajout'){
             $message = "Nouvelle demande d'ajout : " . $nom_jeux;
+        }elseif($type === 'studio'){
+            $message = "Nouvelle demande de studio : " . $nom_jeux;
+        }elseif($type === 'suppression'){
+            $message = "Nouvelle demande de suppression : " . $nom_jeux;
         }else{
-            $jeu = $this->jeuxRepository->findById($id_jeux);
             $message = "Nouvelle demande de modification : " . $jeu->getNom_jeux();
         }
         $this->demandeRepository->notifierAdmins($id_demande , $message);
@@ -137,7 +174,13 @@ class DemandeController{
             die("Demande introuvable");
         }
         $peutTraiter = $this->estAdmin() && $demande->getStatut() === 'en_cours';
-        $studios = $this->studioRepository->findAll();
+        $studios = [];
+        if($demande->getType() === 'ajout'){
+            $studio = $demande->getId_studio() === null ? null : $this->studioRepository->findById($demande->getId_studio());
+            if($studio !== null){
+                $studios[] = $studio;
+            }
+        }
         $this->demandeView->afficherDetail($demande , $peutTraiter , $this->menu($id_utilisateur) , $studios);
     }
 
@@ -205,7 +248,7 @@ class DemandeController{
             throw $erreur;
         }
 
-        if($nouveauStatut === 'refusee' && $demande->getType() === 'ajout'){
+        if($nouveauStatut === 'refusee' && in_array($demande->getType() , ['ajout' , 'studio'] , true)){
             $this->supprimerLogo($demande->getLogo_propose());
         }
 
@@ -215,11 +258,27 @@ class DemandeController{
 
     // ajoute le jeu demande ou applique les corrections proposees
     private function appliquer(Demande $demande): void{
+        if($demande->getType() === 'studio'){
+            $studio = new Studio(0 , $demande->getNom_propose() , $demande->getDescription_propose() , $demande->getLogo_propose());
+            $this->studioRepository->creerStudio($studio);
+            return;
+        }
+
+        if($demande->getType() === 'suppression'){
+            if($demande->getId_jeux() === null || $this->jeuxRepository->findById($demande->getId_jeux()) === null){
+                throw new RuntimeException("Le jeu à supprimer n'existe plus");
+            }
+            // on detache d'abord les demandes liees au jeu, sinon ON DELETE CASCADE effacerait aussi cette demande
+            $this->demandeRepository->detacherJeu($demande->getId_jeux());
+            $this->jeuxRepository->supprimer($demande->getId_jeux());
+            return;
+        }
+
         if($demande->getType() === 'ajout'){
             $jeu = new Jeux(0 , $demande->getNom_propose() , $demande->getConfig_minimal_propose() , $demande->getConfig_requise_propose() , $demande->getDescription_propose() , $demande->getLogo_propose());
             $id_jeux = $this->jeuxRepository->ajouter($jeu);
-            foreach($this->demandeRepository->findStudios($demande->getId()) as $studio){
-                $this->jeuxRepository->relationDevelopper((int) $id_jeux , (int) $studio["id_studio"]);
+            if($demande->getId_studio() !== null){
+                $this->jeuxRepository->relationDevelopper((int) $id_jeux , $demande->getId_studio());
             }
             return;
         }
@@ -240,27 +299,18 @@ class DemandeController{
     }
 
 
-    // verifie les studios coches (au moins 1, tous existants) et renvoie leurs id
-    private function studiosChoisis(): array{
-        $brut = $_POST["id_studio"] ?? [];
-        if(!is_array($brut) || count($brut) === 0){
+    // verifie le studio choisi (il doit exister) et renvoie son id
+    private function studioChoisi(): int{
+        $id = filter_var($_POST["id_studio"] ?? null , FILTER_VALIDATE_INT);
+        if($id === false || $id === null || $id <= 0 || $this->studioRepository->findById($id) === null){
             http_response_code(400);
-            die("Choisissez au moins un studio");
+            die("Choisissez un studio valide");
         }
-        $id_studios = [];
-        foreach($brut as $valeur){
-            $id = filter_var($valeur , FILTER_VALIDATE_INT);
-            if($id === false || $id === null || $this->studioRepository->findById($id) === null){
-                http_response_code(400);
-                die("Studio invalide");
-            }
-            $id_studios[$id] = $id;
-        }
-        return array_values($id_studios);
+        return $id;
     }
 
 
-    private function enregistrerLogo(): ?string{
+    private function enregistrerLogo(string $dossier = 'images'): ?string{
         $fichier = $_FILES['logo'] ?? null;
         if(!is_array($fichier) || !isset($fichier['error']) || is_array($fichier['error'])){
             die('Envoi invalide ou trop volumineux');
@@ -279,7 +329,7 @@ class DemandeController{
         if(!isset($types[$mime])){
             die('Seuls PNG, JPEG et SVG sont acceptes');
         }
-        $chemin = 'images/' . bin2hex(random_bytes(16)) . '.' . $types[$mime];
+        $chemin = $dossier . '/' . bin2hex(random_bytes(16)) . '.' . $types[$mime];
         if(!move_uploaded_file($fichier['tmp_name'] , __DIR__ . '/../../../data/' . $chemin)){
             die('Impossible de sauvegarder le logo');
         }
@@ -287,7 +337,7 @@ class DemandeController{
     }
 
     private function supprimerLogo(string $chemin): void{
-        if(preg_match('~\\Aimages/[a-f0-9]{32}\\.(png|jpg|svg)\\z~' , $chemin) !== 1){
+        if(preg_match('~\\A(images|logo_Studio)/[a-f0-9]{32}\\.(png|jpg|svg)\\z~' , $chemin) !== 1){
             return;
         }
         $fichier = __DIR__ . '/../../../data/' . $chemin;

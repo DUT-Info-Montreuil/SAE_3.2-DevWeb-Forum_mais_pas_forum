@@ -22,6 +22,18 @@ class DemandeRouteur{
             $this->exigerMethode("GET");
             $this->demandeController->formulaireModification($this->idGet("id_jeux"));
 
+        }elseif($route === "formulaire_studio"){
+            $this->exigerMethode("GET");
+            $this->demandeController->formulaireStudio();
+
+        }elseif($route === "formulaire_suppression"){
+            $this->exigerMethode("GET");
+            $this->demandeController->formulaireSuppression();
+
+        }elseif($route === "choisir_jeu_modification"){
+            $this->exigerMethode("GET");
+            $this->demandeController->choisirJeuModification();
+
         }elseif($route === "creer"){
             $this->exigerMethode("POST");
             $this->demandeController->creer();

@@ -54,8 +54,8 @@ class DemandeRepository extends BDD{
     }
 
     public function creer(Demande $d): int{
-        $requete = self::$pdo->prepare("INSERT INTO Demande (type_demande , statut , date_demande , description_demande , nom_jeux_propose , description_jeux_propose , configuration_minimal_propose , configuration_requise_propose , logo_propose , id_utilisateur , id_jeux)
-                                        VALUES (:type_demande , :statut , :date_demande , :description_demande , :nom_jeux_propose , :description_jeux_propose , :configuration_minimal_propose , :configuration_requise_propose , :logo_propose , :id_utilisateur , :id_jeux)");
+        $requete = self::$pdo->prepare("INSERT INTO Demande (type_demande , statut , date_demande , description_demande , nom_jeux_propose , description_jeux_propose , configuration_minimal_propose , configuration_requise_propose , logo_propose , id_utilisateur , id_jeux , id_studio)
+                                        VALUES (:type_demande , :statut , :date_demande , :description_demande , :nom_jeux_propose , :description_jeux_propose , :configuration_minimal_propose , :configuration_requise_propose , :logo_propose , :id_utilisateur , :id_jeux , :id_studio)");
         $requete->execute([
             "type_demande" => $d->getType() ,
             "statut" => $d->getStatut() ,
@@ -67,7 +67,8 @@ class DemandeRepository extends BDD{
             "configuration_requise_propose" => $d->getConfig_requise_propose() ,
             "logo_propose" => $d->getLogo_propose() ,
             "id_utilisateur" => $d->getId_utilisateur() ,
-            "id_jeux" => $d->getId_jeux()
+            "id_jeux" => $d->getId_jeux() ,
+            "id_studio" => $d->getId_studio()
         ]);
         return (int) self::$pdo->lastInsertId();
     }
@@ -77,6 +78,12 @@ class DemandeRepository extends BDD{
         $requete = self::$pdo->prepare("UPDATE Demande SET statut = :statut WHERE id_demande = :id_demande AND statut = 'en_cours'");
         $requete->execute(["statut" => $statut , "id_demande" => $id_demande]);
         return $requete->rowCount() === 1;
+    }
+
+    // retire le lien vers un jeu avant sa suppression (sinon ON DELETE CASCADE supprimerait aussi les demandes)
+    public function detacherJeu(int $id_jeux): void{
+        $requete = self::$pdo->prepare("UPDATE Demande SET id_jeux = NULL WHERE id_jeux = :id_jeux");
+        $requete->execute(["id_jeux" => $id_jeux]);
     }
 
     public function notifier(int $id_utilisateur , int $id_demande , string $description): void{

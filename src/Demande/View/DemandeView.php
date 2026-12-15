@@ -34,15 +34,13 @@ class DemandeView extends Vue
             <label for="nom_jeux_propose">Nom</label>
             <input type="text" id="nom_jeux_propose" name="nom_jeux_propose" maxlength="256" required><br>
 
-            <label> Studio développeur du jeu</label>
-            <?php foreach ($studios as $studio){ ?>
-                <div>
-                    <input type="checkbox" name="id_studio[]" id="studio<?= $studio->getIdStudio() ?>" value="<?= $studio->getIdStudio() ?>">
-                    <label for="studio<?= $studio->getIdStudio() ?>">
-                        <?= e($studio->getNomStudio()) ?>
-                    </label>
-                </div>
-            <?php } ?>
+            <label for="id_studio">Studio développeur du jeu</label>
+            <select id="id_studio" name="id_studio" required>
+                <option value="">-- Choisir un studio --</option>
+                <?php foreach ($studios as $studio){ ?>
+                    <option value="<?= $studio->getIdStudio() ?>"><?= e($studio->getNomStudio()) ?></option>
+                <?php } ?>
+            </select>
             <p id="erreur-studio" role="alert"></p>
             <br>
 
@@ -99,6 +97,83 @@ class DemandeView extends Vue
         $this->afficherPage('Signaler une erreur');
     }
 
+    public function afficherFormulaireStudio(array $menu): void{
+        $this->debutContenu();
+        $this->afficherMenu($menu);
+        ?>
+        <h1>Demander un studio</h1>
+        <form method="post" action="index.php?module=demande&amp;route=creer" enctype="multipart/form-data">
+            <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+            <input type="hidden" name="type_demande" value="studio">
+
+            <label for="nom_jeux_propose">Nom du studio</label>
+            <input type="text" id="nom_jeux_propose" name="nom_jeux_propose" maxlength="256" required><br>
+
+            <label for="logo">Logo</label>
+            <input type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>
+
+            <textarea name="description_jeux_propose" rows="5" cols="40" maxlength="256" required placeholder="Description du studio"></textarea><br>
+
+            <textarea name="description_demande" rows="3" cols="40" maxlength="256" placeholder="Un mot pour l'administrateur (facultatif)"></textarea><br>
+
+            <button type="submit">Envoyer la demande</button>
+            <a href="index.php?module=demande&amp;route=mes_demandes">Retour</a>
+        </form>
+        <?php
+        $this->afficherPage('Demander un studio');
+    }
+
+    public function afficherFormulaireSuppression(array $menu , array $jeux): void{
+        $this->debutContenu();
+        $this->afficherMenu($menu);
+        ?>
+        <h1>Demander la suppression d'un jeu</h1>
+        <form method="post" action="index.php?module=demande&amp;route=creer">
+            <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+            <input type="hidden" name="type_demande" value="suppression">
+
+            <label for="id_jeux">Jeu à supprimer</label>
+            <select id="id_jeux" name="id_jeux" required>
+                <option value="">-- Choisir un jeu --</option>
+                <?php foreach($jeux as $jeu){ ?>
+                    <option value="<?= $jeu->getId() ?>"><?= e($jeu->getNom_jeux()) ?></option>
+                <?php } ?>
+            </select><br>
+
+            <label for="description_demande">Pourquoi ce jeu doit-il être supprimé ?</label><br>
+            <textarea id="description_demande" name="description_demande" rows="3" cols="40" maxlength="256" required></textarea><br>
+
+            <button type="submit">Envoyer la demande</button>
+            <a href="index.php?module=demande&amp;route=mes_demandes">Retour</a>
+        </form>
+        <?php
+        $this->afficherPage('Demander la suppression d\'un jeu');
+    }
+
+    public function afficherChoixJeuModification(array $menu , array $jeux): void{
+        $this->debutContenu();
+        $this->afficherMenu($menu);
+        ?>
+        <h1>Demander la modification d'un jeu</h1>
+        <form method="get" action="index.php">
+            <input type="hidden" name="module" value="demande">
+            <input type="hidden" name="route" value="formulaire_modification">
+
+            <label for="id_jeux">Jeu à modifier</label>
+            <select id="id_jeux" name="id_jeux" required>
+                <option value="">-- Choisir un jeu --</option>
+                <?php foreach($jeux as $jeu){ ?>
+                    <option value="<?= $jeu->getId() ?>"><?= e($jeu->getNom_jeux()) ?></option>
+                <?php } ?>
+            </select>
+
+            <button type="submit">Continuer</button>
+            <a href="index.php?module=demande&amp;route=mes_demandes">Retour</a>
+        </form>
+        <?php
+        $this->afficherPage('Demander la modification d\'un jeu');
+    }
+
     public function afficherDetail(Demande $demande , bool $peutTraiter , array $menu , array $studios = []): void{
         $this->debutContenu();
         $this->afficherMenu($menu);
@@ -111,26 +186,33 @@ class DemandeView extends Vue
             <p>Date : <?= e($demande->getDate()) ?></p>
             <?php if($demande->getId_jeux() !== null){ ?>
                 <p>Jeu concerné : <a href="index.php?module=jeux&amp;route=detail&amp;id_jeux=<?= $demande->getId_jeux() ?>"><?= e($demande->getNom_jeux()) ?></a></p>
+            <?php }elseif($demande->getType() === 'suppression'){ ?>
+                <p>Jeu concerné : <?= e($demande->getTitre()) ?> (supprimé)</p>
             <?php } ?>
             <?php if($demande->getDescription() !== ''){ ?>
                 <p>Message : <?= e($demande->getDescription()) ?></p>
             <?php } ?>
         </section>
+        <?php if($demande->getType() !== 'suppression'){ ?>
         <section>
             <h2>Informations proposées</h2>
             <p>Nom : <?= e($demande->getNom_propose()) ?></p>
             <p>Description : <?= e($demande->getDescription_propose()) ?></p>
-            <p>Configuration minimale : <?= e($demande->getConfig_minimal_propose()) ?></p>
-            <p>Configuration recommandée : <?= e($demande->getConfig_requise_propose()) ?></p>
-            <?php if($demande->getType() === 'ajout'){ ?>
+            <?php if($demande->getType() !== 'studio'){ ?>
+                <p>Configuration minimale : <?= e($demande->getConfig_minimal_propose()) ?></p>
+                <p>Configuration recommandée : <?= e($demande->getConfig_requise_propose()) ?></p>
+            <?php } ?>
+            <?php if($demande->getType() === 'ajout' || $demande->getType() === 'studio'){ ?>
                 <?php
                 $logo = $demande->getLogo_propose();
-                $valide = preg_match('~\Aimages/[a-f0-9]{32}.(png|jpg|svg)\z~',$logo) === 1;
+                $valide = preg_match('~\A(images|logo_Studio)/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
                 if($valide && is_file(__DIR__ . '/../../../data/' . $logo)){ ?>
                     <p>Logo :<br><img src="<?= e('../data/' . $logo) ?>" alt="logo proposé" width="180"></p>
                 <?php }else{ ?>
                     <p>Logo indisponible</p>
                 <?php } ?>
+            <?php } ?>
+            <?php if($demande->getType() === 'ajout'){ ?>
                 <p>Studio(s) développeur :</p>
                 <ul>
                     <?php foreach($studios as $studio){ ?>
@@ -139,6 +221,7 @@ class DemandeView extends Vue
                 </ul>
             <?php } ?>
         </section>
+        <?php } ?>
         <?php
         if($peutTraiter){
             ?>
@@ -210,14 +293,32 @@ class DemandeView extends Vue
 
     private function afficherMenu(array $menu): void{
         ?>
-        <p>
-            <a href="index.php?module=demande&amp;route=mes_demandes">Mes demandes</a> |
-            <a href="index.php?module=demande&amp;route=formulaire_ajout">Demander l'ajout d'un jeu</a> |
+        <style>
+            .menu-demandes{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin:1em 0;}
+            .menu-demandes details{position:relative;}
+            .menu-demandes summary{cursor:pointer;}
+            .menu-demandes details ul{position:absolute;top:100%;left:0;z-index:10;margin:0;padding:6px 12px;list-style:none;background:#fff;border:1px solid #999;white-space:nowrap;}
+            .menu-demandes details li{padding:2px 0;}
+        </style>
+        <div class="menu-demandes">
+            <a href="index.php?module=demande&amp;route=mes_demandes">Mes demandes</a>
+            <span>|</span>
+            <details>
+                <summary>Faire une demande</summary>
+                <ul>
+                    <li><a href="index.php?module=demande&amp;route=formulaire_studio">Demander un studio</a></li>
+                    <li><a href="index.php?module=demande&amp;route=formulaire_ajout">Ajout d'un jeu</a></li>
+                    <li><a href="index.php?module=demande&amp;route=formulaire_suppression">Supprimer un jeu</a></li>
+                    <li><a href="index.php?module=demande&amp;route=choisir_jeu_modification">Modifier un jeu</a></li>
+                </ul>
+            </details>
+            <span>|</span>
             <a href="index.php?module=demande&amp;route=notifications">Notifications (<?= (int) $menu["notifications"] ?>)</a>
             <?php if($menu["admin"]){ ?>
-                | <a href="index.php?module=demande&amp;route=liste_admin">Demandes à traiter</a>
+                <span>|</span>
+                <a href="index.php?module=demande&amp;route=liste_admin">Demandes à traiter</a>
             <?php } ?>
-        </p>
+        </div>
         <?php
     }
 
@@ -259,6 +360,12 @@ class DemandeView extends Vue
     private function libelleType(string $type): string{
         if($type === 'ajout'){
             return 'Ajout de jeu';
+        }
+        if($type === 'studio'){
+            return 'Demande de studio';
+        }
+        if($type === 'suppression'){
+            return 'Suppression de jeu';
         }
         return 'Modification de fiche';
     }

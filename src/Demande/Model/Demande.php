@@ -1,6 +1,6 @@
 <?php
 class Demande{
-public const TYPES = ['ajout', 'modification'];
+public const TYPES = ['ajout', 'modification', 'studio', 'suppression'];
 public const STATUTS = ['en_cours', 'acceptee', 'refusee'];
 
 private int $id_demande;
@@ -17,8 +17,9 @@ private ?int $id_jeux;
 private string $nom_utilisateur;
 private string $nom_jeux;
 private string $logo_propose;
+private ?int $id_studio;
 
-public function __construct(int $id_demande , string $type_demande , string $statut , string $date_demande , string $description_demande , string $nom_jeux_propose , string $description_jeux_propose , string $configuration_minimal_propose , string $configuration_requise_propose , int $id_utilisateur , ?int $id_jeux , string $nom_utilisateur = '' , string $nom_jeux = '' , string $logo_propose = ''){
+public function __construct(int $id_demande , string $type_demande , string $statut , string $date_demande , string $description_demande , string $nom_jeux_propose , string $description_jeux_propose , string $configuration_minimal_propose , string $configuration_requise_propose , int $id_utilisateur , ?int $id_jeux , string $nom_utilisateur = '' , string $nom_jeux = '' , string $logo_propose = '' , ?int $id_studio = null){
     $this->id_demande = $id_demande;
     $this->type_demande = $type_demande;
     $this->statut = $statut;
@@ -33,6 +34,7 @@ public function __construct(int $id_demande , string $type_demande , string $sta
     $this->nom_utilisateur = $nom_utilisateur;
     $this->nom_jeux = $nom_jeux;
     $this->logo_propose = $logo_propose;
+    $this->id_studio = $id_studio;
 }
 
 public function getId(): int{
@@ -75,6 +77,10 @@ public function getLogo_propose(): string{
     return $this->logo_propose;
 }
 
+public function getId_studio(): ?int{
+    return $this->id_studio;
+}
+
 public function getId_utilisateur(): int{
     return $this->id_utilisateur;
 }
@@ -93,7 +99,11 @@ public function getNom_jeux(): string{
 
 // nom a afficher dans les listes : le jeu propose (ajout) ou le jeu concerne (modification)
 public function getTitre(): string{
-    if($this->type_demande === 'ajout'){
+    if($this->type_demande === 'ajout' || $this->type_demande === 'studio'){
+        return $this->nom_jeux_propose;
+    }
+    // suppression : le nom est garde dans la demande car le jeu n'existera plus apres acceptation
+    if($this->type_demande === 'suppression' && $this->nom_jeux_propose !== ''){
         return $this->nom_jeux_propose;
     }
     return $this->nom_jeux;
@@ -114,7 +124,8 @@ public static function fromArray(array $data): self{
         $data["id_jeux"] === null ? null : (int) $data["id_jeux"] ,
         $data["nom_utilisateur"] ?? '' ,
         $data["nom_jeux"] ?? '' ,
-        $data["logo_propose"] ?? ''
+        $data["logo_propose"] ?? '' ,
+        isset($data["id_studio"]) ? (int) $data["id_studio"] : null
     );
 }
 
