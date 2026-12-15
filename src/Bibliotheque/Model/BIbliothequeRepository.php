@@ -1,0 +1,200 @@
+<?php
+//http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/public/ test
+class BIbliothequeRepository extends BDD{
+
+    public function __construct()
+    {
+        parent::__construct();
+        $this->discussionRepository = new DiscussionRepository();
+    }
+    public function findAll(): array{
+        $requete = self::$pdo->prepare("SELECT * FROM Jeux");
+        $requete->execute();
+        $resultats = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        $listedejeux = [];
+
+        foreach($resultats as $r){
+            $listedejeux[] = Jeux::fromArray($r);
+        }
+        return $listedejeux;}
+
+    public function findById(int $id_jeux): ?Jeux{
+        $requete = self::$pdo->prepare("SELECT * FROM Jeux WHERE id_jeux = :id_jeux");
+        $requete->execute(["id_jeux" => $id_jeux]);
+        $resultat = $requete->fetch(PDO::FETCH_ASSOC);
+        if (!$resultat){
+            return null;
+        }
+        return Jeux::fromArray($resultat);
+    }
+
+    public function ajouter(Jeux $j): int{ //je meteais arreter la et je devais maide du TP4 pour le finir !
+        $requete = self::$pdo->prepare("INSERT INTO Jeux (nom_jeux, configuration_minimal, configuration_requise, description_jeux , logo) VALUES (:nom_jeux, :configuration_minimal, :configuration_requise, :description_jeux , :logo)");
+        $requete->execute([
+            "nom_jeux" => $j->getNom_jeux(),
+            "configuration_minimal" => $j->getConfig_minimal(),
+            "configuration_requise" => $j->getConfig_requise(),
+            "description_jeux" => $j->getDescription(),
+            "logo" => $j->getLogo()
+        ]);
+        $resultats = $requete->fetchAll(PDO::FETCH_ASSOC);
+        return self::$pdo->lastInsertId();
+    }
+
+    public function enregistrerBiblio(int $id_utilisateur, int $id_jeux): void{
+        $requete = self::$pdo->prepare(
+            "INSERT OR IGNORE INTO Bibliotheque (id_utilisateur, id_jeux) VALUES (:id_utilisateur, :id_jeux)"
+        );
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+    }
+
+    public function modifier(BIbliotheque $jeux): void {
+        $requete = self::$pdo->prepare("
+        UPDATE Jeux
+        SET nom_jeux = :nom_jeux,configuration_minimal = :configuration_minimal,configuration_requise = :configuration_requise,
+        description_jeux = :description_jeux,logo = :logo
+        WHERE id_jeux = :id_jeux
+    ");
+
+        $requete->execute(["nom_jeux" => $jeux->getNom_jeux(),
+            "configuration_minimal" => $jeux->getConfig_minimal(),
+            "configuration_requise" => $jeux->getConfig_requise(),
+            "description_jeux" => $jeux->getDescription(),
+            "logo" => $jeux->getLogo(),
+            "id_jeux" => $jeux->getId()
+        ]);
+    }
+
+    public function supprimer(int $id_jeux): void{
+        $requete = self::$pdo->prepare("
+        DELETE FROM Donne_avis
+        WHERE id_jeux = :id_jeux");
+
+        $requete->execute([
+            "id_jeux" => $id_jeux
+        ]);
+
+        $requete = self::$pdo->prepare("DELETE FROM Developper WHERE id_jeux = :id_jeux");
+        $requete->execute(['id_jeux' => $id_jeux ]);
+
+        $requete = self::$pdo->prepare("SELECT id_discussion FROM Discussion WHERE id_jeux = :id_jeux");//modifier pour que chaque discussion s'occupe de la suppression de ses messages
+        $requete->execute(['id_jeux' => $id_jeux ]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        foreach ($lignes as $ligne) {
+            $this->discussionRepository->supprimerDiscussion($ligne['id_discussion']);
+        }
+
+
+        $requete = self::$pdo->prepare("DELETE FROM Jeux WHERE id_jeux = :id_jeux");
+
+        $requete->execute(["id_jeux" => $id_jeux]);
+
+    }
+
+
+
+
+
+    public function modifier_avis(int $id_utilisateur, int $id_jeux, string $description_avis, int $note): void
+    {
+        $requete = self::$pdo->prepare("
+        UPDATE Donne_avis
+        SET description_avis = :description_avis,
+            note = :note
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux,
+            "description_avis" => $description_avis,
+            "note" => $note
+        ]);
+    }
+
+
+    public function supprimer_avis(int $id_utilisateur, int $id_jeux): void {
+
+        $requete = self::$pdo->prepare("DELETE FROM Donne_avis
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+    }
+
+
+    public function adejaposterunavis(int $id_utilisateur , int $id_jeux): bool{
+        $requete = self::$pdo->prepare("
+        SELECT COUNT(*)
+        FROM Donne_avis
+        WHERE id_utilisateur = :id_utilisateur
+        AND id_jeux = :id_jeux
+    ");
+
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+
+        return $requete->fetchColumn() > 0;
+    }
+
+
+
+    public function resultat_avis(int $id_jeux): array {
+        $requetes = "SELECT 
+                Donne_avis.id_utilisateur,
+                    nom_utilisateur,
+                    note,
+                   description_avis
+            FROM Donne_avis
+            INNER JOIN Utilisateur
+            ON Donne_avis.id_utilisateur = Utilisateur.id_utilisateur
+            WHERE Donne_avis.id_jeux = :id_jeux";
+
+        $resultats = self::$pdo->prepare($requetes);
+        $resultats->execute(['id_jeux' => $id_jeux]);
+
+        return $resultats->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public function enregistrerVisite(int $id_utilisateur, int $id_jeux): void{
+        $requete = self::$pdo->prepare(
+            "INSERT OR IGNORE INTO Visite (id_utilisateur, id_jeux) VALUES (:id_utilisateur, :id_jeux)"
+        );
+        $requete->execute([
+            "id_utilisateur" => $id_utilisateur,
+            "id_jeux" => $id_jeux
+        ]);
+    }
+
+    public function modifier_studio(int $idJeux, array $idStudios): void
+    {
+
+        //DELETE FROM Studio INNER JOIN Developper on id_studio = Developper.id_studio INNER JOIN Jeux on Developper.id_jeux = Jeux.id_jeux where id_jeux = :id_jeux and id_studio = :id_studio;
+
+        $studios= self::findStudioByJeux($idJeux);
+
+
+
+        $requeteII = "INSERT INTO Studio INNER JOIN Developper on id_studio = Developper.id_studio INNER JOIN Jeux on Developper.id_jeux = Jeux.id_jeux where id_jeux = :id_jeux and id_studio = :id_studio VALUES(:id_studio)";
+
+        $resultat = self::$pdo->prepare($requeteII);
+
+        foreach ($idStudios as $idStudio) {
+
+            $resultat->execute(['id_studio' => $idStudio]);
+        }
+    }
+
+
+}
