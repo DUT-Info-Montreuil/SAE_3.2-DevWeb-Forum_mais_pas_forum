@@ -13,10 +13,10 @@
         <nav aria-label="Footer links">
             <ul class="list-inline mb-0">
                 <li class="list-inline-item"><a href="index.php?module=catalogueJeu&amp;route=liste">liste jeux</a></li>
-                <li class="list-inline-item"><a href="#">Services</a></li>
-                <li class="list-inline-item"><a href="#">About</a></li>
-                <li class="list-inline-item"><a href="#">Terms</a></li>
-                <li class="list-inline-item"><a href="#">Privacy Policy</a></li>
+                <!--<li class="list-inline-item"><a href="#">Services</a></li>-->
+                <li class="list-inline-item"><a href="#">à Propos</a></li>
+                <li class="list-inline-item"><a href="index.php?module=mentionsLegal">Mention légal</a></li>
+                <li class="list-inline-item"><a href="index.php?module=politiqueConfidentialite">politique de Confidentialitée</a></li>
             </ul>
         </nav>
         <p class="copyright small mt-3 mb-0">Forum mais pas Forum © 2026</p>

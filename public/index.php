@@ -53,6 +53,13 @@ require_once __DIR__ . '/../src/Message/View/MessageVue.php';
 require_once __DIR__ . '/../src/Message/Model/MessageRepository.php';
 require_once __DIR__ . '/../src/Message/Controller/MessageController.php';
 
+//require Commun
+require_once __DIR__ . '/../src/Commun/CommunRouteur.php';
+require_once __DIR__ . '/../src/Commun/pageStatic/mentionsLegal.php';
+require_once __DIR__ . '/../src/Commun/pageStatic/PolitiqueConfidentialite.php';
+require_once __DIR__ . '/../src/Commun/pageStatic/PageStatic.php';
+
+
 //lien test
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
 
@@ -110,6 +117,12 @@ elseif ($module === "message"){
     $controleur = new MessageController(new MessageRepository(), new MessageVue(),new UtilisateurRepository() );
     $routeur = new MessageRouteur($controleur);
     $routeur->router();
+}
+elseif ($module === "mentionsLegal" || $module === "politiqueConfidentialite") {
+    $a = new mentionsLegal();
+    $b = new politiqueConfidentialite();
+   $router = new CommunRouteur($a ,$b);
+   $router->router();
 }
 else{
     echo "Router invalide";
