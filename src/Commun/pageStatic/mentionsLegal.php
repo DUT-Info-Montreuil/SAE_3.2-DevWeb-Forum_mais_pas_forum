@@ -14,10 +14,10 @@ class mentionsLegal extends PageStatic {
             <section class="mt-4">
                 <h2>Éditeur du site</h2>
                 <p>
-                    Nom du site : MonSite<br>
-                    Responsable de publication : ...<br>
-                    Adresse : ...<br>
-                    Contact : ...
+                    Nom du site : forum-mais-pas-forum.com<br>
+                    Responsable de publication : Laigle , Chen , Kofti-Kouassi , Prouteau<br>
+                    Adresse : 140 rue de la nouvelle france<br>
+                    Contact : non
                 </p>
             </section>
 

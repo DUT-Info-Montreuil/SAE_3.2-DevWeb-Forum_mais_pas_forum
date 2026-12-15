@@ -372,6 +372,7 @@ class JeuxView extends Vue
 
             <label for="nom_jeux">Nom</label>
             <input type ="text" required name="nom_jeux"><br>
+
             <fieldset>
                 <legend>Studio développeur du jeu</legend>
                 <?php foreach ($studios as $studio) { ?>
@@ -398,6 +399,7 @@ class JeuxView extends Vue
                     </div>
                 <?php } ?>
             </fieldset>
+            <p id="erreur-genre" role="alert"></p>
             <br>
             <label for="logo">logo</label>
             <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>

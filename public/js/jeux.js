@@ -1,14 +1,18 @@
 $(function () {
 
     $('#formulaire-jeux').on('submit', function (event) {
-        if ($('#id_studio').val() === '') {//si aucun studio n'est choisi bah sa empeche de quitter le formulaire
+        if ($('input[name="id_studio[]"]:checked').length === 0) {//https://api.jquery.com/checked-selector/
             event.preventDefault();// si qq veut voire sque sa fait https://developer.mozilla.org/fr/docs/Web/API/Event/preventDefault
-            $('#erreur-studio').text(
-                ' sélectionner 1 studio'
-            );
+            $('#erreur-studio').text(' sélectionner 1 studio');
             $('#id_studio').focus();// l'id a surveiller
-        } else {
-            $('#erreur-studio').text('');//affiche rien pour pas géner
+        }
+        else if ($('input[name="id_genre[]"]:checked').length === 0) {
+            event.preventDefault();
+            $('#erreur-genre').text(' sélectionner 1 genre minimum');
+            $('#id_genre').focus();
+        } else{
+            $('#erreur-studio').text('');
+            $('#erreur-genre').text('');//affiche rien pour pas géner
         }
     });
 });
