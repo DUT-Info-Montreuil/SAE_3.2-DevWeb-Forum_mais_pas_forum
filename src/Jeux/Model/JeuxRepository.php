@@ -237,4 +237,15 @@ class JeuxRepository extends BDD{
         self::$pdo->commit();
     }
 
+    public function supprimerrelationDevelopper(int $id_jeux ,array $id_studios): void{
+        $requete = self::$pdo->prepare('DELETE FROM Developper WHERE id_jeux = :id_jeux');// supprime tt les relations
+        $requete->execute(['id_jeux' => $id_jeux]);
+        $requete = self::$pdo->prepare('INSERT INTO Developper (id_jeux, id_studio)VALUES (:id_jeux, :id_studio)');// crée des nouvelles relations
+        foreach ($id_studios as $id_studio) {
+            $requete->execute(['id_jeux' => $id_jeux, 'id_studio' => $id_studio]);
+        }
+
+    }
+
+
 }
