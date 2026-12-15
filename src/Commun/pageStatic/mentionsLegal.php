@@ -17,7 +17,7 @@ class mentionsLegal extends PageStatic {
                     Nom du site : forum-mais-pas-forum.com<br>
                     Responsable de publication : Laigle , Chen , Kofti-Kouassi , Prouteau<br>
                     Adresse : 140 rue de la nouvelle france<br>
-                    Contact : non
+                    Contact : <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ">ici</a>
                 </p>
             </section>
 
