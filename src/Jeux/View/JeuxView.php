@@ -246,7 +246,16 @@ class JeuxView extends Vue
                         </div>
                     <div class="card-body">
                     <dt>(Vous)Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
-                    <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+
+                        <dd>Note attribuée :
+                    <?php for ($i = 1; $i <= 5; $i++) { ?>
+                    <span class="material-icons etoileapercu">
+                        <?= $i <= $a['note'] ? 'star' : 'star_border' ?>
+                    </span>
+                    <?php } ?>
+                            <?= e($a['note']) ?>/5</dd>
+
+
                     <dt>Commentaire :</dt>
                     <dd class="commentaire"> <?= e($a['description_avis']) ?></dd>
                 </div>
@@ -258,7 +267,7 @@ class JeuxView extends Vue
                         <div class="card">
                             <div class="card-header" id="headingThree">
                                 <h2 class="mb-0"> Modifier l'avis
-                                    <button  class="btn badge-pill btn-primary btn-info btn-link w-5  text-left collapsed " type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    <button style="color: #ffffff" class="btn badge-pill btn-primary btn-secondary btn-link w-5  text-left collapsed " type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                                         <span class="material-icons align-middle">edit</span>
                                     </button>
                                 </h2>
@@ -339,8 +348,15 @@ class JeuxView extends Vue
                                 <?php foreach ($avis as $a) { ?>
                                     <dl>
                                         <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
-                                        <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
+                                        <dd>Note attribuée :
+                                            <?php for ($i = 1; $i <= 5; $i++) { ?>
+                                            <span class="material-icons etoileapercu">
+                                                 <?= $i <= $a['note'] ? 'star' : 'star_border' ?>
+                                            </span>
+                                            <?php } ?>
+                                            <?= e($a['note']) ?>/5</dd>
                                         <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+
                                     </dl>
                                 <?php } ?>
                             </div>

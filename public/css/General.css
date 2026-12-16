@@ -184,6 +184,7 @@ ul.lienEntete li a:active {
 #logo-pivotation .material-symbols-outlined {
     transition: transform 0.3s ease;
     transform: rotate(180deg); /* Flèche vers le haut quand l'accordéon est ouvert */
+
 }
 
 #logo-pivotation.collapsed .material-icons,
@@ -217,4 +218,9 @@ ul.lienEntete li a:active {
 
 .commentaire {
 
+}
+
+.etoileapercu{
+    color: gold;
+    vertical-align: middle;
 }
