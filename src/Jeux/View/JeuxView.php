@@ -79,7 +79,21 @@ class JeuxView extends Vue
 
 
 
-        <!-- Version bootstrap  !-->
+        <?php if ($existe) {
+            $src = '../data/' . $logo;
+            ?>
+
+            <div class="container-fluid">
+                <div class="conteneur_carte_jeux">
+                    <div class="card p-3" style="width: 20rem">
+                        <img class="carte_jeux" src="<?= e($src) ?>" alt="Card image cap">
+                    </div>
+                </div>
+            </div>
+
+        <?php } else { ?>
+            <p>Logo indisponible</p>
+        <?php } ?>
 
 
 
@@ -116,19 +130,7 @@ class JeuxView extends Vue
         </div >
 
 
-        <?php if ($existe) {
-            $src = '../data/' . $logo;
-            ?>
 
-            <div class="container-fluid carte_jeux">
-            <div class=" card p-3"  style="width: 18rem ">
-                <img class="card-img-top" src="<?=  e($src)  ?>"  alt="Card image cap">
-            </div>
-            </div>
-
-        <?php } else { ?>
-            <p>Logo indisponible</p>
-        <?php } ?>
 
         <div id="accordion" class="taille-accordeon mx-auto">
             <div class="card">

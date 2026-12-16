@@ -192,3 +192,17 @@ ul.lienEntete li a:active {
 }
 
 /*fin animation de la fleche */
+
+.conteneur_carte_jeux {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.carte_jeux {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
