@@ -60,7 +60,7 @@ require_once __DIR__ . '/../src/Commun/pageStatic/PolitiqueConfidentialite.php';
 require_once __DIR__ . '/../src/Commun/pageStatic/PageStatic.php';
 
 
-//lien test
+//lien
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
 
 

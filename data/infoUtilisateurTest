@@ -9,3 +9,31 @@ nom : a
 email : c
 mdp : b
 id_role : 1 (admin)
+
+
+
+
+nom : Joseph
+email : joseph@gmail.com
+mdp : mdp
+id_role : 1 (admin)
+
+nom : Bob
+email : bob@gmail.com
+mdp : mdp
+id_role : 2 (visiteur)
+
+nom :
+email :
+mdp :
+id_role : 2 (visiteur)
+
+nom :
+email :
+mdp :
+id_role : 2 (visiteur)
+
+nom :
+email :
+mdp :
+id_role : 2 (visiteur)
