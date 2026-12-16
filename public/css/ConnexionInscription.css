@@ -1,0 +1,41 @@
+:root {/* je met les couleurs la*/
+    --fond: #111827;
+    --fond-secondaire: #1F2937;
+    --fond-tertiaire: #273449;
+    --fond-quatre: #34445C;/* jsp a comment c quatrieme*/
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+
+    --carte: #273449;
+    --bleu: #3B82F6;
+    --violet: #8B5CF6;
+
+    --bordure: #374151;
+}
+
+.boite-centrer {
+    background-image: linear-gradient(to right, var(--fond-tertiaire),var(--fond-quatre),var(--fond-tertiaire));
+    padding: 5%;
+    margin: 5%;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.icone-personne {
+    color: var(--texte);
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--fond-secondaire);
+}
+
+.icone-personne:hover {
+    color: inherit;/* pour arreter le hover de bootstrap*/
+}
