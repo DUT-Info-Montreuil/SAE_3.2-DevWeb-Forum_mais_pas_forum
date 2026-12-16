@@ -64,5 +64,6 @@ https://www.youtube.com/watch?v=AhrqLEP3YGY
 <script src="js/jquery-4.1.0.min.js"></script>
 <script src="js/jeux.js"></script>
 <script src="js/discussion.js"></script>
+<script src="js/commentaire.js"></script>
 </body>
 </html>

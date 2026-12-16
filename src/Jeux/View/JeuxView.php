@@ -60,6 +60,8 @@ class JeuxView extends Vue
 
         $this->debutContenu();
         ?>
+        <a class="btn badge-pill btn-secondary" href="index.php?module=jeux">Retour</a>
+
         <?php if ($jeux == null) { ?>
             <p>Erreur en affichant le detail du jeux</p>
         <?php } else {
@@ -161,7 +163,7 @@ class JeuxView extends Vue
         if (!empty($contexte['droits']['modifier'])){
             ?>
 
-            <a href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= e($jeux->getId()) ?>"> Modifier </a><br>
+            <a class="btn badge-pill btn-info" href="index.php?module=jeux&route=formulaire_modification&id_jeux=<?= e($jeux->getId()) ?>"> Modifier </a><br>
 
             <?php
         }
@@ -173,7 +175,7 @@ class JeuxView extends Vue
             <form method="post" action="index.php?module=jeux&route=supprimer"><br>
                 <input type="hidden" name="id_jeux" value="<?=  e($jeux->getId()) ?>">
                 <input type="hidden" name="jeton" value="<?=  e(Csrf::jeton())  ?>">
-                <button  type="submit">Supprimer</button></form>
+                <button class="btn badge-pill btn-danger" type="submit">Supprimer</button></form>
             <?php
         }
         ?>
@@ -219,7 +221,8 @@ class JeuxView extends Vue
 
                                 <div class="form-group">
                                     <label for="description_avis">Mettre un commentaire :</label>
-                                    <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                    <textarea  class="form-control" maxlength="256" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                    <div id="restant"></div>
                                 </div>
 
                                 <button type="submit" class="btn btn-primary">Envoyer</button>
@@ -235,15 +238,18 @@ class JeuxView extends Vue
             <?php foreach ($avis as $a) { ?>
 
                 <?php if ($a['id_utilisateur'] === $idUtilisateurConnecte) { ?>
-                    <div class="card">
+                <div class="card">
                         <div class="card-header" ">
                             <h3 class="mb-0">
                                     Votre comentaire
                             </h3>
                         </div>
+                    <div class="card-body">
                     <dt>(Vous)Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
                     <dd>Note attribuée : <?= e($a['note']) ?> /5</dd>
-                    <dd>Commentaire : <?= e($a['description_avis']) ?></dd>
+                    <dt>Commentaire :</dt>
+                    <dd class="commentaire"> <?= e($a['description_avis']) ?></dd>
+                </div>
                     </div>
 
 
@@ -278,7 +284,8 @@ class JeuxView extends Vue
 
                                         <div class="form-group">
                                             <label for="description_avis">Modifier le commentaire :</label>
-                                            <textarea class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"> <?= e($a['description_avis']) ?> </textarea>
+                                            <textarea  maxlength="256" class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"><?= e($a['description_avis']) ?></textarea>
+                                        <div id="restant"></div>
                                         </div>
 
                                         <button type="submit" class="btn btn-primary">Modifier</button>
@@ -349,7 +356,7 @@ class JeuxView extends Vue
         $this->discussionVue->afficherInfoDiscussion($jeux->getId(), $discussions);
         ?>
 
-        <a href="index.php?module=jeux">Retour</a>
+        <a class="btn badge-pill btn-secondary" href="index.php?module=jeux">Retour</a>
 
 
 
@@ -472,7 +479,7 @@ class JeuxView extends Vue
             <button type="Submit"> Modifier </button>
 
 
-            <a href="index.php?module=jeux&route=detail&id_jeux=<?=  $j->getId()  ?>">Retour</a>
+            <a  href="index.php?module=jeux&route=detail&id_jeux=<?=  $j->getId()  ?>">Retour</a>
         </form>
         <?php
         $this->afficherPage('Formulaire de Modification');
@@ -484,8 +491,8 @@ class JeuxView extends Vue
 
         ?>
         <h2>Studio(s)</h2>
-        <ul>
-        <?php
+        <div class="grille_studios">
+            <?php
 
         foreach ($studios as $studio) {
             ?>
@@ -506,8 +513,8 @@ class JeuxView extends Vue
 
                 <!-- Profile Studio https://bootstrapexamples.com/@anonymous/bootstrap-user-profile !-->
 
-                <div class="container">
-                    <div class="card  shadow-sm" style="max-width: 540px; margin: 0 auto;">
+                <div class="les_studio">
+                    <div class="card  shadow-sm" >
                         <div class="row g-0">
                             <div class="col-md-4 p-2 text-center ">
                                 <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>">
@@ -521,35 +528,31 @@ class JeuxView extends Vue
                                     <h5 class="card-title d-flex justify-content-between align-items-center">
 
                                         <a href="index.php?module=studio&route=detail&id=<?= $studio->getIdStudio() ?>"><?=e($studio->getNomStudio())?></a>
-                                        <!--
-                                         <button class="btn btn-sm btn-outline-primary">
-                                             <i class="fas fa-edit"></i> Edit
-                                         </button>
-                                         La propre partie pour le studio !-->
+
                                     </h5>
-                    <!-- quelqune chouine parceuqe faut pas le mettre donc je lai mis en commentaire pour le momen -->
-<!--                                    <div class="border-top pt-2">-->
-<!--                                        <div class="row text-center">-->
-<!--                                            <div class="col">-->
-<!--                                                <h6>Jeux Posté </h6>-->
-<!--                                                <strong>123</strong>-->
-<!--                                            </div>-->
-<!--                                            <div class="col border-start">-->
-<!--                                                <h6>Abonnées</h6>-->
-<!--                                                <strong>--><?php //=e($studio->getNbAbonne())?><!--</strong>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
-<!--                                    </div>-->
-<!--                                </div>-->
-<!--                            </div>-->
-<!--                        </div>-->
-<!--                        <div class="card-footer bg-white">-->
-<!--                            <div class="d-flex justify-content-around">-->
-<!--                                <button class="btn btn-link text-decoration-none">-->
-<!--                                    <i class="fas fa-user-plus"></i> S'Abonner +-->
-<!--                                </button>-->
-<!--                            </div>-->
-<!--                        </div>-->
+                    <!-- Temporaire a voir si enleve ou laisser -->
+                                    <div class="border-top pt-2">
+                                        <div class="row text-center">
+                                            <div class="col">
+                                                <h6>Jeux Posté </h6>
+                                                <strong>A Voir</strong>
+                                            </div>
+                                            <div class="col border-start">
+                                                <h6>Abonnées</h6>
+                                                <strong><?=e($studio->getNbAbonne())?></strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-black">
+                            <div class="d-flex justify-content-around">
+                                <button class="btn btn-link text-decoration-none">
+                                    <i class=" fas fa-user-plus"></i> S'Abonner +
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -559,7 +562,8 @@ class JeuxView extends Vue
             <?php
         }
         ?>
-        </ul>
+                        </div>
+
         <?php
     }
 
