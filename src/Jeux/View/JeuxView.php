@@ -355,7 +355,7 @@ class JeuxView extends Vue
         $this->discussionVue->afficherInfoDiscussion($jeux->getId(), $discussions);
         ?>
 
-        <a href="index.php?module=jeux">Retour</a>
+        <a href="index.php?module=catalogueJeu">Retour</a>
 
 
 
@@ -409,7 +409,7 @@ class JeuxView extends Vue
             <input type ="text" required name="configuration_requise"><br>
             <textarea name="description_jeux" rows="5" cols="40" required placeholder="Description du jeu"></textarea><br>
             <button type="Submit"> Ajouter </button>
-            <a href="index.php?module=jeux">Retour</a>
+            <a href="index.php?module=catalogueJeu">Retour</a>
         </form>
 
         <?php
