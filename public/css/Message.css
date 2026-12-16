@@ -1,20 +1,21 @@
 :root {/* je met les couleurs la*/
     --fond: #111827;
     --fond-secondaire: #1F2937;
+    --fond-tertiaire: #273449;
+    --fond-quatre: #34445C;/* jsp a comment c quatrieme*/
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --couleurs-lien:#60A5FA;
     --carte: #273449;
     --bleu: #3B82F6;
     --violet: #8B5CF6;
-    --texte: #F9FAFB;
-    --texte-secondaire: #9CA3AF;
     --bordure: #374151;
-    --messageUtilisateurActuel: #1219bc;
     --messageUtilisateur: #131d30;
 }
 
 .boite-message {
     padding: 10px;
-    background-image: linear-gradient(to bottom, #131d30, #090c71);
-    min-height: 1200px;
+    background-image: linear-gradient(to right, var(--fond-secondaire),var(--fond-tertiaire),var(--fond-secondaire));
     border: 1px solid var(--bordure);
     border-radius: 12px;
     display: flex;
@@ -22,9 +23,12 @@
     gap: 12px;
 
 }
+.entete-message {
+    display: flex;
+    gap: 12px;
+}
 
-
-.message-Agauche {
+.message {
     background-color: var(--messageUtilisateur);
     border: 1px solid var(--bordure);
     border-radius: 12px;
@@ -33,18 +37,13 @@
     min-width: 15%;
     max-width: 70%;
 }
-.message-Adroite {
-    background-color: var(--messageUtilisateurActuel);
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
-    padding: 10px;
-    align-self: flex-end;
-    min-width: 15%;
-    max-width: 70%;
-}
+
 .contenu-message p {
     margin: 0;
-
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    white-space: pre-wrap;
+    min-width: 0;
 }
 
 .nom-createur {

@@ -21,23 +21,48 @@ class MessageVue extends Vue
         <div class="boite-message">
             <?php
             foreach ($listeMessage as $m){
-                if ($m->getIdCreateur() === $_SESSION['id_utilisateur']) {
-                    ?>
-                    <div class="message-Adroite">
-                        <?php
-                        $this->afficherMessageUtilisateur($m);
-                        ?>
+                $contenue = $m->getContenueMessage();
+                $nomCreateur = $this->utilisateurRepository->findById($m->getIdCreateur())->getNom();
+                $date = $m->getDateMessage();
+                ?>
+                <div class="message">
+
+                    <div class="entete-message">
+                        <div class="pdp-message"><!-- pour quand on aura des photo de profile-->
+                            <i class="bi bi-person"></i><!-- en attendant-->
+                        </div>
+
+                        <div>
+                            <h4 class="nom-createur"><?= e($nomCreateur)?></h4>
+                            <small class="date-message"><?= e($date)?></small>
+                        </div>
                     </div>
-                    <?php
-                }else {
-                    ?>
-                    <div class="message-Agauche">
-                        <?php
-                        $this->afficherMessageUtilisateur($m);
-                        ?>
+
+                    <div class="contenu-message">
+                        <p class="texte-message"><?= e($contenue)?></p>
                     </div>
-                    <?php
-                }
+
+                </div>
+                <?php
+
+
+//                if ($m->getIdCreateur() === $_SESSION['id_utilisateur']) {
+//                    ?>
+<!--                    <div class="message-Adroite">-->
+<!--                        --><?php
+//                        $this->afficherMessageUtilisateur($m);
+//                        ?>
+<!--                    </div>-->
+<!--                    --><?php
+//                }else {
+//                    ?>
+<!--                    <div class="message-Agauche">-->
+<!--                        --><?php
+//                        $this->afficherMessageUtilisateur($m);
+//                        ?>
+<!--                    </div>-->
+<!--                    --><?php
+//                }
             }
             ?>
             <div class="barreEnvoieDeMessage">

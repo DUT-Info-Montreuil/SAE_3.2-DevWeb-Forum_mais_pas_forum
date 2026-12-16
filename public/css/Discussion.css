@@ -17,6 +17,56 @@
     padding-left: 100px;
 
 }
+
+.rappel-jeux {
+    margin-bottom: 15px;
+    padding: 15px;
+    background-image: linear-gradient(#132535, #0b2e45, #132535);
+    border: 1px solid #374151;
+    border-radius: 12px;
+}
+.rappel-jeux-titre {
+    text-align: center;
+    padding: 10px;
+    margin-bottom: 15px;
+    background-color: var(--fond-tertiaire);
+    border-radius: 8px;
+}
+.rappel-jeux-contenu {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 20px;
+    margin-bottom: 15px;
+}
+.rappel-jeux-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rappel-jeux-image img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+.rappel-jeux-desc {
+    padding: 15px;
+    background-color: var(--fond-tertiaire);
+    border-radius: 8px;
+}
+.rappel-jeux-discussion {
+    padding: 12px;
+    background-color: var(--fond-tertiaire);
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+}
+.rappel-jeux-image img{
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+}
+/*
 .entete-discussion{
     margin-bottom: 15px;
     background-image: linear-gradient(#132535, #0b2e45, #132535);
@@ -26,9 +76,15 @@
     align-items: center;
     justify-content: center;
 }
+
 #titre-entete-Discussion {
     margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+*/
+
 #partieCreationDiscussion {
     margin-bottom: 10px;
     margin-top: 10px;

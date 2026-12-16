@@ -5,6 +5,8 @@ require_once __DIR__ . '/../../Message/Controller/MessageController.php';
 require_once __DIR__ . '/../../Message/Model/MessageRepository.php';
 require_once __DIR__ . '/../../Message/View/MessageVue.php';
 require_once __DIR__ . '/../../Utilisateur/Model/UtilisateurRepository.php';
+require_once __DIR__ . '/../../Jeux/Model/JeuxRepository.php';
+
 require_once __DIR__ . '/../../Commun/Xss.php';//méthode e()
 require_once __DIR__ . '/../../Commun/Vue.php';
 
@@ -13,10 +15,12 @@ class DiscussionVue extends Vue
     private UtilisateurRepository $utilisateurRepository;
     private DiscussionRepository $discussionRepository;
     public MessageController $messageController;
+    public JeuxRepository $jeuxRepository;
     public function __construct() {
         $this->utilisateurRepository = new UtilisateurRepository();
         $this->discussionRepository = new DiscussionRepository();
         $this->messageController = new MessageController(new MessageRepository(),new MessageVue(),$this->utilisateurRepository);
+        $this->jeuxRepository = new JeuxRepository();
     }
 
     public function afficherInfoDiscussion(int $id_jeux,array $listeDiscussionDuJeu) {
@@ -73,6 +77,10 @@ class DiscussionVue extends Vue
     public function detailDiscussion(int $id_disc,int $id_jeux) {
         // l'id de la discussion est passé depuis le routeur
         $discussion = $this->discussionRepository->findById($id_disc);
+        $nom_jeux = $this->jeuxRepository->findById($id_jeux)->getNom_jeux();
+        $image_jeu = $this->jeuxRepository->findById($id_jeux)->getLogo();
+        $desc_jeu =  $this->jeuxRepository->findById($id_jeux)->getDescription();
+        $src = '../data/' . $image_jeu;
         if ($discussion === null) {
             echo 'pas bon';
             return;
@@ -80,19 +88,31 @@ class DiscussionVue extends Vue
         $this->debutContenu();
         ?>
         <div class="boite-pourDiscussion">
-            <div class="entete-discussion"> <!-- mini entete pour la discussion-->
+            <div class="rappel-jeux">
 
-                <h2 id="titre-entete-Discussion"><?= e($discussion->getTitre()) ?></h2><br>
+                <div class="rappel-jeux-titre">
+                    <h2 id="">Nom du jeu : <?= e($nom_jeux) ?></h2><!-- faire un id pour le titre-->
+                </div>
+                <div class="rappel-jeux-contenu">
+                    <div class="rappel-jeux-image">
+                        <img src=" <?= e($src) ?>" alt="logo de <?= e($nom_jeux) ?>">
+                    </div>
+                    <div class="rappel-jeux-desc">
+                        <p><?= e($desc_jeu) ?></p>
+                    </div>
+                </div>
+                <div class="rappel-jeux-discussion">
+                    <h3><?= e($discussion->getTitre()) ?></h3>
+                </div>
                 <!-- voir quoi ajouter ,par exemple nb de message total , liste des participants -->
             </div>
-
         <?php
         $this->messageController->afficherLesMessages($id_disc);
         ?>
         </div>
         <a href="index.php?module=jeux&route=detail&id_jeux=<?= $id_jeux ?>" class="btn badge-pill btn-danger" >Retour</a>
         <?php
-        $texte = "fils de discussion n° ".e($id_disc) ;
+        $texte = "fils de discussion n° ".e($id_disc)." nom jeux : ".e($nom_jeux) ;
         $this->afficherPage($texte);
     }
 
