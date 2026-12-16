@@ -2,11 +2,15 @@
 :root {/* je met les couleurs la*/
     --fond: #111827;
     --fond-secondaire: #1F2937;
+    --fond-tertiaire: #273449;
+    --fond-quatre: #34445C;/* jsp a comment c quatrieme*/
+    --texte: #F9FAFB;
+    --texte-secondaire: #9CA3AF;
+    --couleurs-lien:#60A5FA;
     --carte: #273449;
     --bleu: #3B82F6;
     --violet: #8B5CF6;
-    --texte: #F9FAFB;
-    --texte-secondaire: #9CA3AF;
+
     --bordure: #374151;
 }
 
@@ -99,6 +103,11 @@ ul.lienEntete li a:active {
     display: flex;
     margin: 5px;
 }
+
+.couleur-lien{
+    color: var(--texte);
+}
+
 
 .accordion{
     --bs-accordion-btn-bg: #212529FF;
