@@ -57,53 +57,70 @@ class StudioView extends Vue
             $logo = $studio->getLogoStudio();
             $envoye = preg_match('~\Alogo_Studio/[a-f0-9]{32}\.(png|jpg|svg)\z~',$logo) === 1;
             $existe = $envoye && is_file(__DIR__ . '/../../../data/' . $logo);
-
-            if ($existe) {
-                $src = '../data/' . $logo;
-                ?>
-                <div class="row">
-                    <div class="col-xs-6 col-md-3">
-                        <a href="#" class="thumbnail">
-                            <img src="<?=  e($src)  ?>" alt="logo de <?=  e($studio->getNomStudio())  ?>" width="180">
-                        </a>
-                    </div>
-
-                </div>
-                <?php
-            } else { ?>
-                <p>Logo indisponible</p>
-            <?php
-                }
             ?>
-            <div class="page-header">
-                <h1>Nom Studio  : <small><?=e($studio->getNomStudio())?></small></h1>
-            </div>
-            <h2>id Studio  : <?=$studio->getIdStudio()?></h2>
-            <h2>nb Abonnée  : <?=$studio->getNbAbonne()?></h2>
-            <h2>Description du studio :<?=$studio->getDescriptionStudio()?></h2>
+            <div class="containerStudio">
 
+            <div class="titreStudio">
+                <h1><?=e($studio->getNomStudio())?></h1>
+            </div>
+                <?php
+                if ($existe) {
+                    $src = '../data/' . $logo;
+                    ?>
+                    <div class="logo">
+
+                            <a class="thumbnail">
+                                <img src="<?=  e($src)  ?>" alt="logo de <?=  e($studio->getNomStudio())  ?>" width="180">
+                            </a>
+
+
+                    </div>
+                    <?php
+                } else { ?>
+                    <p>Logo indisponible</p>
+                    <?php
+                }
+                ?>
+
+                <div class="description">
+                    <h2>Description du studio :<?=$studio->getDescriptionStudio()?></h2><br>
+                    <p>test</p>
+                </div>
+                <div class="nbAbonne">
+                <h2>nb Abonnée  : <?=$studio->getNbAbonne()?></h2>
+                </div>
             <?php
 
             self::afficherRelationStudioJeux($jeux);
+
+            ?>
+            </div>
+
+            <?php
         }
         $this->afficherPage('detail studio');
     }
 
-    public function afficherRelationStudioJeux(array $jeux){//comme c'est appeler dans la methode details bah pas de debutContenue
+    public function afficherRelationStudioJeux(array $jeux){//comme c'est appeler dans la methode details bah pas de debutContenue https://getbootstrap.com/docs/4.6/utilities/spacing/
         ?>
+            <div class="titreListeJeu">
         <h2>Jeux</h2>
-        <ul>
+            </div>
+        <div class="Jeux " data-spy="scroll">
+            <div class="row row-cols-5">
         <?php
 
         foreach ($jeux as $jeu) {
             ?>
-            <li><a href="index.php?module=jeux&route=detail&id_jeux=<?= $jeu->getId() ?>"><?=e($jeu->getNom_jeux())?></a></li>
-            <p></p>
+                <div class="Jeu mx-1 my-1 p-3 ">
+                    <a href="index.php?module=jeux&route=detail&id_jeux=<?= $jeu->getId() ?>"><?=e($jeu->getNom_jeux())?></a>
+                </div>
 
             <?php
         }
         ?>
-        </ul>
+            </div>
+        </div>
         <?php
     }
 
