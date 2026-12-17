@@ -102,6 +102,7 @@ class StudioView extends Vue
     }
 
     public function afficherRelationStudioJeux(array $jeux){//comme c'est appeler dans la methode details bah pas de debutContenue https://getbootstrap.com/docs/4.6/utilities/spacing/
+        //https://getbootstrap.com/docs/4.6/components/carousel/#via-javascript
         ?>
             <div class="titreListeJeu">
         <h2>Jeux</h2>
