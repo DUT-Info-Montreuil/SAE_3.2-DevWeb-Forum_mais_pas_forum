@@ -194,6 +194,7 @@ class JeuxRepository extends BDD{
         $requetes = "SELECT 
                 Donne_avis.id_utilisateur,
                     nom_utilisateur,
+                    photo_profil,
                     note,
                    description_avis
             FROM Donne_avis

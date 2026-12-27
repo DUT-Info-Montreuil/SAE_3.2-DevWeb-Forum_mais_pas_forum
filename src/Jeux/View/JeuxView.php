@@ -60,7 +60,7 @@ class JeuxView extends Vue
 
         $this->debutContenu();
         ?>
-        <a class="btn badge-pill btn-secondary" href="index.php?module=jeux">Retour</a>
+        <a class="btn badge-pill btn-secondary" href="index.php?module=catalogueJeu&route=liste">Retour</a>
 
         <?php if ($jeux == null) { ?>
             <p>Erreur en affichant le detail du jeux</p>
@@ -221,7 +221,7 @@ class JeuxView extends Vue
 
                                 <div class="form-group">
                                     <label for="description_avis">Mettre un commentaire :</label>
-                                    <textarea  class="form-control" maxlength="256" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
+                                    <textarea  class="form-control" maxlength="256" id="description" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"></textarea>
                                     <div id="restant"></div>
                                 </div>
 
@@ -245,7 +245,9 @@ class JeuxView extends Vue
                             </h3>
                         </div>
                     <div class="card-body">
-                    <dt>(Vous)Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+
+                    <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                        <img src="../data/<?= e($a['photo_profil'] ?: 'images/photo_default.png') ?>" class="photo_profil "   alt="photo de profil"  >
 
                         <dd>Note attribuée :
                     <?php for ($i = 1; $i <= 5; $i++) { ?>
@@ -257,6 +259,7 @@ class JeuxView extends Vue
 
 
                     <dt>Commentaire :</dt>
+
                     <dd class="commentaire"> <?= e($a['description_avis']) ?></dd>
                 </div>
                     </div>
@@ -294,7 +297,7 @@ class JeuxView extends Vue
                                         <div class="form-group">
                                             <label for="description_avis">Modifier le commentaire :</label>
                                             <textarea  maxlength="256" class="form-control" id="description_avis" rows="5" name="description_avis" placeholder="Vous ne pouvez ajouter qu’un seul avis ! Modifier et supprimer est possible aussi"><?= e($a['description_avis']) ?></textarea>
-                                        <div id="restant"></div>
+                                        <div id="restant_avis"></div>
                                         </div>
 
                                         <button type="submit" class="btn btn-primary">Modifier</button>
@@ -347,7 +350,10 @@ class JeuxView extends Vue
                             <div class="card">
                                 <?php foreach ($avis as $a) { ?>
                                     <dl>
+
                                         <dt>Utilisateur : <?= e($a['nom_utilisateur']) ?></dt>
+                                        <img src="../data/<?= e($a['photo_profil'] ?: 'images/photo_default.png') ?>" class="photo_profil "   alt="photo de profil"  >
+
                                         <dd>Note attribuée :
                                             <?php for ($i = 1; $i <= 5; $i++) { ?>
                                             <span class="material-icons etoileapercu">
@@ -487,9 +493,9 @@ class JeuxView extends Vue
 
 
         <label>Configuration minimal : </label>
-        <input type="text" name="configuration_minimal" required required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
+        <input type="text" name="configuration_minimal"  required placeholder="Modifier la configuration minimal" value="<?=  e($j->getConfig_minimal(), ENT_QUOTES, 'UTF-8') ?>"><br>
          <label>Configuration requise : </label>
-        <input type="text" name="configuration_requise" required required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
+        <input type="text" name="configuration_requise"  required placeholder="Modifier la configuration requise" value="<?=  e($j->getConfig_requise(), ENT_QUOTES, 'UTF-8') ?>"><br>
         <textarea name="description_jeux" rows="10" cols="40" required required placeholder="Modifier la desription du jeux" ><?= e($j->getDescription()) ?></textarea>
 
             <button type="Submit"> Modifier </button>

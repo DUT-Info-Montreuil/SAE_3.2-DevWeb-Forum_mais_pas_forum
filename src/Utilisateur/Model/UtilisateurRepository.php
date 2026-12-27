@@ -23,15 +23,17 @@ class UtilisateurRepository extends BDD
 
     private static function versUtilisateur(array $ligne): Utilisateur
     {
-        return new Utilisateur((int)$ligne['id_utilisateur'], $ligne['nom_utilisateur'], $ligne['email'], $ligne['mot_de_passe'], (int)$ligne['id_role']);
+        return new Utilisateur((int)$ligne['id_utilisateur'], $ligne['nom_utilisateur'], $ligne['email'], $ligne['mot_de_passe'],
+            (int)$ligne['id_role'] , $ligne['photo_profil'] , $ligne['photo_banniere'] , $ligne['description']);
     }
 
     public function inscrire(Utilisateur $utilisateur): void
     {
 
         $motdepassedevenuhash = password_hash($utilisateur->getMDP(), PASSWORD_DEFAULT);
-        $requete = self::$pdo->prepare('INSERT INTO Utilisateur(nom_utilisateur, email, mot_de_passe ,id_role) VALUES (:nom_utilisateur, :email, :mot_de_passe_hash, :role)');
-        $requete->execute(['nom_utilisateur' => $utilisateur->getNom(), 'email' => $utilisateur->getEMail(), 'mot_de_passe_hash' => $motdepassedevenuhash, 'role' => $utilisateur->getRole()]);
+        $requete = self::$pdo->prepare('INSERT INTO Utilisateur(nom_utilisateur, email, mot_de_passe ,id_role , photo_profil , photo_banniere , description ) VALUES (:nom_utilisateur, :email, :mot_de_passe_hash, :role , :photo_profil , :photo_banniere , :description )');
+        $requete->execute(['nom_utilisateur' => $utilisateur->getNom(), 'email' => $utilisateur->getEMail(), 'mot_de_passe_hash' => $motdepassedevenuhash, 'role' => $utilisateur->getRole(), 'photo_profil' => $utilisateur->getPhoto() ?? 'images/photo_default.png', 'photo_banniere' => $utilisateur->getBanniere() ?? 'images/banniere_default.png', 'description' => $utilisateur->getDesc()]);
+
 
     }
 
@@ -44,5 +46,13 @@ class UtilisateurRepository extends BDD
         }
         return $utilisateurs;
     }
+
+    public function modifierProfil(Utilisateur $utilisateur): void
+    {
+        $requete = self::$pdo->prepare('UPDATE Utilisateur SET email = :email, photo_profil = :photo_profil,photo_banniere = :photo_banniere,description = :description WHERE id_utilisateur = :id_utilisateur');
+
+        $requete->execute(['email' => $utilisateur->getEMail(), 'photo_profil' => $utilisateur->getPhoto(), 'photo_banniere' => $utilisateur->getBanniere(), 'description' => $utilisateur->getDesc(), 'id_utilisateur' => $utilisateur->getId()]);
+    }
+
 
 }

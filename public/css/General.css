@@ -216,11 +216,25 @@ ul.lienEntete li a:active {
     padding: 15px;
 }
 
-.commentaire {
-
+dd {
+    overflow-wrap: anywhere;
 }
 
 .etoileapercu{
     color: gold;
     vertical-align: middle;
+}
+
+.photo_profil{
+    border-radius: 50%;
+    object-fit: cover;
+    width : 100px;
+    height : 100px;
+
+}
+
+.photo_profil_nav{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
 }

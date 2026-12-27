@@ -17,7 +17,7 @@ class Autorisations
         if (!in_array($role, $roles, true)) {// 1(admin) ou 2(Utilisateur)
             return false;
         }
-        $modules = ['jeux', 'studio', 'utilisateur','discussion'];//module qui existe
+        $modules = ['jeux', 'studio', 'utilisateur','discussion' , 'profile'];//module qui existe
 
         if (!in_array($module, $modules, true)) {//s'il est pas dans la liste
             return false;

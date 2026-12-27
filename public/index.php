@@ -53,6 +53,13 @@ require_once __DIR__ . '/../src/Message/View/MessageVue.php';
 require_once __DIR__ . '/../src/Message/Model/MessageRepository.php';
 require_once __DIR__ . '/../src/Message/Controller/MessageController.php';
 
+//require Profile
+
+require_once __DIR__ . '/../src/Profile/RouteurProfile.php';
+require_once __DIR__ . '/../src/Profile/Controller/ProfileController.php';
+require_once __DIR__ . '/../src/Profile/Vue/ProfileView.php';
+
+
 //lien test
 //http://localhost/SAE_3.2-DevWeb-Forum_mais_pas_forum/
 
@@ -109,6 +116,12 @@ elseif ($module == "discussion") {
 elseif ($module === "message"){
     $controleur = new MessageController(new MessageRepository(), new MessageVue(),new UtilisateurRepository() );
     $routeur = new MessageRouteur($controleur);
+    $routeur->router();
+}
+elseif($module === "profile"){
+    $controleur = new ProfileController(new UtilisateurRepository(), new ProfileView());
+
+    $routeur = new RouteurProfile($controleur);
     $routeur->router();
 }
 else{
