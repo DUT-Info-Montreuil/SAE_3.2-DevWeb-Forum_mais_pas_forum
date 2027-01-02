@@ -44,25 +44,6 @@ class MessageVue extends Vue
 
                 </div>
                 <?php
-
-
-//                if ($m->getIdCreateur() === $_SESSION['id_utilisateur']) {
-//                    ?>
-<!--                    <div class="message-Adroite">-->
-<!--                        --><?php
-//                        $this->afficherMessageUtilisateur($m);
-//                        ?>
-<!--                    </div>-->
-<!--                    --><?php
-//                }else {
-//                    ?>
-<!--                    <div class="message-Agauche">-->
-<!--                        --><?php
-//                        $this->afficherMessageUtilisateur($m);
-//                        ?>
-<!--                    </div>-->
-<!--                    --><?php
-//                }
             }
             ?>
             <div class="barreEnvoieDeMessage">
@@ -98,9 +79,6 @@ class MessageVue extends Vue
             <input type="hidden" name="id_createur" value="<?= $_SESSION['id_utilisateur'] ?>">
 
             <div class="input-group mb-3">
-                <div class="input-group-prepend"><!-- prepend pour au debut-->
-                    <span class="input-group-text badge-info" id="basic-addon1">Message</span>
-                </div>
                 <input type="text" class="form-control" name="contenue" placeholder="entrer un message" aria-label="entrer un message" aria-describedby="basic-addon1" required>
                 <div class="input-group-append"><!-- append pour a la fin-->
                     <button type="submit" class="btn badge-pill btn-primary"><i class="bi bi-send"></i>  Envoyer</button>
