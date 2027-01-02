@@ -40,7 +40,7 @@ class CatalogueJeuxView extends Vue{
             $note = $jeu->getNoteMoyenne();
             ?>
 
-                <div class="col">
+                <div class="col padding10px">
                     <article id="miniDeplacementJeux" class="card h-100 ">
                         <a  href="<?= $lien ?>">
                         <img class="card-img-top jeu-image" src="../data/<?= e($jeu->getLogo()) ?>"

@@ -50,7 +50,7 @@ class DiscussionVue extends Vue
                         $nomUtilisateur = e($utilisateur->getNom());
                     }
                     ?>
-                    <div class="col">
+                    <div class="col padding10px">
                         <article class="cardDiscussion h-100 ">
                             <h1 class="card-title padding10px"><?= e($d->getTitre()) ?></h1>
                             <h2 class="card-title padding10px"><?= $nomUtilisateur ?></h2>

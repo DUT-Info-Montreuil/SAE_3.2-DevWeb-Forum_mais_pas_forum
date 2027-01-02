@@ -86,7 +86,9 @@
     grid-area: footer;
     text-align: center;
 }
+#pasdejeu {
 
+}
 .Jeu a {
     color: var(--texte);
     text-decoration: none;
