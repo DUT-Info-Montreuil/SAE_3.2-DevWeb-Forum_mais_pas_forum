@@ -8,13 +8,13 @@
     "footer footer";
     grid-template-columns: 1fr 3fr;
     gap: 15px;
-    background-color: var(--carte);
+    background-color: var(--fond-secondaire);
     padding: 15px;
     border-radius: 8px;
 
 }
 .containerStudio div {
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     padding: 20px;
     border-radius: 8px;
 }
@@ -22,7 +22,7 @@
     grid-area: titreListeJeu;
     text-align: center;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
     display: flex;
     justify-content: center;
@@ -36,14 +36,14 @@
     grid-auto-rows: auto;
     text-align: center;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
     position: relative;
     overflow-y: scroll;
 }
 .containerStudio div.Jeu {
     height: 100%;
-    background-color: var(--fond-tertiaire);
+    background-color: var(--fond-quatre);
     border: 1px solid var(--bordure);
     border-radius: 10px;
     text-align: center;
@@ -53,7 +53,7 @@
     grid-area: titreStudio;
     text-align: center;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
 }
 .containerStudio div.logo {
@@ -62,7 +62,7 @@
     justify-content: center;
     align-items: center;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
 }
 .containerStudio div.logo img {
@@ -73,13 +73,13 @@
 .containerStudio div.description {
     grid-area: description;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
 }
 .containerStudio div.nbAbonne {
     grid-area: nbAbonne;
     padding: 15px;
-    background-color: var(--fond-quatre);
+    background-color: var(--fond-tertiaire);
     border-radius: 8px;
 }
 .containerStudio div.footer {
@@ -106,9 +106,6 @@
 #carouselJeux .carousel-control-next {
     width: 40px;
 }
-
-
-
 .formulaire-studio {
     max-width: 750px;
     margin: 30px auto;
