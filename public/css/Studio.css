@@ -106,3 +106,39 @@
 #carouselJeux .carousel-control-next {
     width: 40px;
 }
+
+
+
+.formulaire-studio {
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: var(--fond-secondaire);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+}
+
+.formulaire-studio h1 {
+    color: var(--texte);
+}
+
+.formulaire-studio .form-control {
+    background-color: var(--fond-tertiaire);
+    color: var(--texte);
+    border: 1px solid var(--bordure);
+}
+
+.formulaire-studio .form-control:focus {
+    background-color: var(--fond-tertiaire);
+    color: var(--texte);
+    border-color: var(--bleu);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}
+
+.formulaire-studio label {
+    color: var(--texte);
+}
+
+.formulaire-studio small {
+    color: var(--texte-secondaire);
+}

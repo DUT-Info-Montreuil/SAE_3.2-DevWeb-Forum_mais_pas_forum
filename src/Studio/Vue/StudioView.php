@@ -23,28 +23,38 @@ class StudioView extends Vue
         $this->afficherPage('creation studio', $contexte);
     }
 
-    public function afficherFormulaireCreationStudio() : void{
+    public function afficherFormulaireCreationStudio(): void {
         $this->debutContenu();
         ?>
-        <div class="jumbotron">
-            <h1>Création Studio</h1>
 
-
-        <form action="index.php?module=studio&route=creerStudio" method="post" enctype="multipart/form-data">
-            <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
-            <label for="nom_studio">Nom</label>
-            <input type="text" id="nom_studio" name="nom_studio" required>
-            <br>
-            <label for="logo">logo</label>
-            <input type ="file"  name="logo" accept="image/png,image/jpeg,image/svg+xml" required><br>
-            <label for="description_studio">Description du studio</label><br>
-            <textarea name="description_studio" id="description_studio" rows="5" cols="40" required placeholder="Decrire le studio"></textarea><br>
-            <button type="submit">Envoyer</button>
-        </form>
-        <p><a class="btn btn-primary btn-lg" href="index.php?module=studio&route=liste" role="button">Learn more</a></p>
+        <div class="container formulaire-studio">
+            <h1 class="text-center mb-4">Créer un studio</h1>
+            <form action="index.php?module=studio&route=creerStudio" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="jeton" value="<?= e($_SESSION["jeton"]) ?>">
+                <div class="form-group">
+                    <label for="nom_studio">Nom du studio</label>
+                    <input type="text" class="form-control" id="nom_studio" name="nom_studio" required >
+                </div>
+                <div class="form-group">
+                    <label for="logo">Logo du studio</label>
+                    <div class="custom-file">
+                        <input type="file" class="custom-file-input" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml" required>
+                        <label class="custom-file-label" for="logo">Choisir un logo</label>
+                    </div>
+                    <small class="form-text text-muted">Formats: PNG / JPEG / SVG</small>
+                </div>
+                <div class="form-group">
+                    <label for="description_studio">Description du studio</label>
+                    <textarea class="form-control" name="description_studio" id="description_studio" rows="5" maxlength="2000" placeholder="description" required></textarea>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a class="btn btn-secondary" href="index.php?module=studio&route=liste">Annuler</a>
+                    <button type="submit" class="btn btn-primary">Créer le studio</button>
+                </div>
+            </form>
         </div>
         <?php
-        $this->afficherPage('creation studio');
+        $this->afficherPage('Création studio');
     }
 
     public function afficherDetail(?Studio $studio , array $jeux): void{
