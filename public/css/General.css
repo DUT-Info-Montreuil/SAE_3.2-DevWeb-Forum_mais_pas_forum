@@ -1,5 +1,4 @@
-
-:root {/* je met les couleurs la*/
+:root {/* je met les couleurs la charte graphique*/
     --fond: #111827;
     --fond-secondaire: #1F2937;
     --fond-tertiaire: #273449;
@@ -12,6 +11,7 @@
     --violet: #8B5CF6;
 
     --bordure: #374151;
+    --messageUtilisateur: #131d30;
 }
 
 
@@ -44,6 +44,62 @@ main {
     max-width: none;
     margin: 30px auto;
     padding: 25px;
+}
+h1, h2, h3, h4, h5, h6 {
+    color: var(--texte);
+    font-weight: bold;
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 28px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+h3 {
+    font-size: 20px;
+}
+
+p {
+    color: var(--texte);
+    margin-bottom: 12px;
+}
+small {
+    color: var(--texte-secondaire);
+}
+/* liens*/
+a {
+    color: var(--couleurs-lien);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--texte-secondaire);
+    text-decoration: underline;
+}
+img {
+    max-width: 100%;
+}
+input, textarea, select {
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid var(--bleu);
+    outline-offset: 1px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+label {
+    color: var(--texte);
 }
 
 ul.lienEntete {

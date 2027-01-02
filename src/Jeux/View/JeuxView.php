@@ -352,7 +352,7 @@ class JeuxView extends Vue
 
         <?php
         //partie des discussions
-        $this->discussionVue->afficherInfoDiscussion($jeux->getId(), $discussions);
+        $this->discussionVue->afficherInfoDiscussion($jeux->getId(), $discussions, $contexte);
         ?>
 
         <a href="index.php?module=jeux">Retour</a>

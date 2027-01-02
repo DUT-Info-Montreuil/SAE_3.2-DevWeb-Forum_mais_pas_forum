@@ -23,7 +23,7 @@ class DiscussionVue extends Vue
         $this->jeuxRepository = new JeuxRepository();
     }
 
-    public function afficherInfoDiscussion(int $id_jeux,array $listeDiscussionDuJeu) {
+    public function afficherInfoDiscussion(int $id_jeux,array $listeDiscussionDuJeu , array $contexte) {
         //pas de debut car c appeler dans jeux
         ?>
 
@@ -58,7 +58,7 @@ class DiscussionVue extends Vue
                             <div id="cote-a-cote">
                                 <a href="index.php?module=discussion&route=detailDiscussion&id_disc=<?= $d->getIdDiscussion() ?>" class="btn badge-pill btn-primary" >Entrer dans la discussion</a>
                                 <?php
-                                if ($idCreateur === $_SESSION['id_utilisateur']) {
+                                if ($contexte['droits']['supprimerDiscussion']) {
                                     $idDiscussion = $d->getIdDiscussion();
                                     $this->boutonSuppression($idDiscussion);
                                 }?></div>
@@ -82,7 +82,6 @@ class DiscussionVue extends Vue
         $desc_jeu =  $this->jeuxRepository->findById($id_jeux)->getDescription();
         $src = '../data/' . $image_jeu;
         if ($discussion === null) {
-            echo 'pas bon';
             return;
         }
         $this->debutContenu();

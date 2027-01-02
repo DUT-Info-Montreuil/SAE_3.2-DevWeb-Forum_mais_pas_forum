@@ -36,7 +36,7 @@ public function detail(int $id_jeux): void{
     $studio = $this->jeuxRepository->findStudioByJeux($id_jeux);//recup le studio
 
     $role = $this->getUtilisateurConnecteRole();
-    $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier'), 'supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer')
+    $contexte = ['droits' => ['modifier' => $role !== 0 && Autorisations::peut($role, 'jeux', 'modifier'), 'supprimer' => $role !== 0 && Autorisations::peut($role, 'jeux', 'supprimer'),'supprimerDiscussion' => $role !== 0 && Autorisations::peut($role, 'discussion', 'supprimer')
     ]];
 
 
