@@ -81,10 +81,8 @@ class StudioView extends Vue
                     <?php
                 }
                 ?>
-
                 <div class="description">
-                    <h2>Description du studio :<?=$studio->getDescriptionStudio()?></h2><br>
-                    <p>test</p>
+                    <h2>Description du studio : <br><?=$studio->getDescriptionStudio()?></h2><br>
                 </div>
                 <div class="nbAbonne">
                 <h2>nb Abonnée  : <?=$studio->getNbAbonne()?></h2>
@@ -101,28 +99,66 @@ class StudioView extends Vue
         $this->afficherPage('detail studio');
     }
 
-    public function afficherRelationStudioJeux(array $jeux){//comme c'est appeler dans la methode details bah pas de debutContenue https://getbootstrap.com/docs/4.6/utilities/spacing/
+
+    public function afficherRelationStudioJeux(array $jeux) {//comme c'est appeler dans la methode details bah pas de debutContenue https://getbootstrap.com/docs/4.6/utilities/spacing/
         //https://getbootstrap.com/docs/4.6/components/carousel/#via-javascript
         ?>
-            <div class="titreListeJeu">
-        <h2>Jeux</h2>
-            </div>
-        <div class="Jeux " data-spy="scroll">
-            <div class="row row-cols-5">
-        <?php
-
-        foreach ($jeux as $jeu) {
-            ?>
-                <div class="Jeu mx-1 my-1 p-3 ">
-                    <a href="index.php?module=jeux&route=detail&id_jeux=<?= $jeu->getId() ?>"><?=e($jeu->getNom_jeux())?></a>
-                </div>
-
-            <?php
-        }
-        ?>
-            </div>
+        <div class="titreListeJeu">
+            <h2>Jeux</h2>
         </div>
-        <?php
+
+        <?php if (!empty($jeux)) {//si ya pas de jeu bah pas de carrousel ?>
+            <div id="carouselJeux" class="carousel slide" data-ride="carousel">
+                <div class="carousel-inner">
+                    <?php
+                    $groupesJeux = array_chunk($jeux, 4);//https://www.w3schools.com/php/func_array_chunk.asp c un tableau qui ducoup contient mon tableau de jeux mais qui la decouper en plusieurs tableaux avec 4 element qu'il contientt
+                    foreach ($groupesJeux as $groupe) {
+                        $index = array_search($groupe, $groupesJeux);//https://www.w3schools.com/php/func_array_search.asp  recup l'index de groupe dans groupesJeux
+                        $compteur = $index +1;
+                        $classeActive = "";// pour le carrousel bootstrap a besoins que le premier element ait active comme classe donc si le groupe la est le premier elements j'joute active comme classe mais une suel fois ducoup
+                        if ($index === 0) {//si c le premier
+                            $classeActive = "active";
+                        }
+
+                        ?>
+                        <div class="carousel-item <?= $classeActive?>">
+                            <div class="row justify-content-center">
+                                <?php foreach ($groupe as $jeu) { ?>
+                                    <div class="col-3">
+                                        <div class="Jeu mx-1 my-1 p-3">
+                                            <a href="index.php?module=jeux&route=detail&id_jeux=<?= $jeu->getId() ?>">
+                                                <b><?= e($jeu->getNom_jeux()) ?></b>
+                                            </a>
+                                        </div>
+                                    </div>
+                                <?php } ?>
+                            </div>
+                            <div class="carousel-caption d-none d-md-block " id="pasdefond">
+                                <h5><?= $compteur?> sur <?= count($groupesJeux) ?></h5>
+                            </div>
+                        </div>
+
+                    <?php
+                    }
+                    ?>
+                </div>
+                <?php if (count($groupesJeux) > 1) { ?>
+
+                    <a class="carousel-control-prev" href="#carouselJeux" role="button" data-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Precedent</span>
+                    </a>
+                    <a class="carousel-control-next" href="#carouselJeux" role="button" data-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="sr-only">Suivant</span>
+                    </a>
+
+                <?php } ?>
+
+            </div>
+        <?php } else { ?>
+            <p>Aucun jeu developper</p>
+        <?php }
     }
 
 }
